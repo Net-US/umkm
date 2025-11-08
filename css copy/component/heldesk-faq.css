@@ -1,0 +1,336 @@
+/* Modern FAQ Styles - Light Mode (default) */
+.faq-section {
+    padding: 80px 0;
+    background: linear-gradient(
+        135deg,
+        var(--netus-gray-100) 0%,
+        var(--netus-gray-200) 100%
+    );
+    position: relative;
+    overflow: hidden;
+}
+
+.faq-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(
+        circle,
+        rgba(var(--netus-primary-rgb), 0.1) 0%,
+        rgba(255, 255, 255, 0) 70%
+    );
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--netus-gray-800);
+    margin-bottom: 15px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        var(--netus-primary) 0%,
+        var(--netus-gray-500) 100%
+    );
+    border-radius: 2px;
+}
+
+.section-subtitle {
+    color: var(--netus-gray-600);
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+}
+
+/* Main Accordion Styles */
+.modern-accordion {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--netus-box-shadow-sm);
+}
+
+.category-item {
+    border: none;
+    border-bottom: 1px solid rgba(var(--netus-body-color-rgb), 0.05);
+    background-color: var(--netus-body-bg);
+}
+
+.category-item:last-child {
+    border-bottom: none;
+}
+
+.accordion-button {
+    padding: 20px 25px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--netus-gray-800);
+    background-color: var(--netus-body-bg);
+    box-shadow: none;
+    transition: all 0.3s ease;
+}
+
+.accordion-button:not(.collapsed) {
+    color: var(--netus-primary);
+    background-color: rgba(var(--netus-primary-rgb), 0.05);
+}
+
+.accordion-button::after {
+    background-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.accordion-button:focus {
+    box-shadow: none;
+    border-color: transparent;
+}
+
+.category-icon {
+    margin-right: 15px;
+    color: var(--netus-primary);
+    font-size: 1.2rem;
+    width: 25px;
+    text-align: center;
+}
+
+/* Nested Accordion Styles */
+.nested-accordion {
+    margin: 15px 0;
+    border-radius: 8px;
+    background-color: rgba(var(--netus-light-rgb), 0.8);
+}
+
+.nested-accordion .accordion-item {
+    border: none;
+    border-bottom: 1px solid rgba(var(--netus-body-color-rgb), 0.05);
+    background-color: transparent;
+}
+
+.nested-accordion .accordion-item:last-child {
+    border-bottom: none;
+}
+
+.nested-accordion .accordion-button {
+    padding: 15px 20px;
+    font-size: 1rem;
+    font-weight: 500;
+    background-color: transparent;
+}
+
+.nested-accordion .accordion-button:not(.collapsed) {
+    color: var(--netus-primary);
+    background-color: rgba(var(--netus-white-rgb), 0.7);
+}
+
+.nested-accordion .accordion-body {
+    padding: 20px;
+    background-color: var(--netus-body-bg);
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 5px 15px rgba(var(--netus-body-color-rgb), 0.03);
+}
+
+/* Custom Elements */
+.styled-list {
+    padding-left: 20px;
+}
+
+.styled-list li {
+    margin-bottom: 8px;
+    position: relative;
+    padding-left: 15px;
+    display: list-item;
+    color: var(--netus-gray-700);
+}
+
+ol ul li {
+    margin-bottom: 8px;
+    position: relative;
+    padding-left: 15px;
+    display: list-item;
+    color: var(--netus-gray-700);
+}
+
+ol ul li::before {
+    content: "•";
+    color: var(--netus-primary);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+.styled-list li::before {
+    content: "•";
+    color: var(--netus-primary);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+.note-box {
+    background-color: var(--netus-light-bg-subtle);
+    border-left: 4px solid var(--netus-primary);
+    padding: 12px 15px;
+    margin-top: 15px;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.9rem;
+    color: var(--netus-gray-700);
+}
+
+.alert-light {
+    background-color: rgba(var(--netus-light-rgb), 0.8);
+    border-color: var(--netus-gray-300);
+}
+
+.document-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.document-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.doc-icon {
+    color: var(--netus-primary);
+    font-size: 1.1rem;
+    min-width: 20px;
+}
+
+.schedule-calendar {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.schedule-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 15px;
+    background-color: var(--netus-body-bg);
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(var(--netus-body-color-rgb), 0.05);
+}
+
+.schedule-badge {
+    background-color: var(--netus-primary);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.schedule-details {
+    flex-grow: 1;
+}
+
+.schedule-details h5 {
+    margin-bottom: 5px;
+    font-size: 1rem;
+    color: var(--netus-gray-800);
+}
+
+.schedule-details p {
+    margin-bottom: 0;
+    color: var(--netus-gray-600);
+    font-size: 0.9rem;
+}
+
+/* Dark Mode Overrides */
+.is_dark .faq-section {
+    background: linear-gradient(
+        135deg,
+        var(--netus-black) 0%,
+        var(--primary-bg) 100%
+    );
+}
+
+.is_dark .faq-section::before {
+    background: radial-gradient(
+        circle,
+        rgba(var(--netus-primary-rgb), 0.15) 0%,
+        rgba(0, 0, 0, 0) 70%
+    );
+}
+
+.is_dark .section-title {
+    color: var(--netus-emphasis-color);
+}
+
+.is_dark .section-subtitle {
+    color: var(--netus-gray-500);
+}
+
+.is_dark .modern-accordion {
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+}
+
+.is_dark .category-item {
+    border-bottom: 1px solid rgba(var(--netus-gray-500), 0.1);
+    background-color: var(--card-color);
+}
+
+.is_dark .accordion-button {
+    color: var(--netus-emphasis-color);
+    background-color: var(--netus-gray-200);
+}
+
+.is_dark .accordion-button:not(.collapsed) {
+    background-color: rgba(var(--netus-primary-rgb), 0.1);
+}
+
+.is_dark .nested-accordion {
+    background-color: rgba(var(--netus-gray-800), 0.5);
+}
+
+.is_dark .nested-accordion .accordion-button:not(.collapsed) {
+    background-color: rgba(var(--netus-gray-700), 0.7);
+}
+
+.is_dark .nested-accordion .accordion-body {
+    background-color: var(--card-color);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.is_dark .note-box {
+    background-color: var(--netus-dark-bg-subtle);
+    border-left-color: var(--netus-primary);
+}
+
+.is_dark .alert-light {
+    background-color: rgba(var(--netus-gray-800), 0.8);
+    border-color: var(--netus-gray-700);
+}
+
+.is_dark .schedule-item {
+    background-color: var(--card-color);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.is_dark .schedule-details h5 {
+    color: var(--netus-emphasis-color);
+}
+
+.is_dark .schedule-details p {
+    color: var(--netus-gray-500);
+}

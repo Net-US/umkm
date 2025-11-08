@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <!-- Basic Page Info -->
+    <meta charset="utf-8" />
+    <title>Dashboard Admin - BAA LPKIA</title>
+    <meta name="csrf-token" content="token123456789" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/site/logo-favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- CSS -->
+    <link rel="stylesheet" href="/back/vendors/styles/core.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/icon-font.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.structure.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.theme.min.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/style.css" />
+    <link rel="stylesheet" href="/css/netus.css" />
+    <link rel="stylesheet" href="/css/netus_color.css" />
+    <link rel="stylesheet" href="/front/css/costume.css" />
+    <link rel="stylesheet" href="/css/netus_struktur.css" />
+    <link rel="stylesheet" href="/css/netus_spacing.css" />
+    <link rel="stylesheet" href="/css/netus_component.css" />
+    <link rel="stylesheet" href="/css/component/animasi.css" />
+    <link rel="stylesheet" href="/css/component/theme-toggle.css" />
+    <link rel="stylesheet" href="/css/component/mode-setting.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+      /* CSS tambahan untuk data contoh */
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #3498db;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+      }
+
+      .user-details {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .user-name {
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .user-role {
+        font-size: 12px;
+        color: #6c757d;
+      }
+
+      .content-placeholder {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 30px;
+        text-align: center;
+        margin: 20px 0;
+      }
+
+      .content-placeholder h2 {
+        color: #495057;
+        margin-bottom: 15px;
+      }
+
+      .content-placeholder p {
+        color: #6c757d;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+    </style>
+
+    <link rel="stylesheet" href="/css/page/dashboard.css" />
+  </head>
+
+  <body class="header-light sidebar-light">
+    <!-- Nontifikasi -->
+    <div class="modal fade" id="notificationModal" tabindex="-1" aria-labelledby="notificationModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="alert d-flex align-items-center mb-0" role="alert" id="alertMessage">
+          <span id="alertIcon" class="me-2"></span>
+          <div id="alertText"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header Navbar -->
+    <div class="header px-2" id="header">
+      <div class="header-left">
+        <div class="menu-icon bi bi-list"></div>
+      </div>
+      <div class="header-right">
+        <div class="dashboard-setting user-notification">
+          <div class="dropdown">
+            <a class="dropdown-toggle no-arrow" href="javascript:;" data-toggle="right-sidebar">
+              <i class="dw dw-settings2"></i>
+            </a>
+          </div>
+        </div>
+        <!-- User Info (data contoh) -->
+        <div class="user-info">
+          <div class="user-avatar">AS</div>
+          <div class="user-details">
+            <div class="user-name">Admin</div>
+            <div class="user-role">Superadmin</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modern Settings Panel -->
+    <div class="right-sidebar">
+      <div class="sidebar-title">
+        <h3 class="weight-600 font-16 text-blue">
+          <i class="dw dw-settings2 mr-2"></i> Pengaturan Tema
+          <span class="btn-block font-weight-400 font-12 text-light">Sesuaikan tampilan dashboard Anda</span>
+        </h3>
+        <div class="close-sidebar" data-toggle="right-sidebar-close">
+          <i class="icon-copy ion-close-round"></i>
+        </div>
+      </div>
+      <div class="right-sidebar-body customscroll">
+        <div class="right-sidebar-body-content">
+          <!-- Theme Mode Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-palette mr-2"></i>Tema Mode</h4>
+            <div class="theme-toggle-container">
+              <div class="theme-option-group">
+                <div class="theme-option" data-theme="system">
+                  <div class="theme-preview system">
+                    <div class="theme-icon">
+                      <i class="fas fa-desktop"></i>
+                    </div>
+                  </div>
+                  <span class="theme-label">System</span>
+                </div>
+                <div class="theme-option" data-theme="light">
+                  <div class="theme-preview light">
+                    <div class="theme-icon">
+                      <i class="fas fa-sun"></i>
+                    </div>
+                  </div>
+                  <span class="theme-label">Light</span>
+                </div>
+                <div class="theme-option" data-theme="dark">
+                  <div class="theme-preview dark">
+                    <div class="theme-icon">
+                      <i class="fas fa-moon"></i>
+                    </div>
+                  </div>
+                  <span class="theme-label">Dark</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Header Style Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-header mr-2"></i>Tampilan Header</h4>
+            <div class="style-option-group">
+              <div class="style-option" data-style="header-light">
+                <div class="style-preview header-light">
+                  <div class="preview-bar" style="background: #f4f6f8"></div>
+                </div>
+                <span class="style-label">Light</span>
+              </div>
+              <div class="style-option" data-style="header-dark">
+                <div class="style-preview header-dark">
+                  <div class="preview-bar" style="background: #24282c"></div>
+                </div>
+                <span class="style-label">Dark</span>
+              </div>
+              <div class="style-option" data-style="header-brand">
+                <div class="style-preview header-brand">
+                  <div class="preview-bar" style="background: var(--netus-primary)"></div>
+                </div>
+                <span class="style-label">Brand</span>
+              </div>
+              <div class="style-option" data-style="header-gradient">
+                <div class="style-preview header-gradient">
+                  <div class="preview-bar" style="background: linear-gradient(135deg, var(--netus-primary), var(--netus-info))"></div>
+                </div>
+                <span class="style-label">Gradient</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar Style Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-columns mr-2"></i>Tampilan Sidebar</h4>
+            <div class="style-option-group">
+              <div class="style-option" data-style="sidebar-light">
+                <div class="style-preview sidebar-light">
+                  <div class="preview-sidebar" style="background: #f4f6f8"></div>
+                </div>
+                <span class="style-label">Light</span>
+              </div>
+              <div class="style-option" data-style="sidebar-dark">
+                <div class="style-preview sidebar-dark">
+                  <div class="preview-sidebar" style="background: #24282c"></div>
+                </div>
+                <span class="style-label">Dark</span>
+              </div>
+              <div class="style-option" data-style="sidebar-brand">
+                <div class="style-preview sidebar-brand">
+                  <div class="preview-sidebar bg-netus-brand"></div>
+                </div>
+                <span class="style-label">Brand</span>
+              </div>
+              <div class="style-option" data-style="sidebar-glass">
+                <div class="style-preview sidebar-glass">
+                  <div class="preview-sidebar" style="background: rgba(var(--netus-primary-rgb), 0.8); backdrop-filter: blur(5px)"></div>
+                </div>
+                <span class="style-label">Glass</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Content Style Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-layer-group mr-2"></i>Tampilan Content</h4>
+            <div class="style-option-group">
+              <div class="style-option" data-style="content-light">
+                <div class="style-preview content-light">
+                  <div class="preview-content"></div>
+                </div>
+                <span class="style-label">Light</span>
+              </div>
+              <div class="style-option" data-style="content-dark">
+                <div class="style-preview content-dark">
+                  <div class="preview-content" style="background: #24282c"></div>
+                </div>
+                <span class="style-label">Dark</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reset Button -->
+          <div class="settings-actions">
+            <button class="btn btn-reset" id="reset-settings"><i class="fas fa-undo mr-2"></i>Reset ke Default</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="left-side-bar" id="sidebar">
+      <div class="brand-logo p-2 m-2 w-auto h-auto">
+        <a href="/" style="max-width: 100%; color: var(--netus-primary)"> Logo Sadulur </a>
+        <div class="close-sidebar" data-toggle="left-sidebar-close">
+          <i class="ion-close-round"></i>
+        </div>
+      </div>
+      <div class="menu-block customscroll">
+        <div class="sidebar-menu">
+          <ul id="accordion-menu">
+            <li>
+              <a href="dashboard.html" class="dropdown-toggle no-arrow">
+                <span class="micon bi bi-speedometer2"></span>
+                <span class="mtext">Dashboard</span>
+              </a>
+            </li>
+
+            <li>
+              <div class="dropdown-divider"></div>
+            </li>
+            <li>
+              <div class="sidebar-small-cap">Materi Pembelajaran</div>
+            </li>
+            <li>
+              <a href="materi.html" class="dropdown-toggle no-arrow">
+                <span class="micon fas fa-book-open"></span>
+                <span class="mtext">Kelola Materi</span>
+              </a>
+            </li>
+            <li>
+              <a href="tambah_materi.html" class="dropdown-toggle no-arrow">
+                <span class="micon fas fa-plus-circle"></span>
+                <span class="mtext">Tambah Materi Baru</span>
+              </a>
+            </li>
+            <li>
+              <a href="kategori.html" class="dropdown-toggle no-arrow">
+                <span class="micon fas fa-th-list"></span>
+                <span class="mtext">Kategori Kursus</span>
+              </a>
+            </li>
+
+            <li>
+              <div class="dropdown-divider mt-0"></div>
+            </li>
+            <li>
+              <div class="sidebar-small-cap">Manajemen</div>
+            </li>
+            <li>
+              <a href="users.html" class="dropdown-toggle no-arrow active">
+                <span class="micon fas fa-user-friends"></span>
+                <span class="mtext">Manajemen Peserta</span>
+              </a>
+            </li>
+            <li>
+              <a href="feedback.html" class="dropdown-toggle no-arrow">
+                <span class="micon fas fa-question-circle"></span>
+                <span class="mtext">Feedback</span>
+              </a>
+            </li>
+            <li>
+              <div class="sidebar-small-cap">Keluar</div>
+            </li>
+            <li>
+              <a id="keluar" onclick="logout()" class="dropdown-toggle no-arrow" href="javascript:void(0);">
+                <span class="micon fas fa-sign-out-alt"></span>
+                <span class="mtext">Logout</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-menu-overlay"></div>
+
+    <div class="main-container">
+      <div id="main-dashboard-content">
+        <div class="dashboard-header">
+          <div class="row align-items-center">
+            <div class="col-md-8">
+              <h2 class="mb-2 text-netus-white">Kelola Peserta Pelatihan</h2>
+              <p class="mb-0 text-netus-white">Kelola data peserta program pelatihan UMKM</p>
+            </div>
+            <div class="col-md-4 text-md-right my-2">
+              <button class="btn btn-primary" onclick="openAddParticipantModal()"><i class="fas fa-user-plus mr-2"></i>Tambah Peserta</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FILTER CARD -->
+        <div class="card card-box shadow mt-2 rounded">
+          <div class="card-body">
+            <div class="mb-3 border border-netus-primary rounded">
+              <!-- Header Filter -->
+              <div class="p-2 d-flex justify-content-between bg-netus-gray-700">
+                <div class="d-flex align-items-center">
+                  <div class="icon m-2 text-netus-gray-200"><i class="dw dw-filter2 me-2"></i>Filter</div>
+                  <!-- Items per page -->
+                  <div class="mb-2 mb-xl-0">
+                    <select id="perPage" class="custom-select custom-select-sm form-control form-control-sm">
+                      <option value="10">10</option>
+                      <option value="25">25</option>
+                      <option value="50">50</option>
+                    </select>
+                  </div>
+                </div>
+                <button class="btn btn-sm btn-danger text-white border border-danger bg-netus-danger-rgb-5" onclick="resetFilters()"><i class="me-2 bi bi-x-circle"></i>Clear Filter</button>
+              </div>
+              <div class="card-content">
+                <div class="card-body">
+                  <div class="row">
+                    <!-- Filter Columns -->
+                    <div class="col-xl-3 col-sm-6 mb-3 mb-xl-0">
+                      <select id="statusFilter" class="custom-select custom-select-sm form-control form-control-sm">
+                        <option value="">Semua Status</option>
+                        <option value="active">Aktif</option>
+                        <option value="inactive">Nonaktif</option>
+                        <option value="completed">Selesai</option>
+                      </select>
+                    </div>
+                    <div class="col-xl-3 col-sm-6 mb-3 mb-xl-0">
+                      <select id="categoryFilter" class="custom-select custom-select-sm form-control form-control-sm">
+                        <option value="">Semua Kategori</option>
+                        <option value="pemasaran">Pemasaran</option>
+                        <option value="keuangan">Keuangan</option>
+                        <option value="operasional">Operasional</option>
+                        <option value="penjualan">Penjualan</option>
+                      </select>
+                    </div>
+                    <div class="col-xl-3 col-sm-6 mb-3 mb-xl-0">
+                      <select id="sortBy" class="custom-select custom-select-sm form-control form-control-sm">
+                        <option value="newest">Terbaru</option>
+                        <option value="oldest">Terlama</option>
+                        <option value="name">Nama A-Z</option>
+                        <option value="progress">Progress Tertinggi</option>
+                      </select>
+                    </div>
+                    <div class="col-xl-3 col-sm-12 mb-2 mb-xl-0">
+                      <input type="text" id="searchInput" class="form-control form-control-sm" placeholder="Cari peserta..." />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TABLE PESERTA -->
+            <div class="table-responsive border-0 rounded-2">
+              <table class="table align-middle p-4 mb-0">
+                <thead class="bg-netus-gray-100 border-bottom border-0">
+                  <tr class="bg-light border-bottom">
+                    <th scope="col" class="border-0" style="width: 3%">No.</th>
+                    <th scope="col" class="border-0 rounded-end text-center" style="width: 15%">Aksi</th>
+                    <th scope="col" class="border-0" style="width: 20%">
+                      <div class="d-flex align-items-center cursor-pointer" onclick="sortTable('name')">
+                        <span>Nama Peserta</span>
+                        <div class="ms-1">
+                          <i class="ms-2 fa fa-sort text-muted"></i>
+                        </div>
+                      </div>
+                    </th>
+                    <th scope="col" class="border-0" style="width: 20%">
+                      <div class="d-flex align-items-center cursor-pointer" onclick="sortTable('email')">
+                        <span>Email & Telepon</span>
+                        <div class="ms-1">
+                          <i class="ms-2 fa fa-sort text-muted"></i>
+                        </div>
+                      </div>
+                    </th>
+                    <th scope="col" class="border-0" style="width: 15%">
+                      <div class="d-flex align-items-center cursor-pointer" onclick="sortTable('business')">
+                        <span>Usaha</span>
+                        <div class="ms-1">
+                          <i class="ms-2 fa fa-sort text-muted"></i>
+                        </div>
+                      </div>
+                    </th>
+                    <th scope="col" class="border-0 text-center" style="width: 12%">
+                      <div class="d-flex align-items-center cursor-pointer justify-content-center" onclick="sortTable('progress')">
+                        <span>Progress</span>
+                        <div class="ms-1">
+                          <i class="ms-2 fa fa-sort text-muted"></i>
+                        </div>
+                      </div>
+                    </th>
+                    <th scope="col" class="border-0 text-center" style="width: 10%">Status</th>
+                    <th scope="col" class="border-0" style="width: 15%">
+                      <div class="d-flex align-items-center cursor-pointer" onclick="sortTable('joined')">
+                        <span>Bergabung</span>
+                        <div class="ms-1">
+                          <i class="ms-2 fa fa-sort text-muted"></i>
+                        </div>
+                      </div>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="participantsTableBody">
+                  <!-- Data akan diisi oleh JavaScript -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- PAGINATION -->
+            <div class="card-footer bg-transparent px-0">
+              <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center mb-0" id="paginationContainer">
+                  <li class="page-item disabled">
+                    <a class="page-link" href="#" tabindex="-1">Previous</a>
+                  </li>
+                  <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                  <li class="page-item"><a class="page-link" href="#">2</a></li>
+                  <li class="page-item"><a class="page-link" href="#">3</a></li>
+                  <li class="page-item">
+                    <a class="page-link" href="#">Next</a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL TAMBAH PESERTA -->
+    <div class="modal fade" id="addParticipantModal" tabindex="-1" aria-labelledby="addParticipantModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="addParticipantModalLabel">Tambah Peserta Baru</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form id="addParticipantForm">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="participantName">Nama Lengkap *</label>
+                    <input type="text" class="form-control" id="participantName" required placeholder="Masukkan nama lengkap" />
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="participantEmail">Email *</label>
+                    <input type="email" class="form-control" id="participantEmail" required placeholder="Masukkan email" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="participantPhone">Nomor Telepon</label>
+                    <input type="tel" class="form-control" id="participantPhone" placeholder="Masukkan nomor telepon" />
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="participantBusiness">Nama Usaha *</label>
+                    <input type="text" class="form-control" id="participantBusiness" required placeholder="Masukkan nama usaha" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="participantCategory">Kategori Pelatihan *</label>
+                    <select class="form-control" id="participantCategory" required>
+                      <option value="">Pilih kategori</option>
+                      <option value="pemasaran">Pemasaran Digital</option>
+                      <option value="keuangan">Manajemen Keuangan</option>
+                      <option value="operasional">Operasional</option>
+                      <option value="penjualan">Penjualan</option>
+                      <option value="legalitas">Legalitas</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="participantStatus">Status *</label>
+                    <select class="form-control" id="participantStatus" required>
+                      <option value="active">Aktif</option>
+                      <option value="inactive">Nonaktif</option>
+                      <option value="completed">Selesai</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="participantAddress">Alamat Usaha</label>
+                <textarea class="form-control" id="participantAddress" rows="2" placeholder="Masukkan alamat usaha"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="participantNotes">Catatan</label>
+                <textarea class="form-control" id="participantNotes" rows="2" placeholder="Masukkan catatan tambahan"></textarea>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-primary" onclick="saveParticipant()">Simpan Peserta</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL EDIT PESERTA -->
+    <div class="modal fade" id="editParticipantModal" tabindex="-1" aria-labelledby="editParticipantModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="editParticipantModalLabel">Edit Data Peserta</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form id="editParticipantForm">
+              <input type="hidden" id="editParticipantId" />
+
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="editParticipantName">Nama Lengkap *</label>
+                    <input type="text" class="form-control" id="editParticipantName" required />
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="editParticipantEmail">Email *</label>
+                    <input type="email" class="form-control" id="editParticipantEmail" required />
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="editParticipantPhone">Nomor Telepon</label>
+                    <input type="tel" class="form-control" id="editParticipantPhone" />
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="editParticipantBusiness">Nama Usaha *</label>
+                    <input type="text" class="form-control" id="editParticipantBusiness" required />
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="editParticipantCategory">Kategori Pelatihan *</label>
+                    <select class="form-control" id="editParticipantCategory" required>
+                      <option value="">Pilih kategori</option>
+                      <option value="pemasaran">Pemasaran Digital</option>
+                      <option value="keuangan">Manajemen Keuangan</option>
+                      <option value="operasional">Operasional</option>
+                      <option value="penjualan">Penjualan</option>
+                      <option value="legalitas">Legalitas</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="editParticipantStatus">Status *</label>
+                    <select class="form-control" id="editParticipantStatus" required>
+                      <option value="active">Aktif</option>
+                      <option value="inactive">Nonaktif</option>
+                      <option value="completed">Selesai</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="editParticipantAddress">Alamat Usaha</label>
+                <textarea class="form-control" id="editParticipantAddress" rows="2"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="editParticipantNotes">Catatan</label>
+                <textarea class="form-control" id="editParticipantNotes" rows="2"></textarea>
+              </div>
+
+              <div class="row mt-3">
+                <div class="col-md-6">
+                  <div class="card bg-light">
+                    <div class="card-body">
+                      <h6 class="card-title">Statistik Pembelajaran</h6>
+                      <div class="d-flex justify-content-between">
+                        <span>Progress:</span>
+                        <strong id="editParticipantProgress">0%</strong>
+                      </div>
+                      <div class="d-flex justify-content-between">
+                        <span>Materi Diselesaikan:</span>
+                        <strong id="editParticipantCompleted">0</strong>
+                      </div>
+                      <div class="d-flex justify-content-between">
+                        <span>Total Waktu:</span>
+                        <strong id="editParticipantTime">0h</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-primary" onclick="updateParticipant()">Update Peserta</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL HAPUS PESERTA -->
+    <div class="modal fade" id="deleteParticipantModal" tabindex="-1" aria-labelledby="deleteParticipantModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="deleteParticipantModalLabel">Konfirmasi Hapus Peserta</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <p>Apakah Anda yakin ingin menghapus peserta <strong id="deleteParticipantName"></strong>?</p>
+            <p class="text-danger small">
+              <i class="fas fa-exclamation-triangle mr-1"></i>
+              Data yang dihapus tidak dapat dikembalikan. Semua riwayat pembelajaran peserta ini akan hilang.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-danger" onclick="confirmDeleteParticipant()">Hapus Peserta</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL DETAIL PESERTA -->
+    <div class="modal fade" id="detailParticipantModal" tabindex="-1" aria-labelledby="detailParticipantModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="detailParticipantModalLabel">Detail Peserta</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div id="participantDetailContent">
+              <!-- Content akan diisi oleh JavaScript -->
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
+            <button type="button" class="btn btn-primary" onclick="editFromDetail()">Edit Data</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .participant-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 14px;
+      }
+
+      .progress-container {
+        background: #f1f5f9;
+        border-radius: 10px;
+        height: 8px;
+        overflow: hidden;
+      }
+
+      .progress-bar {
+        height: 100%;
+        border-radius: 10px;
+        transition: width 0.3s ease;
+      }
+
+      .progress-success {
+        background: linear-gradient(90deg, #10b981, #34d399);
+      }
+
+      .progress-warning {
+        background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      }
+
+      .progress-info {
+        background: linear-gradient(90deg, #3b82f6, #60a5fa);
+      }
+
+      .status-badge {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+
+      .badge-active {
+        background-color: #d1fae5;
+        color: #065f46;
+      }
+
+      .badge-inactive {
+        background-color: #f3f4f6;
+        color: #6b7280;
+      }
+
+      .badge-completed {
+        background-color: #dbeafe;
+        color: #1e40af;
+      }
+
+      .business-type {
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 0.7rem;
+        background: #f8fafc;
+        color: #64748b;
+        border: 1px solid #e2e8f0;
+      }
+
+      .table tbody tr {
+        transition: background-color 0.2s ease;
+      }
+
+      .table tbody tr:hover {
+        background-color: rgba(0, 123, 255, 0.05);
+      }
+
+      .btn-rounded {
+        border-radius: 6px;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 3rem 1rem;
+        color: #6b7280;
+      }
+
+      .empty-state i {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+      }
+
+      .detail-section {
+        margin-bottom: 1.5rem;
+      }
+
+      .detail-section h6 {
+        color: #374151;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+      }
+
+      .detail-info {
+        background: #f8fafc;
+        padding: 1rem;
+        border-radius: 8px;
+        border-left: 4px solid #3b82f6;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        .table-responsive {
+          font-size: 0.875rem;
+        }
+
+        .btn-rounded {
+          width: 28px;
+          height: 28px;
+          font-size: 0.75rem;
+        }
+
+        .participant-avatar {
+          width: 32px;
+          height: 32px;
+          font-size: 12px;
+        }
+      }
+    </style>
+
+    <script>
+      // Data peserta contoh
+      let participants = [
+        {
+          id: 1,
+          name: "Ahmad Santoso",
+          email: "ahmad.santoso@email.com",
+          phone: "+62 812-3456-7890",
+          business: "Toko Roti Sari Rasa",
+          businessType: "makanan",
+          category: "pemasaran",
+          address: "Jl. Merdeka No. 123, Jakarta Pusat",
+          notes: "Peserta sangat antusias belajar digital marketing",
+          progress: 85,
+          completedMaterials: 12,
+          totalTime: "45h 30m",
+          status: "active",
+          joinedDate: "2024-01-15",
+        },
+        {
+          id: 2,
+          name: "Maria Sari",
+          email: "maria.sari@email.com",
+          phone: "+62 813-9876-5432",
+          business: "Butik Fashion Cantik",
+          businessType: "fashion",
+          category: "keuangan",
+          address: "Jl. Sudirman No. 456, Jakarta Selatan",
+          notes: "Perlu bantuan khusus untuk pembukuan",
+          progress: 60,
+          completedMaterials: 8,
+          totalTime: "32h 15m",
+          status: "active",
+          joinedDate: "2024-01-20",
+        },
+        {
+          id: 3,
+          name: "Budi Pratama",
+          email: "budi.pratama@email.com",
+          phone: "+62 811-2233-4455",
+          business: "Bengkel Motor Sejahtera",
+          businessType: "jasa",
+          category: "operasional",
+          address: "Jl. Pahlawan No. 789, Bandung",
+          notes: "Sudah menyelesaikan semua materi operasional",
+          progress: 100,
+          completedMaterials: 15,
+          totalTime: "68h 20m",
+          status: "completed",
+          joinedDate: "2024-02-01",
+        },
+        {
+          id: 4,
+          name: "Siti Rahma",
+          email: "siti.rahma@email.com",
+          phone: "+62 817-5566-7788",
+          business: "Kafe Nusantara",
+          businessType: "makanan",
+          category: "penjualan",
+          address: "Jl. Asia Afrika No. 321, Bandung",
+          notes: "Baru bergabung, perlu pendampingan intensif",
+          progress: 25,
+          completedMaterials: 3,
+          totalTime: "12h 45m",
+          status: "active",
+          joinedDate: "2024-02-15",
+        },
+        {
+          id: 5,
+          name: "Rina Wijaya",
+          email: "rina.wijaya@email.com",
+          phone: "+62 818-9988-7766",
+          business: "Toko Kerajinan Handmade",
+          businessType: "kerajinan",
+          category: "pemasaran",
+          address: "Jl. Malioboro No. 654, Yogyakarta",
+          notes: "Sedang istirahat sementara",
+          progress: 45,
+          completedMaterials: 6,
+          totalTime: "28h 10m",
+          status: "inactive",
+          joinedDate: "2024-01-25",
+        },
+      ];
+
+      let currentEditingId = null;
+      let currentDeletingId = null;
+      let currentDetailId = null;
+
+      // Inisialisasi saat halaman dimuat
+      document.addEventListener("DOMContentLoaded", function () {
+        loadParticipants();
+        initializeEventListeners();
+      });
+
+      // Load data peserta ke tabel
+      function loadParticipants() {
+        const tbody = document.getElementById("participantsTableBody");
+
+        if (participants.length === 0) {
+          tbody.innerHTML = `
+      <tr>
+        <td colspan="8" class="text-center py-4">
+          <div class="empty-state">
+            <i class="fas fa-users"></i>
+            <h5>Belum ada peserta</h5>
+            <p>Mulai dengan menambahkan peserta pertama</p>
+            <button class="btn btn-primary mt-2" onclick="openAddParticipantModal()">
+              <i class="fas fa-user-plus mr-2"></i>Tambah Peserta
+            </button>
+          </div>
+        </td>
+      </tr>
+    `;
+          return;
+        }
+
+        let html = "";
+        participants.forEach((participant, index) => {
+          const joinedDate = new Date(participant.joinedDate).toLocaleDateString("id-ID", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+          });
+
+          const initials = participant.name
+            .split(" ")
+            .map((n) => n[0])
+            .join("")
+            .toUpperCase();
+          const progressClass = getProgressClass(participant.progress);
+          const businessTypeLabel = getBusinessTypeLabel(participant.businessType);
+
+          html += `
+      <tr>
+        <td>${index + 1}</td>
+        <td class="aksi" style="justify-items: center;">
+          <div class="d-flex g-1">
+            <button class="btn btn-sm btn-info btn-rounded me-1 mb-0" title="Detail" onclick="openDetailParticipantModal(${participant.id})">
+              <i class="fas fa-eye"></i>
+            </button>
+            <button class="btn btn-sm btn-success btn-rounded me-1 mb-0" title="Edit" onclick="openEditParticipantModal(${participant.id})">
+              <i class="fa fa-edit"></i>
+            </button>
+            <button class="btn btn-sm btn-danger btn-rounded mb-0" title="Hapus" onclick="openDeleteParticipantModal(${participant.id}, '${participant.name}')">
+              <i class="icon-copy fa fa-trash"></i>
+            </button>
+          </div>
+        </td>
+        <td>
+          <div class="d-flex align-items-center">
+            <div class="participant-avatar me-3">
+              ${initials}
+            </div>
+            <div>
+              <h6 class="mb-1">${participant.name}</h6>
+              <span class="business-type">${businessTypeLabel}</span>
+            </div>
+          </div>
+        </td>
+        <td>
+          <div class="mb-1">
+            <i class="fas fa-envelope text-muted mr-2"></i>
+            <small>${participant.email}</small>
+          </div>
+          <div>
+            <i class="fas fa-phone text-muted mr-2"></i>
+            <small>${participant.phone}</small>
+          </div>
+        </td>
+        <td>
+          <h6 class="mb-1">${participant.business}</h6>
+          <small class="text-muted">${participant.category}</small>
+        </td>
+        <td class="text-center">
+          <div class="mb-2">
+            <strong>${participant.progress}%</strong>
+          </div>
+          <div class="progress-container">
+            <div class="progress-bar ${progressClass}" style="width: ${participant.progress}%"></div>
+          </div>
+          <small class="text-muted">${participant.completedMaterials} materi</small>
+        </td>
+        <td class="text-center">
+          <span class="status-badge ${getStatusClass(participant.status)}">
+            ${getStatusLabel(participant.status)}
+          </span>
+        </td>
+        <td>
+          <small class="text-muted">${joinedDate}</small>
+        </td>
+      </tr>
+    `;
+        });
+
+        tbody.innerHTML = html;
+      }
+
+      // Helper functions
+      function getProgressClass(progress) {
+        if (progress >= 80) return "progress-success";
+        if (progress >= 50) return "progress-warning";
+        return "progress-info";
+      }
+
+      function getStatusClass(status) {
+        switch (status) {
+          case "active":
+            return "badge-active";
+          case "inactive":
+            return "badge-inactive";
+          case "completed":
+            return "badge-completed";
+          default:
+            return "badge-inactive";
+        }
+      }
+
+      function getStatusLabel(status) {
+        switch (status) {
+          case "active":
+            return "Aktif";
+          case "inactive":
+            return "Nonaktif";
+          case "completed":
+            return "Selesai";
+          default:
+            return "Nonaktif";
+        }
+      }
+
+      function getBusinessTypeLabel(type) {
+        const types = {
+          makanan: "Makanan & Minuman",
+          fashion: "Fashion",
+          jasa: "Jasa",
+          kerajinan: "Kerajinan",
+          retail: "Retail",
+        };
+        return types[type] || "Lainnya";
+      }
+
+      // Event listeners
+      function initializeEventListeners() {
+        // Search functionality
+        document.getElementById("searchInput").addEventListener("input", function (e) {
+          filterParticipants(e.target.value);
+        });
+
+        // Filter status
+        document.getElementById("statusFilter").addEventListener("change", function (e) {
+          filterParticipants();
+        });
+
+        // Filter category
+        document.getElementById("categoryFilter").addEventListener("change", function (e) {
+          filterParticipants();
+        });
+
+        // Sort by
+        document.getElementById("sortBy").addEventListener("change", function (e) {
+          sortParticipants(e.target.value);
+        });
+      }
+
+      // Filter participants
+      function filterParticipants(searchTerm = "") {
+        const statusFilter = document.getElementById("statusFilter").value;
+        const categoryFilter = document.getElementById("categoryFilter").value;
+
+        let filtered = participants.filter((participant) => {
+          const matchesSearch =
+            participant.name.toLowerCase().includes(searchTerm.toLowerCase()) || participant.email.toLowerCase().includes(searchTerm.toLowerCase()) || participant.business.toLowerCase().includes(searchTerm.toLowerCase());
+          const matchesStatus = !statusFilter || participant.status === statusFilter;
+          const matchesCategory = !categoryFilter || participant.category === categoryFilter;
+
+          return matchesSearch && matchesStatus && matchesCategory;
+        });
+
+        renderFilteredParticipants(filtered);
+      }
+
+      function renderFilteredParticipants(filteredParticipants) {
+        const tbody = document.getElementById("participantsTableBody");
+
+        if (filteredParticipants.length === 0) {
+          tbody.innerHTML = `
+      <tr>
+        <td colspan="8" class="text-center py-4">
+          <div class="empty-state">
+            <i class="fas fa-search"></i>
+            <h5>Tidak ada hasil ditemukan</h5>
+            <p>Coba ubah kata kunci pencarian atau filter</p>
+          </div>
+        </td>
+      </tr>
+    `;
+          return;
+        }
+
+        let html = "";
+        filteredParticipants.forEach((participant, index) => {
+          const joinedDate = new Date(participant.joinedDate).toLocaleDateString("id-ID", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+          });
+
+          const initials = participant.name
+            .split(" ")
+            .map((n) => n[0])
+            .join("")
+            .toUpperCase();
+          const progressClass = getProgressClass(participant.progress);
+          const businessTypeLabel = getBusinessTypeLabel(participant.businessType);
+
+          html += `
+      <tr>
+        <td>${index + 1}</td>
+        <td class="aksi" style="justify-items: center;">
+          <div class="d-flex g-1">
+            <button class="btn btn-sm btn-info btn-rounded me-1 mb-0" title="Detail" onclick="openDetailParticipantModal(${participant.id})">
+              <i class="fas fa-eye"></i>
+            </button>
+            <button class="btn btn-sm btn-success btn-rounded me-1 mb-0" title="Edit" onclick="openEditParticipantModal(${participant.id})">
+              <i class="fa fa-edit"></i>
+            </button>
+            <button class="btn btn-sm btn-danger btn-rounded mb-0" title="Hapus" onclick="openDeleteParticipantModal(${participant.id}, '${participant.name}')">
+              <i class="icon-copy fa fa-trash"></i>
+            </button>
+          </div>
+        </td>
+        <td>
+          <div class="d-flex align-items-center">
+            <div class="participant-avatar me-3">
+              ${initials}
+            </div>
+            <div>
+              <h6 class="mb-1">${participant.name}</h6>
+              <span class="business-type">${businessTypeLabel}</span>
+            </div>
+          </div>
+        </td>
+        <td>
+          <div class="mb-1">
+            <i class="fas fa-envelope text-muted mr-2"></i>
+            <small>${participant.email}</small>
+          </div>
+          <div>
+            <i class="fas fa-phone text-muted mr-2"></i>
+            <small>${participant.phone}</small>
+          </div>
+        </td>
+        <td>
+          <h6 class="mb-1">${participant.business}</h6>
+          <small class="text-muted">${participant.category}</small>
+        </td>
+        <td class="text-center">
+          <div class="mb-2">
+            <strong>${participant.progress}%</strong>
+          </div>
+          <div class="progress-container">
+            <div class="progress-bar ${progressClass}" style="width: ${participant.progress}%"></div>
+          </div>
+          <small class="text-muted">${participant.completedMaterials} materi</small>
+        </td>
+        <td class="text-center">
+          <span class="status-badge ${getStatusClass(participant.status)}">
+            ${getStatusLabel(participant.status)}
+          </span>
+        </td>
+        <td>
+          <small class="text-muted">${joinedDate}</small>
+        </td>
+      </tr>
+    `;
+        });
+
+        tbody.innerHTML = html;
+      }
+
+      // Sort participants
+      function sortParticipants(criteria) {
+        let sorted = [...participants];
+
+        switch (criteria) {
+          case "newest":
+            sorted.sort((a, b) => new Date(b.joinedDate) - new Date(a.joinedDate));
+            break;
+          case "oldest":
+            sorted.sort((a, b) => new Date(a.joinedDate) - new Date(b.joinedDate));
+            break;
+          case "name":
+            sorted.sort((a, b) => a.name.localeCompare(b.name));
+            break;
+          case "progress":
+            sorted.sort((a, b) => b.progress - a.progress);
+            break;
+        }
+
+        renderFilteredParticipants(sorted);
+      }
+
+      function sortTable(column) {
+        console.log(`Sorting by ${column}`);
+      }
+
+      // Modal functions
+      function openAddParticipantModal() {
+        document.getElementById("addParticipantForm").reset();
+        $("#addParticipantModal").modal("show");
+      }
+
+      function openEditParticipantModal(id) {
+        const participant = participants.find((p) => p.id === id);
+        if (!participant) return;
+
+        currentEditingId = id;
+
+        // Isi form dengan data peserta
+        document.getElementById("editParticipantId").value = participant.id;
+        document.getElementById("editParticipantName").value = participant.name;
+        document.getElementById("editParticipantEmail").value = participant.email;
+        document.getElementById("editParticipantPhone").value = participant.phone;
+        document.getElementById("editParticipantBusiness").value = participant.business;
+        document.getElementById("editParticipantCategory").value = participant.category;
+        document.getElementById("editParticipantStatus").value = participant.status;
+        document.getElementById("editParticipantAddress").value = participant.address;
+        document.getElementById("editParticipantNotes").value = participant.notes;
+
+        // Isi statistik
+        document.getElementById("editParticipantProgress").textContent = participant.progress + "%";
+        document.getElementById("editParticipantCompleted").textContent = participant.completedMaterials;
+        document.getElementById("editParticipantTime").textContent = participant.totalTime;
+
+        $("#editParticipantModal").modal("show");
+      }
+
+      function openDetailParticipantModal(id) {
+        const participant = participants.find((p) => p.id === id);
+        if (!participant) return;
+
+        currentDetailId = id;
+
+        const joinedDate = new Date(participant.joinedDate).toLocaleDateString("id-ID", {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
+
+        const initials = participant.name
+          .split(" ")
+          .map((n) => n[0])
+          .join("")
+          .toUpperCase();
+        const progressClass = getProgressClass(participant.progress);
+
+        const detailHtml = `
+    <div class="detail-section">
+      <div class="d-flex align-items-center mb-4">
+        <div class="participant-avatar me-3" style="width: 60px; height: 60px; font-size: 20px;">
+          ${initials}
+        </div>
+        <div>
+          <h4 class="mb-1">${participant.name}</h4>
+          <p class="text-muted mb-0">${participant.business} • ${getBusinessTypeLabel(participant.businessType)}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6">
+        <div class="detail-section">
+          <h6>Informasi Kontak</h6>
+          <div class="detail-info">
+            <div class="mb-2">
+              <i class="fas fa-envelope mr-2 text-primary"></i>
+              <strong>Email:</strong> ${participant.email}
+            </div>
+            <div class="mb-2">
+              <i class="fas fa-phone mr-2 text-primary"></i>
+              <strong>Telepon:</strong> ${participant.phone}
+            </div>
+            <div>
+              <i class="fas fa-map-marker-alt mr-2 text-primary"></i>
+              <strong>Alamat:</strong> ${participant.address}
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6">
+        <div class="detail-section">
+          <h6>Informasi Pelatihan</h6>
+          <div class="detail-info">
+            <div class="mb-2">
+              <i class="fas fa-book mr-2 text-primary"></i>
+              <strong>Kategori:</strong> ${participant.category}
+            </div>
+            <div class="mb-2">
+              <i class="fas fa-calendar mr-2 text-primary"></i>
+              <strong>Bergabung:</strong> ${joinedDate}
+            </div>
+            <div>
+              <i class="fas fa-circle mr-2 text-primary"></i>
+              <strong>Status:</strong> 
+              <span class="status-badge ${getStatusClass(participant.status)}">
+                ${getStatusLabel(participant.status)}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <h6>Progress Pembelajaran</h6>
+      <div class="detail-info">
+        <div class="row text-center">
+          <div class="col-md-4 mb-3">
+            <div class="display-4 text-primary font-weight-bold">${participant.progress}%</div>
+            <small class="text-muted">Total Progress</small>
+          </div>
+          <div class="col-md-4 mb-3">
+            <div class="display-4 text-success font-weight-bold">${participant.completedMaterials}</div>
+            <small class="text-muted">Materi Selesai</small>
+          </div>
+          <div class="col-md-4 mb-3">
+            <div class="display-4 text-info font-weight-bold">${participant.totalTime}</div>
+            <small class="text-muted">Total Waktu</small>
+          </div>
+        </div>
+        <div class="progress-container mt-2">
+          <div class="progress-bar ${progressClass}" style="width: ${participant.progress}%"></div>
+        </div>
+      </div>
+    </div>
+
+    ${
+      participant.notes
+        ? `
+    <div class="detail-section">
+      <h6>Catatan</h6>
+      <div class="detail-info">
+        <p class="mb-0">${participant.notes}</p>
+      </div>
+    </div>
+    `
+        : ""
+    }
+  `;
+
+        document.getElementById("participantDetailContent").innerHTML = detailHtml;
+        $("#detailParticipantModal").modal("show");
+      }
+
+      function openDeleteParticipantModal(id, name) {
+        currentDeletingId = id;
+        document.getElementById("deleteParticipantName").textContent = name;
+        $("#deleteParticipantModal").modal("show");
+      }
+
+      // CRUD Operations
+      function saveParticipant() {
+        const name = document.getElementById("participantName").value.trim();
+        const email = document.getElementById("participantEmail").value.trim();
+        const phone = document.getElementById("participantPhone").value.trim();
+        const business = document.getElementById("participantBusiness").value.trim();
+        const category = document.getElementById("participantCategory").value;
+        const status = document.getElementById("participantStatus").value;
+        const address = document.getElementById("participantAddress").value.trim();
+        const notes = document.getElementById("participantNotes").value.trim();
+
+        if (!name || !email || !business || !category) {
+          alert("Semua field yang bertanda * harus diisi");
+          return;
+        }
+
+        // Check if email already exists
+        if (participants.some((p) => p.email.toLowerCase() === email.toLowerCase())) {
+          alert("Email sudah terdaftar");
+          return;
+        }
+
+        // Create new participant
+        const newParticipant = {
+          id: Date.now(),
+          name,
+          email,
+          phone,
+          business,
+          businessType: "makanan", // Default, bisa disesuaikan
+          category,
+          address,
+          notes,
+          progress: 0,
+          completedMaterials: 0,
+          totalTime: "0h",
+          status,
+          joinedDate: new Date().toISOString().split("T")[0],
+        };
+
+        participants.push(newParticipant);
+
+        // Close modal and refresh table
+        $("#addParticipantModal").modal("hide");
+        loadParticipants();
+
+        // Show success message
+        showAlert("success", `Peserta "${name}" berhasil ditambahkan`);
+      }
+
+      function updateParticipant() {
+        const id = currentEditingId;
+        const name = document.getElementById("editParticipantName").value.trim();
+        const email = document.getElementById("editParticipantEmail").value.trim();
+        const phone = document.getElementById("editParticipantPhone").value.trim();
+        const business = document.getElementById("editParticipantBusiness").value.trim();
+        const category = document.getElementById("editParticipantCategory").value;
+        const status = document.getElementById("editParticipantStatus").value;
+        const address = document.getElementById("editParticipantAddress").value.trim();
+        const notes = document.getElementById("editParticipantNotes").value.trim();
+
+        if (!name || !email || !business || !category) {
+          alert("Semua field yang bertanda * harus diisi");
+          return;
+        }
+
+        // Check if email already exists (excluding current participant)
+        if (participants.some((p) => p.id !== id && p.email.toLowerCase() === email.toLowerCase())) {
+          alert("Email sudah terdaftar");
+          return;
+        }
+
+        // Update participant
+        const participantIndex = participants.findIndex((p) => p.id === id);
+        if (participantIndex !== -1) {
+          participants[participantIndex] = {
+            ...participants[participantIndex],
+            name,
+            email,
+            phone,
+            business,
+            category,
+            status,
+            address,
+            notes,
+          };
+        }
+
+        // Close modal and refresh table
+        $("#editParticipantModal").modal("hide");
+        loadParticipants();
+
+        // Show success message
+        showAlert("success", `Data peserta "${name}" berhasil diupdate`);
+      }
+
+      function confirmDeleteParticipant() {
+        const id = currentDeletingId;
+        const participant = participants.find((p) => p.id === id);
+
+        if (!participant) return;
+
+        // Delete participant
+        participants = participants.filter((p) => p.id !== id);
+
+        // Close modal and refresh table
+        $("#deleteParticipantModal").modal("hide");
+        loadParticipants();
+
+        // Show success message
+        showAlert("success", `Peserta "${participant.name}" berhasil dihapus`);
+      }
+
+      function editFromDetail() {
+        $("#detailParticipantModal").modal("hide");
+        setTimeout(() => {
+          openEditParticipantModal(currentDetailId);
+        }, 300);
+      }
+
+      // Utility functions
+      function resetFilters() {
+        document.getElementById("searchInput").value = "";
+        document.getElementById("statusFilter").value = "";
+        document.getElementById("categoryFilter").value = "";
+        document.getElementById("sortBy").value = "newest";
+        loadParticipants();
+      }
+
+      function showAlert(type, message) {
+        const alertClass = type === "success" ? "alert-success" : "alert-danger";
+        const alertHtml = `
+    <div class="alert ${alertClass} alert-dismissible fade show" role="alert" style="position: fixed; top: 20px; right: 20px; z-index: 9999; min-width: 300px;">
+      ${message}
+      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+  `;
+
+        // Remove existing alerts
+        document.querySelectorAll(".alert-dismissible").forEach((alert) => alert.remove());
+
+        // Add new alert
+        document.body.insertAdjacentHTML("beforeend", alertHtml);
+
+        // Auto remove after 3 seconds
+        setTimeout(() => {
+          const alert = document.querySelector(".alert-dismissible");
+          if (alert) alert.remove();
+        }, 3000);
+      }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- js -->
+    <script src="/back/vendors/scripts/core.js"></script>
+    <script src="/back/vendors/scripts/script.min.js"></script>
+    <script src="/back/vendors/scripts/process.js"></script>
+    <script src="/back/vendors/scripts/layout-settings.js"></script>
+    <script src="/back/boostrap/js/bootstrap.min.js"></script>
+    <script src="/extra-assets/jquery-ui-1.14.1/jquery-ui.min.js"></script>
+    <script src="assets/js/auth.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1326 @@
+/* ============================================= */
+/*               BACKGROUND COLORS               */
+/* ============================================= */
+
+/* Special Backgrounds */
+.primaryBg {
+    background-color: var(--nav-small) !important;
+}
+
+.bodyBg {
+    background-color: var(--netus-body-bg) !important;
+}
+
+.bg-brand {
+    background-color: var(--brand-color) !important;
+}
+.bg-transparent {
+    background-color: transparent !important;
+}
+/* Gray Scale Backgrounds */
+.bg-gray-100 {
+    background-color: var(--netus-gray-100) !important;
+}
+.bg-gray-200 {
+    background-color: var(--netus-gray-200) !important;
+}
+.bg-gray-300 {
+    background-color: var(--netus-gray-300) !important;
+}
+.bg-gray-400 {
+    background-color: var(--netus-gray-400) !important;
+}
+.bg-gray-500 {
+    background-color: var(--netus-gray-500) !important;
+}
+
+/* Theme Background Colors */
+.bg-dark {
+    background-color: var(--netus-dark) !important;
+    color: var(--netus-white) !important;
+    border-color: var(--netus-dark) !important;
+}
+
+.bg-light {
+    background-color: var(--netus-light) !important;
+    color: var(--netus-dark) !important;
+    border-color: var(--netus-light) !important;
+}
+
+.bg-secondary {
+    background-color: var(--netus-secondary) !important;
+}
+
+.bg-primary {
+    background-color: var(--netus-primary) !important;
+}
+
+.bg-success {
+    background-color: var(--netus-success) !important;
+}
+
+.bg-danger {
+    background-color: var(--netus-danger) !important;
+    color: var(--netus-white) !important;
+    border-color: var(--netus-danger) !important;
+}
+
+.bg-warning {
+    background-color: var(--netus-warning) !important;
+    color: var(--netus-white) !important;
+    border-color: var(--netus-warning) !important;
+}
+
+.bg-info {
+    background-color: var(--netus-info) !important;
+    color: var(--netus-white) !important;
+    border-color: var(--netus-info) !important;
+}
+
+/* Color Palette Backgrounds */
+.bg-netus-white {
+    background-color: var(--netus-white);
+}
+.bg-netus-black {
+    background-color: var(--netus-black);
+}
+.bg-netus-blue {
+    background-color: var(--netus-blue);
+}
+.bg-netus-indigo {
+    background-color: var(--netus-indigo);
+}
+.bg-netus-purple {
+    background-color: var(--netus-purple);
+}
+.bg-netus-pink {
+    background-color: var(--netus-pink);
+}
+.bg-netus-red {
+    background-color: var(--netus-red);
+}
+.bg-netus-orange {
+    background-color: var(--netus-orange);
+}
+.bg-netus-yellow {
+    background-color: var(--netus-yellow);
+}
+.bg-netus-green {
+    background-color: var(--netus-green);
+}
+.bg-netus-teal {
+    background-color: var(--netus-teal);
+}
+.bg-netus-cyan {
+    background-color: var(--netus-cyan);
+}
+
+/* Extended Gray Scale Backgrounds */
+.bg-netus-gray-100 {
+    background-color: var(--netus-gray-100);
+}
+.bg-netus-gray-200 {
+    background-color: var(--netus-gray-200) !important;
+}
+.bg-netus-gray-300 {
+    background-color: var(--netus-gray-300) !important;
+}
+.bg-netus-gray-400 {
+    background-color: var(--netus-gray-400) !important;
+}
+.bg-netus-gray-500 {
+    background-color: var(--netus-gray-500) !important;
+}
+.bg-netus-gray-600 {
+    background-color: var(--netus-gray-600) !important;
+}
+.bg-netus-gray-700 {
+    background-color: var(--netus-gray-700) !important;
+}
+.bg-netus-gray-800 {
+    background-color: var(--netus-gray-800) !important;
+}
+.bg-netus-gray-900 {
+    background-color: var(--netus-gray-900) !important;
+}
+
+/* Theme Background Colors (Extended) */
+.bg-netus-primary {
+    background-color: var(--netus-primary);
+}
+.bg-netus-secondary {
+    background-color: var(--netus-secondary);
+}
+.bg-netus-success {
+    background-color: var(--netus-success);
+}
+.bg-netus-info {
+    background-color: var(--netus-info);
+}
+.bg-netus-warning {
+    background-color: var(--netus-warning);
+}
+.bg-netus-danger {
+    background-color: var(--netus-danger);
+}
+.bg-netus-light {
+    background-color: var(--netus-light);
+}
+.bg-netus-dark {
+    background-color: var(--netus-dark);
+}
+
+/* Bootstrap Override */
+.bg-dark {
+    --bs-bg-opacity: 1;
+    background-color: rgba(36, 40, 44, var(--bs-bg-opacity)) !important;
+}
+
+/* ============================================= */
+/*                 TEXT COLORS                   */
+/* ============================================= */
+
+/* Special Text Colors */
+.text-brand {
+    color: var(--brand-color) !important;
+}
+.text-muted {
+    --bs-text-opacity: 1;
+    color: var(--netus-gray-600) !important;
+}
+
+/* Color Palette Text Colors */
+.text-netus-white {
+    color: var(--netus-white) !important;
+}
+.text-netus-black {
+    color: var(--netus-black);
+}
+.text-netus-blue {
+    color: var(--netus-blue);
+}
+.text-netus-indigo {
+    color: var(--netus-indigo);
+}
+.text-netus-purple {
+    color: var(--netus-purple);
+}
+.text-netus-pink {
+    color: var(--netus-pink);
+}
+.text-netus-red {
+    color: var(--netus-red);
+}
+.text-netus-orange {
+    color: var(--netus-orange);
+}
+.text-netus-yellow {
+    color: var(--netus-yellow);
+}
+.text-netus-green {
+    color: var(--netus-green);
+}
+.text-netus-teal {
+    color: var(--netus-teal);
+}
+.text-netus-cyan {
+    color: var(--netus-cyan);
+}
+
+/* Gray Scale Text Colors */
+.text-netus-gray-100 {
+    color: var(--netus-gray-100) !important;
+}
+.text-netus-gray-200 {
+    color: var(--netus-gray-200) !important;
+}
+.text-netus-gray-300 {
+    color: var(--netus-gray-300) !important;
+}
+.text-netus-gray-400 {
+    color: var(--netus-gray-400) !important;
+}
+.text-netus-gray-500 {
+    color: var(--netus-gray-500) !important;
+}
+.text-netus-gray-600 {
+    color: var(--netus-gray-600) !important;
+}
+.text-netus-gray-700 {
+    color: var(--netus-gray-700) !important;
+}
+.text-netus-gray-800 {
+    color: var(--netus-gray-800) !important;
+}
+.text-netus-gray-900 {
+    color: var(--netus-gray-900) !important;
+}
+
+/* Theme Text Colors */
+.text-netus-primary {
+    color: var(--netus-primary-text) !important;
+}
+.text-netus-secondary {
+    color: var(--netus-secondary-text);
+}
+.text-netus-success {
+    color: var(--netus-success-text);
+}
+.text-netus-info {
+    color: var(--netus-info-text);
+}
+.text-netus-warning {
+    color: var(--netus-warning-text);
+}
+.text-netus-danger {
+    color: var(--netus-danger-text);
+}
+.text-netus-light {
+    color: var(--netus-light-text);
+}
+.text-netus-dark {
+    color: var(--netus-dark-text);
+}
+
+/* ============================================= */
+/*             RGB COLORS WITH OPACITY           */
+/* ============================================= */
+
+/* RGB Text Colors - Primary */
+.text-netus-primary-rgb-0 {
+    color: rgba(var(--netus-primary-rgb), 0);
+}
+.text-netus-primary-rgb-1 {
+    color: rgba(var(--netus-primary-rgb), 0.1);
+}
+.text-netus-primary-rgb-2 {
+    color: rgba(var(--netus-primary-rgb), 0.2);
+}
+.text-netus-primary-rgb-3 {
+    color: rgba(var(--netus-primary-rgb), 0.3);
+}
+.text-netus-primary-rgb-4 {
+    color: rgba(var(--netus-primary-rgb), 0.4);
+}
+.text-netus-primary-rgb-5 {
+    color: rgba(var(--netus-primary-rgb), 0.5);
+}
+.text-netus-primary-rgb-6 {
+    color: rgba(var(--netus-primary-rgb), 0.6);
+}
+.text-netus-primary-rgb-7 {
+    color: rgba(var(--netus-primary-rgb), 0.7);
+}
+.text-netus-primary-rgb-8 {
+    color: rgba(var(--netus-primary-rgb), 0.8);
+}
+.text-netus-primary-rgb-9 {
+    color: rgba(var(--netus-primary-rgb), 0.9);
+}
+.text-netus-primary-rgb-10 {
+    color: rgba(var(--netus-primary-rgb), 1);
+}
+
+/* RGB Text Colors - Secondary */
+.text-netus-secondary-rgb-0 {
+    color: rgba(var(--netus-secondary-rgb), 0);
+}
+.text-netus-secondary-rgb-1 {
+    color: rgba(var(--netus-secondary-rgb), 0.1);
+}
+.text-netus-secondary-rgb-2 {
+    color: rgba(var(--netus-secondary-rgb), 0.2);
+}
+.text-netus-secondary-rgb-3 {
+    color: rgba(var(--netus-secondary-rgb), 0.3);
+}
+.text-netus-secondary-rgb-4 {
+    color: rgba(var(--netus-secondary-rgb), 0.4);
+}
+.text-netus-secondary-rgb-5 {
+    color: rgba(var(--netus-secondary-rgb), 0.5);
+}
+.text-netus-secondary-rgb-6 {
+    color: rgba(var(--netus-secondary-rgb), 0.6);
+}
+.text-netus-secondary-rgb-7 {
+    color: rgba(var(--netus-secondary-rgb), 0.7);
+}
+.text-netus-secondary-rgb-8 {
+    color: rgba(var(--netus-secondary-rgb), 0.8);
+}
+.text-netus-secondary-rgb-9 {
+    color: rgba(var(--netus-secondary-rgb), 0.9);
+}
+.text-netus-secondary-rgb-10 {
+    color: rgba(var(--netus-secondary-rgb), 1);
+}
+
+/* RGB Text Colors - Success */
+.text-netus-success-rgb-0 {
+    color: rgba(var(--netus-success-rgb), 0);
+}
+.text-netus-success-rgb-1 {
+    color: rgba(var(--netus-success-rgb), 0.1);
+}
+.text-netus-success-rgb-2 {
+    color: rgba(var(--netus-success-rgb), 0.2);
+}
+.text-netus-success-rgb-3 {
+    color: rgba(var(--netus-success-rgb), 0.3);
+}
+.text-netus-success-rgb-4 {
+    color: rgba(var(--netus-success-rgb), 0.4);
+}
+.text-netus-success-rgb-5 {
+    color: rgba(var(--netus-success-rgb), 0.5);
+}
+.text-netus-success-rgb-6 {
+    color: rgba(var(--netus-success-rgb), 0.6);
+}
+.text-netus-success-rgb-7 {
+    color: rgba(var(--netus-success-rgb), 0.7);
+}
+.text-netus-success-rgb-8 {
+    color: rgba(var(--netus-success-rgb), 0.8);
+}
+.text-netus-success-rgb-9 {
+    color: rgba(var(--netus-success-rgb), 0.9);
+}
+.text-netus-success-rgb-10 {
+    color: rgba(var(--netus-success-rgb), 1);
+}
+
+/* RGB Text Colors - Info */
+.text-netus-info-rgb-0 {
+    color: rgba(var(--netus-info-rgb), 0);
+}
+.text-netus-info-rgb-1 {
+    color: rgba(var(--netus-info-rgb), 0.1);
+}
+.text-netus-info-rgb-2 {
+    color: rgba(var(--netus-info-rgb), 0.2);
+}
+.text-netus-info-rgb-3 {
+    color: rgba(var(--netus-info-rgb), 0.3);
+}
+.text-netus-info-rgb-4 {
+    color: rgba(var(--netus-info-rgb), 0.4);
+}
+.text-netus-info-rgb-5 {
+    color: rgba(var(--netus-info-rgb), 0.5);
+}
+.text-netus-info-rgb-6 {
+    color: rgba(var(--netus-info-rgb), 0.6);
+}
+.text-netus-info-rgb-7 {
+    color: rgba(var(--netus-info-rgb), 0.7);
+}
+.text-netus-info-rgb-8 {
+    color: rgba(var(--netus-info-rgb), 0.8);
+}
+.text-netus-info-rgb-9 {
+    color: rgba(var(--netus-info-rgb), 0.9);
+}
+.text-netus-info-rgb-10 {
+    color: rgba(var(--netus-info-rgb), 1);
+}
+
+/* RGB Text Colors - Warning */
+.text-netus-warning-rgb-0 {
+    color: rgba(var(--netus-warning-rgb), 0);
+}
+.text-netus-warning-rgb-1 {
+    color: rgba(var(--netus-warning-rgb), 0.1);
+}
+.text-netus-warning-rgb-2 {
+    color: rgba(var(--netus-warning-rgb), 0.2);
+}
+.text-netus-warning-rgb-3 {
+    color: rgba(var(--netus-warning-rgb), 0.3);
+}
+.text-netus-warning-rgb-4 {
+    color: rgba(var(--netus-warning-rgb), 0.4);
+}
+.text-netus-warning-rgb-5 {
+    color: rgba(var(--netus-warning-rgb), 0.5);
+}
+.text-netus-warning-rgb-6 {
+    color: rgba(var(--netus-warning-rgb), 0.6);
+}
+.text-netus-warning-rgb-7 {
+    color: rgba(var(--netus-warning-rgb), 0.7);
+}
+.text-netus-warning-rgb-8 {
+    color: rgba(var(--netus-warning-rgb), 0.8);
+}
+.text-netus-warning-rgb-9 {
+    color: rgba(var(--netus-warning-rgb), 0.9);
+}
+.text-netus-warning-rgb-10 {
+    color: rgba(var(--netus-warning-rgb), 1);
+}
+
+/* RGB Text Colors - Danger */
+.text-netus-danger-rgb-0 {
+    color: rgba(var(--netus-danger-rgb), 0);
+}
+.text-netus-danger-rgb-1 {
+    color: rgba(var(--netus-danger-rgb), 0.1);
+}
+.text-netus-danger-rgb-2 {
+    color: rgba(var(--netus-danger-rgb), 0.2);
+}
+.text-netus-danger-rgb-3 {
+    color: rgba(var(--netus-danger-rgb), 0.3);
+}
+.text-netus-danger-rgb-4 {
+    color: rgba(var(--netus-danger-rgb), 0.4);
+}
+.text-netus-danger-rgb-5 {
+    color: rgba(var(--netus-danger-rgb), 0.5);
+}
+.text-netus-danger-rgb-6 {
+    color: rgba(var(--netus-danger-rgb), 0.6);
+}
+.text-netus-danger-rgb-7 {
+    color: rgba(var(--netus-danger-rgb), 0.7);
+}
+.text-netus-danger-rgb-8 {
+    color: rgba(var(--netus-danger-rgb), 0.8);
+}
+.text-netus-danger-rgb-9 {
+    color: rgba(var(--netus-danger-rgb), 0.9);
+}
+.text-netus-danger-rgb-10 {
+    color: rgba(var(--netus-danger-rgb), 1);
+}
+
+/* RGB Text Colors - Light */
+.text-netus-light-rgb-0 {
+    color: rgba(var(--netus-light-rgb), 0);
+}
+.text-netus-light-rgb-1 {
+    color: rgba(var(--netus-light-rgb), 0.1);
+}
+.text-netus-light-rgb-2 {
+    color: rgba(var(--netus-light-rgb), 0.2);
+}
+.text-netus-light-rgb-3 {
+    color: rgba(var(--netus-light-rgb), 0.3);
+}
+.text-netus-light-rgb-4 {
+    color: rgba(var(--netus-light-rgb), 0.4);
+}
+.text-netus-light-rgb-5 {
+    color: rgba(var(--netus-light-rgb), 0.5);
+}
+.text-netus-light-rgb-6 {
+    color: rgba(var(--netus-light-rgb), 0.6);
+}
+.text-netus-light-rgb-7 {
+    color: rgba(var(--netus-light-rgb), 0.7);
+}
+.text-netus-light-rgb-8 {
+    color: rgba(var(--netus-light-rgb), 0.8);
+}
+.text-netus-light-rgb-9 {
+    color: rgba(var(--netus-light-rgb), 0.9);
+}
+.text-netus-light-rgb-10 {
+    color: rgba(var(--netus-light-rgb), 1);
+}
+
+/* RGB Text Colors - Dark */
+.text-netus-dark-rgb-0 {
+    color: rgba(var(--netus-dark-rgb), 0);
+}
+.text-netus-dark-rgb-1 {
+    color: rgba(var(--netus-dark-rgb), 0.1);
+}
+.text-netus-dark-rgb-2 {
+    color: rgba(var(--netus-dark-rgb), 0.2);
+}
+.text-netus-dark-rgb-3 {
+    color: rgba(var(--netus-dark-rgb), 0.3);
+}
+.text-netus-dark-rgb-4 {
+    color: rgba(var(--netus-dark-rgb), 0.4);
+}
+.text-netus-dark-rgb-5 {
+    color: rgba(var(--netus-dark-rgb), 0.5);
+}
+.text-netus-dark-rgb-6 {
+    color: rgba(var(--netus-dark-rgb), 0.6);
+}
+.text-netus-dark-rgb-7 {
+    color: rgba(var(--netus-dark-rgb), 0.7);
+}
+.text-netus-dark-rgb-8 {
+    color: rgba(var(--netus-dark-rgb), 0.8);
+}
+.text-netus-dark-rgb-9 {
+    color: rgba(var(--netus-dark-rgb), 0.9);
+}
+.text-netus-dark-rgb-10 {
+    color: rgba(var(--netus-dark-rgb), 1);
+}
+
+/* RGB Text Colors - White */
+.text-netus-white-rgb-0 {
+    color: rgba(var(--netus-white-rgb), 0);
+}
+.text-netus-white-rgb-1 {
+    color: rgba(var(--netus-white-rgb), 0.1);
+}
+.text-netus-white-rgb-2 {
+    color: rgba(var(--netus-white-rgb), 0.2);
+}
+.text-netus-white-rgb-3 {
+    color: rgba(var(--netus-white-rgb), 0.3);
+}
+.text-netus-white-rgb-4 {
+    color: rgba(var(--netus-white-rgb), 0.4);
+}
+.text-netus-white-rgb-5 {
+    color: rgba(var(--netus-white-rgb), 0.5);
+}
+.text-netus-white-rgb-6 {
+    color: rgba(var(--netus-white-rgb), 0.6);
+}
+.text-netus-white-rgb-7 {
+    color: rgba(var(--netus-white-rgb), 0.7);
+}
+.text-netus-white-rgb-8 {
+    color: rgba(var(--netus-white-rgb), 0.8);
+}
+.text-netus-white-rgb-9 {
+    color: rgba(var(--netus-white-rgb), 0.9);
+}
+.text-netus-white-rgb-10 {
+    color: rgba(var(--netus-white-rgb), 1);
+}
+
+/* RGB Text Colors - Black */
+.text-netus-black-rgb-0 {
+    color: rgba(var(--netus-black-rgb), 0);
+}
+.text-netus-black-rgb-1 {
+    color: rgba(var(--netus-black-rgb), 0.1);
+}
+.text-netus-black-rgb-2 {
+    color: rgba(var(--netus-black-rgb), 0.2);
+}
+.text-netus-black-rgb-3 {
+    color: rgba(var(--netus-black-rgb), 0.3);
+}
+.text-netus-black-rgb-4 {
+    color: rgba(var(--netus-black-rgb), 0.4);
+}
+.text-netus-black-rgb-5 {
+    color: rgba(var(--netus-black-rgb), 0.5);
+}
+.text-netus-black-rgb-6 {
+    color: rgba(var(--netus-black-rgb), 0.6);
+}
+.text-netus-black-rgb-7 {
+    color: rgba(var(--netus-black-rgb), 0.7);
+}
+.text-netus-black-rgb-8 {
+    color: rgba(var(--netus-black-rgb), 0.8);
+}
+.text-netus-black-rgb-9 {
+    color: rgba(var(--netus-black-rgb), 0.9);
+}
+.text-netus-black-rgb-10 {
+    color: rgba(var(--netus-black-rgb), 1);
+}
+
+/* ============================================= */
+/*           RGB BACKGROUNDS WITH OPACITY        */
+/* ============================================= */
+
+/* RGB Background Colors - Primary */
+.bg-netus-primary-rgb-0 {
+    background-color: rgba(var(--netus-primary-rgb), 0);
+}
+.bg-netus-primary-rgb-1 {
+    background-color: rgba(var(--netus-primary-rgb), 0.1);
+}
+.bg-netus-primary-rgb-2 {
+    background-color: rgba(var(--netus-primary-rgb), 0.2);
+}
+.bg-netus-primary-rgb-3 {
+    background-color: rgba(var(--netus-primary-rgb), 0.3);
+}
+.bg-netus-primary-rgb-4 {
+    background-color: rgba(var(--netus-primary-rgb), 0.4);
+}
+.bg-netus-primary-rgb-5 {
+    background-color: rgba(var(--netus-primary-rgb), 0.5);
+}
+.bg-netus-primary-rgb-6 {
+    background-color: rgba(var(--netus-primary-rgb), 0.6);
+}
+.bg-netus-primary-rgb-7 {
+    background-color: rgba(var(--netus-primary-rgb), 0.7);
+}
+.bg-netus-primary-rgb-8 {
+    background-color: rgba(var(--netus-primary-rgb), 0.8);
+}
+.bg-netus-primary-rgb-9 {
+    background-color: rgba(var(--netus-primary-rgb), 0.9);
+}
+.bg-netus-primary-rgb-10 {
+    background-color: rgba(var(--netus-primary-rgb), 1);
+}
+
+/* RGB Background Colors - Secondary */
+.bg-netus-secondary-rgb-0 {
+    background-color: rgba(var(--netus-secondary-rgb), 0);
+}
+.bg-netus-secondary-rgb-1 {
+    background-color: rgba(var(--netus-secondary-rgb), 0.1);
+}
+.bg-netus-secondary-rgb-2 {
+    background-color: rgba(var(--netus-secondary-rgb), 0.2);
+}
+.bg-netus-secondary-rgb-3 {
+    background-color: rgba(var(--netus-secondary-rgb), 0.3);
+}
+.bg-netus-secondary-rgb-4 {
+    background-color: rgba(var(--netus-secondary-rgb), 0.4);
+}
+.bg-netus-secondary-rgb-5 {
+    background-color: rgba(var(--netus-secondary-rgb), 0.5);
+}
+.bg-netus-secondary-rgb-6 {
+    background-color: rgba(var(--netus-secondary-rgb), 0.6);
+}
+.bg-netus-secondary-rgb-7 {
+    background-color: rgba(var(--netus-secondary-rgb), 0.7);
+}
+.bg-netus-secondary-rgb-8 {
+    background-color: rgba(var(--netus-secondary-rgb), 0.8);
+}
+.bg-netus-secondary-rgb-9 {
+    background-color: rgba(var(--netus-secondary-rgb), 0.9);
+}
+.bg-netus-secondary-rgb-10 {
+    background-color: rgba(var(--netus-secondary-rgb), 1);
+}
+
+/* RGB Background Colors - Success */
+.bg-netus-success-rgb-0 {
+    background-color: rgba(var(--netus-success-rgb), 0);
+}
+.bg-netus-success-rgb-1 {
+    background-color: rgba(var(--netus-success-rgb), 0.1);
+}
+.bg-netus-success-rgb-2 {
+    background-color: rgba(var(--netus-success-rgb), 0.2);
+}
+.bg-netus-success-rgb-3 {
+    background-color: rgba(var(--netus-success-rgb), 0.3);
+}
+.bg-netus-success-rgb-4 {
+    background-color: rgba(var(--netus-success-rgb), 0.4);
+}
+.bg-netus-success-rgb-5 {
+    background-color: rgba(var(--netus-success-rgb), 0.5);
+}
+.bg-netus-success-rgb-6 {
+    background-color: rgba(var(--netus-success-rgb), 0.6);
+}
+.bg-netus-success-rgb-7 {
+    background-color: rgba(var(--netus-success-rgb), 0.7);
+}
+.bg-netus-success-rgb-8 {
+    background-color: rgba(var(--netus-success-rgb), 0.8);
+}
+.bg-netus-success-rgb-9 {
+    background-color: rgba(var(--netus-success-rgb), 0.9);
+}
+.bg-netus-success-rgb-10 {
+    background-color: rgba(var(--netus-success-rgb), 1);
+}
+
+/* RGB Background Colors - Info */
+.bg-netus-info-rgb-0 {
+    background-color: rgba(var(--netus-info-rgb), 0);
+}
+.bg-netus-info-rgb-1 {
+    background-color: rgba(var(--netus-info-rgb), 0.1);
+}
+.bg-netus-info-rgb-2 {
+    background-color: rgba(var(--netus-info-rgb), 0.2);
+}
+.bg-netus-info-rgb-3 {
+    background-color: rgba(var(--netus-info-rgb), 0.3);
+}
+.bg-netus-info-rgb-4 {
+    background-color: rgba(var(--netus-info-rgb), 0.4);
+}
+.bg-netus-info-rgb-5 {
+    background-color: rgba(var(--netus-info-rgb), 0.5);
+}
+.bg-netus-info-rgb-6 {
+    background-color: rgba(var(--netus-info-rgb), 0.6);
+}
+.bg-netus-info-rgb-7 {
+    background-color: rgba(var(--netus-info-rgb), 0.7);
+}
+.bg-netus-info-rgb-8 {
+    background-color: rgba(var(--netus-info-rgb), 0.8);
+}
+.bg-netus-info-rgb-9 {
+    background-color: rgba(var(--netus-info-rgb), 0.9);
+}
+.bg-netus-info-rgb-10 {
+    background-color: rgba(var(--netus-info-rgb), 1);
+}
+
+/* RGB Background Colors - Warning */
+.bg-netus-warning-rgb-0 {
+    background-color: rgba(var(--netus-warning-rgb), 0);
+}
+.bg-netus-warning-rgb-1 {
+    background-color: rgba(var(--netus-warning-rgb), 0.1);
+}
+.bg-netus-warning-rgb-2 {
+    background-color: rgba(var(--netus-warning-rgb), 0.2);
+}
+.bg-netus-warning-rgb-3 {
+    background-color: rgba(var(--netus-warning-rgb), 0.3);
+}
+.bg-netus-warning-rgb-4 {
+    background-color: rgba(var(--netus-warning-rgb), 0.4);
+}
+.bg-netus-warning-rgb-5 {
+    background-color: rgba(var(--netus-warning-rgb), 0.5);
+}
+.bg-netus-warning-rgb-6 {
+    background-color: rgba(var(--netus-warning-rgb), 0.6);
+}
+.bg-netus-warning-rgb-7 {
+    background-color: rgba(var(--netus-warning-rgb), 0.7);
+}
+.bg-netus-warning-rgb-8 {
+    background-color: rgba(var(--netus-warning-rgb), 0.8);
+}
+.bg-netus-warning-rgb-9 {
+    background-color: rgba(var(--netus-warning-rgb), 0.9);
+}
+.bg-netus-warning-rgb-10 {
+    background-color: rgba(var(--netus-warning-rgb), 1);
+}
+
+/* RGB Background Colors - Danger */
+.bg-netus-danger-rgb-0 {
+    background-color: rgba(var(--netus-danger-rgb), 0);
+}
+.bg-netus-danger-rgb-1 {
+    background-color: rgba(var(--netus-danger-rgb), 0.1);
+}
+.bg-netus-danger-rgb-2 {
+    background-color: rgba(var(--netus-danger-rgb), 0.2);
+}
+.bg-netus-danger-rgb-3 {
+    background-color: rgba(var(--netus-danger-rgb), 0.3);
+}
+.bg-netus-danger-rgb-4 {
+    background-color: rgba(var(--netus-danger-rgb), 0.4);
+}
+.bg-netus-danger-rgb-5 {
+    background-color: rgba(var(--netus-danger-rgb), 0.5);
+}
+.bg-netus-danger-rgb-6 {
+    background-color: rgba(var(--netus-danger-rgb), 0.6);
+}
+.bg-netus-danger-rgb-7 {
+    background-color: rgba(var(--netus-danger-rgb), 0.7);
+}
+.bg-netus-danger-rgb-8 {
+    background-color: rgba(var(--netus-danger-rgb), 0.8);
+}
+.bg-netus-danger-rgb-9 {
+    background-color: rgba(var(--netus-danger-rgb), 0.9);
+}
+.bg-netus-danger-rgb-10 {
+    background-color: rgba(var(--netus-danger-rgb), 1);
+}
+
+/* RGB Background Colors - Light */
+.bg-netus-light-rgb-0 {
+    background-color: rgba(var(--netus-light-rgb), 0);
+}
+.bg-netus-light-rgb-1 {
+    background-color: rgba(var(--netus-light-rgb), 0.1);
+}
+.bg-netus-light-rgb-2 {
+    background-color: rgba(var(--netus-light-rgb), 0.2);
+}
+.bg-netus-light-rgb-3 {
+    background-color: rgba(var(--netus-light-rgb), 0.3);
+}
+.bg-netus-light-rgb-4 {
+    background-color: rgba(var(--netus-light-rgb), 0.4);
+}
+.bg-netus-light-rgb-5 {
+    background-color: rgba(var(--netus-light-rgb), 0.5);
+}
+.bg-netus-light-rgb-6 {
+    background-color: rgba(var(--netus-light-rgb), 0.6);
+}
+.bg-netus-light-rgb-7 {
+    background-color: rgba(var(--netus-light-rgb), 0.7);
+}
+.bg-netus-light-rgb-8 {
+    background-color: rgba(var(--netus-light-rgb), 0.8);
+}
+.bg-netus-light-rgb-9 {
+    background-color: rgba(var(--netus-light-rgb), 0.9);
+}
+.bg-netus-light-rgb-10 {
+    background-color: rgba(var(--netus-light-rgb), 1);
+}
+
+/* RGB Background Colors - Dark */
+.bg-netus-dark-rgb-0 {
+    background-color: rgba(var(--netus-dark-rgb), 0);
+}
+.bg-netus-dark-rgb-1 {
+    background-color: rgba(var(--netus-dark-rgb), 0.1);
+}
+.bg-netus-dark-rgb-2 {
+    background-color: rgba(var(--netus-dark-rgb), 0.2);
+}
+.bg-netus-dark-rgb-3 {
+    background-color: rgba(var(--netus-dark-rgb), 0.3);
+}
+.bg-netus-dark-rgb-4 {
+    background-color: rgba(var(--netus-dark-rgb), 0.4);
+}
+.bg-netus-dark-rgb-5 {
+    background-color: rgba(var(--netus-dark-rgb), 0.5);
+}
+.bg-netus-dark-rgb-6 {
+    background-color: rgba(var(--netus-dark-rgb), 0.6);
+}
+.bg-netus-dark-rgb-7 {
+    background-color: rgba(var(--netus-dark-rgb), 0.7);
+}
+.bg-netus-dark-rgb-8 {
+    background-color: rgba(var(--netus-dark-rgb), 0.8);
+}
+.bg-netus-dark-rgb-9 {
+    background-color: rgba(var(--netus-dark-rgb), 0.9);
+}
+.bg-netus-dark-rgb-10 {
+    background-color: rgba(var(--netus-dark-rgb), 1);
+}
+
+/* RGB Background Colors - White */
+.bg-netus-white-rgb-0 {
+    background-color: rgba(var(--netus-white-rgb), 0);
+}
+.bg-netus-white-rgb-1 {
+    background-color: rgba(var(--netus-white-rgb), 0.1);
+}
+.bg-netus-white-rgb-2 {
+    background-color: rgba(var(--netus-white-rgb), 0.2);
+}
+.bg-netus-white-rgb-3 {
+    background-color: rgba(var(--netus-white-rgb), 0.3);
+}
+.bg-netus-white-rgb-4 {
+    background-color: rgba(var(--netus-white-rgb), 0.4);
+}
+.bg-netus-white-rgb-5 {
+    background-color: rgba(var(--netus-white-rgb), 0.5);
+}
+.bg-netus-white-rgb-6 {
+    background-color: rgba(var(--netus-white-rgb), 0.6);
+}
+.bg-netus-white-rgb-7 {
+    background-color: rgba(var(--netus-white-rgb), 0.7);
+}
+.bg-netus-white-rgb-8 {
+    background-color: rgba(var(--netus-white-rgb), 0.8);
+}
+.bg-netus-white-rgb-9 {
+    background-color: rgba(var(--netus-white-rgb), 0.9);
+}
+.bg-netus-white-rgb-10 {
+    background-color: rgba(var(--netus-white-rgb), 1);
+}
+
+/* RGB Background Colors - Black */
+.bg-netus-black-rgb-0 {
+    background-color: rgba(var(--netus-black-rgb), 0);
+}
+.bg-netus-black-rgb-1 {
+    background-color: rgba(var(--netus-black-rgb), 0.1);
+}
+.bg-netus-black-rgb-2 {
+    background-color: rgba(var(--netus-black-rgb), 0.2);
+}
+.bg-netus-black-rgb-3 {
+    background-color: rgba(var(--netus-black-rgb), 0.3);
+}
+.bg-netus-black-rgb-4 {
+    background-color: rgba(var(--netus-black-rgb), 0.4);
+}
+.bg-netus-black-rgb-5 {
+    background-color: rgba(var(--netus-black-rgb), 0.5);
+}
+.bg-netus-black-rgb-6 {
+    background-color: rgba(var(--netus-black-rgb), 0.6);
+}
+.bg-netus-black-rgb-7 {
+    background-color: rgba(var(--netus-black-rgb), 0.7);
+}
+.bg-netus-black-rgb-8 {
+    background-color: rgba(var(--netus-black-rgb), 0.8);
+}
+.bg-netus-black-rgb-9 {
+    background-color: rgba(var(--netus-black-rgb), 0.9);
+}
+.bg-netus-black-rgb-10 {
+    background-color: rgba(var(--netus-black-rgb), 1);
+}
+
+/* RGB Background Colors - Brand */
+.bg-netus-brand-rgb-1 {
+    background-color: rgba(var(--netus-brand-rgb), 0.1);
+}
+.bg-netus-brand-rgb-2 {
+    background-color: rgba(var(--netus-brand-rgb), 0.2);
+}
+.bg-netus-brand-rgb-3 {
+    background-color: rgba(var(--netus-brand-rgb), 0.3);
+}
+.bg-netus-brand-rgb-4 {
+    background-color: rgba(var(--netus-brand-rgb), 0.4);
+}
+.bg-netus-brand-rgb-5 {
+    background-color: rgba(var(--netus-brand-rgb), 0.5);
+}
+.bg-netus-brand-rgb-6 {
+    background-color: rgba(var(--netus-brand-rgb), 0.6);
+}
+.bg-netus-brand-rgb-7 {
+    background-color: rgba(var(--netus-brand-rgb), 0.7);
+}
+.bg-netus-brand-rgb-8 {
+    background-color: rgba(var(--netus-brand-rgb), 0.8);
+}
+.bg-netus-brand-rgb-9 {
+    background-color: rgba(var(--netus-brand-rgb), 0.9);
+}
+.bg-netus-brand-rgb-10 {
+    background-color: rgba(var(--netus-brand-rgb), 1);
+}
+
+/* RGB Text Colors - Brand */
+.text-netus-brand-rgb-1 {
+    color: rgba(var(--netus-brand-rgb), 0.1);
+}
+.text-netus-brand-rgb-2 {
+    color: rgba(var(--netus-brand-rgb), 0.2);
+}
+.text-netus-brand-rgb-3 {
+    color: rgba(var(--netus-brand-rgb), 0.3);
+}
+.text-netus-brand-rgb-4 {
+    color: rgba(var(--netus-brand-rgb), 0.4);
+}
+.text-netus-brand-rgb-5 {
+    color: rgba(var(--netus-brand-rgb), 0.5);
+}
+.text-netus-brand-rgb-6 {
+    color: rgba(var(--netus-brand-rgb), 0.6);
+}
+.text-netus-brand-rgb-7 {
+    color: rgba(var(--netus-brand-rgb), 0.7);
+}
+.text-netus-brand-rgb-8 {
+    color: rgba(var(--netus-brand-rgb), 0.8);
+}
+.text-netus-brand-rgb-9 {
+    color: rgba(var(--netus-brand-rgb), 0.9);
+}
+.text-netus-brand-rgb-10 {
+    color: rgba(var(--netus-brand-rgb), 1);
+}
+
+.bg-brand-gradient {
+    background: linear-gradient(
+        135deg,
+        var(--netus-gray-100) 0%,
+        var(--netus-gray-200) 100%
+    );
+}
+
+.bg-brand-gradient-1 {
+    background: linear-gradient(
+        90deg,
+        rgba(var(--netus-brand-rgb), 0) 0%,
+        rgba(var(--netus-brand-rgb), 0.1) 100%
+    );
+}
+.bg-brand-gradient-2 {
+    background: linear-gradient(
+        90deg,
+        rgba(var(--netus-brand-rgb), 0) 0%,
+        rgba(var(--netus-brand-rgb), 0.2) 100%
+    );
+}
+.bg-brand-gradient-3 {
+    background: linear-gradient(
+        90deg,
+        rgba(var(--netus-brand-rgb), 0) 0%,
+        rgba(var(--netus-brand-rgb), 0.3) 100%
+    );
+}
+.bg-brand-gradient-4 {
+    background: linear-gradient(
+        90deg,
+        rgba(var(--netus-brand-rgb), 0) 0%,
+        rgba(var(--netus-brand-rgb), 0.4) 100%
+    );
+}
+
+.opacity-0 {
+    opacity: var(--opacity-0);
+}
+
+.opacity-10 {
+    opacity: var(--opacity-10);
+}
+
+.opacity-20 {
+    opacity: var(--opacity-20);
+}
+
+.opacity-30 {
+    opacity: var(--opacity-30);
+}
+
+.opacity-40 {
+    opacity: var(--opacity-40);
+}
+
+.opacity-50 {
+    opacity: var(--opacity-50);
+}
+
+.opacity-60 {
+    opacity: var(--opacity-60);
+}
+
+.opacity-70 {
+    opacity: var(--opacity-70);
+}
+
+.opacity-80 {
+    opacity: var(--opacity-80);
+}
+
+.opacity-90 {
+    opacity: var(--opacity-90);
+}
+
+.opacity-100 {
+    opacity: var(--opacity-100);
+}
+
+/* Class untuk hover color pada teks */
+.hover-text-link {
+    transition: color 0.3s ease;
+}
+.hover-text-link:hover {
+    color: var(--netus-link-color) !important;
+}
+
+.hover-text-primary {
+    transition: color 0.3s ease;
+}
+.hover-text-primary:hover {
+    color: var(--netus-primary) !important;
+}
+
+.hover-text-secondary {
+    transition: color 0.3s ease;
+}
+.hover-text-secondary:hover {
+    color: var(--netus-secondary) !important;
+}
+
+.hover-text-success {
+    transition: color 0.3s ease;
+}
+.hover-text-success:hover {
+    color: var(--netus-success) !important;
+}
+
+.hover-text-warning {
+    transition: color 0.3s ease;
+}
+.hover-text-warning:hover {
+    color: var(--netus-warning) !important;
+}
+
+.hover-text-danger {
+    transition: color 0.3s ease;
+}
+.hover-text-danger:hover {
+    color: var(--netus-danger) !important;
+}
+
+/* Class untuk hover background color */
+.hover-bg-link {
+    transition: background-color 0.3s ease;
+}
+.hover-bg-link:hover {
+    background-color: var(--netus-link-color) !important;
+}
+
+.hover-bg-primary {
+    transition: background-color 0.3s ease;
+}
+.hover-bg-primary:hover {
+    background-color: var(--netus-primary) !important;
+}
+
+.hover-bg-secondary {
+    transition: background-color 0.3s ease;
+}
+.hover-bg-secondary:hover {
+    background-color: var(--netus-secondary) !important;
+}
+
+.hover-bg-success {
+    transition: background-color 0.3s ease;
+}
+.hover-bg-success:hover {
+    background-color: var(--netus-success) !important;
+}
+
+.hover-bg-warning {
+    transition: background-color 0.3s ease;
+}
+.hover-bg-warning:hover {
+    background-color: var(--netus-warning) !important;
+}
+
+.hover-bg-danger {
+    transition: background-color 0.3s ease;
+}
+.hover-bg-danger:hover {
+    background-color: var(--netus-danger) !important;
+}
+
+/* Class untuk hover border color */
+.hover-border-link {
+    transition: border-color 0.3s ease;
+}
+.hover-border-link:hover {
+    border-color: var(--netus-link-color) !important;
+}
+
+.hover-border-primary {
+    transition: border-color 0.3s ease;
+}
+.hover-border-primary:hover {
+    border-color: var(--netus-primary) !important;
+}
+
+.hover-border-secondary {
+    transition: border-color 0.3s ease;
+}
+.hover-border-secondary:hover {
+    border-color: var(--netus-secondary) !important;
+}
+
+.hover-border-success {
+    transition: border-color 0.3s ease;
+}
+.hover-border-success:hover {
+    border-color: var(--netus-success) !important;
+}
+
+.hover-border-warning {
+    transition: border-color 0.3s ease;
+}
+.hover-border-warning:hover {
+    border-color: var(--netus-warning) !important;
+}
+
+.hover-border-danger {
+    transition: border-color 0.3s ease;
+}
+.hover-border-danger:hover {
+    border-color: var(--netus-danger) !important;
+}
+
+/* Class untuk hover fill (SVG) */
+.hover-fill-link {
+    transition: fill 0.3s ease;
+}
+.hover-fill-link:hover {
+    fill: var(--netus-link-color) !important;
+}
+
+.hover-fill-primary {
+    transition: fill 0.3s ease;
+}
+.hover-fill-primary:hover {
+    fill: var(--netus-primary) !important;
+}
+
+.hover-fill-secondary {
+    transition: fill 0.3s ease;
+}
+.hover-fill-secondary:hover {
+    fill: var(--netus-secondary) !important;
+}
+
+/* Class untuk hover shadow dengan warna */
+.hover-shadow-link {
+    transition: box-shadow 0.3s ease;
+}
+.hover-shadow-link:hover {
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3) !important;
+}
+
+.hover-shadow-primary {
+    transition: box-shadow 0.3s ease;
+}
+.hover-shadow-primary:hover {
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3) !important;
+}
+
+.hover-shadow-danger {
+    transition: box-shadow 0.3s ease;
+}
+.hover-shadow-danger:hover {
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3) !important;
+}
+
+/* Class untuk hover scale dengan warna */
+.hover-scale-primary {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-scale-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+}
+
+.hover-scale-success {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-scale-success:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(5, 150, 105, 0.25);
+}

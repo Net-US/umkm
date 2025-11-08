@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <!-- Basic Page Info -->
+    <meta charset="utf-8" />
+    <title>Analisis Besar Usaha - SADULUR</title>
+    <meta name="csrf-token" content="token123456789" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/site/logo-favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/core.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/icon-font.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.structure.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.theme.min.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/style.css" />
+    <link rel="stylesheet" href="/css/netus.css" />
+    <link rel="stylesheet" href="/css/netus_color.css" />
+    <link rel="stylesheet" href="/front/css/costume.css" />
+    <link rel="stylesheet" href="/css/netus_struktur.css" />
+    <link rel="stylesheet" href="/css/netus_spacing.css" />
+    <link rel="stylesheet" href="/css/netus_component.css" />
+    <link rel="stylesheet" href="/css/component/animasi.css" />
+    <link rel="stylesheet" href="/css/component/theme-toggle.css" />
+    <link rel="stylesheet" href="/css/component/mode-setting.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+      .card {
+        background: var(--card-color);
+        border-radius: 12px;
+        box-shadow: none !important;
+        border: 1px solid rgba(var(--netus-success-rgb), 0.5);
+      }
+
+      .stat-card .card-body {
+        padding: 1.5rem;
+      }
+
+      .stat-card .icon-container {
+        width: 60px;
+        height: 60px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+      }
+
+      .stat-card .stat-value {
+        font-size: 1.75rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+      }
+
+      .stat-card .stat-label {
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        margin-bottom: 0;
+      }
+
+      .progress-bar-container {
+        height: 8px;
+        border-radius: 4px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .progress-bar {
+        height: 100%;
+        border-radius: 4px;
+        transition: width 0.3s ease;
+      }
+
+      .chart-container {
+        height: 300px;
+        position: relative;
+      }
+
+      .performance-card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .performance-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1) !important;
+      }
+
+      .omzet-growth {
+        font-size: 0.875rem;
+        font-weight: 600;
+      }
+
+      .growth-positive {
+        color: #22c55e;
+      }
+
+      .growth-negative {
+        color: #ef4444;
+      }
+
+      .growth-neutral {
+        color: #6b7280;
+      }
+
+      .classification-badge {
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.75rem;
+      }
+
+      .classification-micro {
+        background-color: #dbeafe;
+        color: #1e40af;
+      }
+
+      .classification-kecil {
+        background-color: #fef3c7;
+        color: #92400e;
+      }
+
+      .classification-menengah {
+        background-color: #dcfce7;
+        color: #166534;
+      }
+
+      .trend-indicator {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        font-weight: 600;
+      }
+    </style>
+    <link rel="stylesheet" href="/css/page/dashboard.css" />
+    <link rel="stylesheet" href="/umkm.css" />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body class="header-light sidebar-light">
+    <!-- Nontifikasi -->
+    <div class="modal fade" id="notificationModal" tabindex="-1" aria-labelledby="notificationModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="alert d-flex align-items-center mb-0" role="alert" id="alertMessage">
+          <span id="alertIcon" class="me-2"></span>
+          <div id="alertText"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header Navbar -->
+    <div class="header ps-2 pe-6 border-bottom" id="header" style="box-shadow: none">
+      <div class="header-left">
+        <div class="menu-icon">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+      <div class="header-right">
+        <!-- Notifikasi -->
+        <div class="notification-icon">
+          <div class="dropdown">
+            <a class="dropdown-toggle no-arrow" href="javascript:;" data-toggle="dropdown">
+              <i class="fas fa-bell"></i>
+              <span class="notification-badge">3</span>
+            </a>
+            <div class="dropdown-menu dropdown-menu-right notification-dropdown bg-netus-">
+              <div class="notification-header">
+                <h6>Notifikasi</h6>
+                <a href="#">Tandai sudah dibaca</a>
+              </div>
+              <div class="dropdown-divider m-0"></div>
+              <div class="notification-list">
+                <a href="#" class="notification-item">
+                  <div class="notification-icon">
+                    <i class="fas fa-info-circle text-primary"></i>
+                  </div>
+                  <div class="notification-content">
+                    <p>Pelatihan baru tersedia</p>
+                    <span>2 jam yang lalu</span>
+                  </div>
+                </a>
+                <div class="dropdown-divider m-0"></div>
+                <a href="#" class="notification-item">
+                  <div class="notification-icon">
+                    <i class="fas fa-check-circle text-success"></i>
+                  </div>
+                  <div class="notification-content">
+                    <p>Pembayaran berhasil</p>
+                    <span>1 hari yang lalu</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Info dengan Foto Profil -->
+        <div class="user-info dropdown">
+          <a class="d-flex align-items-center" href="javascript:;" data-toggle="dropdown">
+            <div class="user-details me-2">
+              <div class="user-name">Kinet</div>
+              <div class="user-role">Tim SBM ITB</div>
+            </div>
+            <div class="user-avatar">
+              <img src="https://ui-avatars.com/api/?name=Admin+Sadulur&background=4a6cf7&color=fff" alt="Admin" />
+            </div>
+          </a>
+          <div class="dropdown-menu dropdown-menu-right user-dropdown">
+            <a class="dropdown-item" href="javascript:;" data-toggle="right-sidebar"> <i class="fas fa-user me-2"></i>Pengaturan Tema</a>
+            <a class="dropdown-item" href="pengaturan-profil.html"> <i class="fas fa-cog me-2"></i>Pengaturan</a>
+            <div class="dropdown-divider m-0"></div>
+            <a class="dropdown-item text-danger" href="/"> <i class="fas fa-sign-out-alt me-2"></i>Keluar </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="left-side-bar border-right" id="sidebar">
+      <div class="brand-logo p-3 d-flex align-items-center justify-content-between">
+        <a href="/" class="text-decoration-none fw-bold" style="color: var(--netus-primary); font-size: 1.2rem"> <i class="fas fa-heart me-2"></i>Logo Sadulur </a>
+        <div class="close-sidebar" data-toggle="left-sidebar-close">
+          <i class="fas fa-times"></i>
+        </div>
+      </div>
+      <div class="menu-block customscroll">
+        <div class="sidebar-menu">
+          <ul id="accordion-menu">
+            <li>
+              <a href="dashboard-peneliti.html" class="dropdown-toggle no-arrow active">
+                <span class="micon bi bi-grid-fill"></span>
+                <span class="mtext">Dashboard</span>
+              </a>
+            </li>
+
+            <hr class="mt-2 mb-4" style="border-bottom: 1px solid var(--netus-gray-800)" />
+
+            <div class="sidebar-small-cap">DATA & ANALISIS</div>
+
+            <li>
+              <a href="profil-umkm.html" class="dropdown-toggle no-arrow">
+                <span class="micon bi bi-shop"></span>
+                <span class="mtext">Profil UMKM</span>
+              </a>
+            </li>
+
+            <hr class="my-0" style="border-bottom: 1px dashed var(--netus-gray-800)" />
+
+            <li>
+              <a href="persebaran-wilayah.html" class="dropdown-toggle no-arrow">
+                <span class="micon bi bi-geo-alt-fill"></span>
+                <span class="mtext">Persebaran Wilayah</span>
+              </a>
+            </li>
+
+            <hr class="my-0" style="border-bottom: 1px dashed var(--netus-gray-800)" />
+
+            <li>
+              <a href="analisis-besar-usaha.html" class="dropdown-toggle no-arrow">
+                <span class="micon bi bi-bar-chart"></span>
+                <span class="mtext">Analisis Besar Usaha</span>
+              </a>
+            </li>
+
+            <hr class="my-0" style="border-bottom: 1px dashed var(--netus-gray-800)" />
+
+            <li>
+              <a href="analisis-per-sektor.html" class="dropdown-toggle no-arrow">
+                <span class="micon bi bi-pie-chart"></span>
+                <span class="mtext">Analisis Persektor</span>
+              </a>
+            </li>
+
+            <hr class="m-0 mb-4" style="border-bottom: 1px solid var(--netus-gray-800)" />
+
+            <div class="sidebar-small-cap">OPERASIONAL</div>
+
+            <li>
+              <a href="pendampingan-pelatihan.html" class="dropdown-toggle no-arrow">
+                <span class="micon bi bi-chat-dots-fill"></span>
+                <span class="mtext">Pendampingan</span>
+              </a>
+            </li>
+
+            <hr class="my-2" style="border-bottom: 1px solid var(--netus-gray-800)" />
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modern Settings Panel -->
+    <div class="right-sidebar border-left" id="right-sidebar">
+      <div class="sidebar-title">
+        <h3 class="weight-600 font-16 text-blue">
+          <i class="dw dw-settings2 mr-2"></i> Pengaturan Tema
+          <span class="btn-block font-weight-400 font-12 text-light">Sesuaikan tampilan dashboard Anda</span>
+        </h3>
+        <div class="close-sidebar" data-toggle="right-sidebar-close">
+          <i class="icon-copy ion-close-round"></i>
+        </div>
+      </div>
+      <div class="right-sidebar-body customscroll">
+        <div class="right-sidebar-body-content">
+          <!-- Theme Mode Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-palette mr-2"></i>Tema Mode</h4>
+            <div class="theme-toggle-container">
+              <div class="theme-option-group">
+                <div class="theme-option" data-theme="system">
+                  <div class="theme-preview system">
+                    <div class="theme-icon">
+                      <i class="fas fa-desktop"></i>
+                    </div>
+                  </div>
+                  <span class="theme-label">System</span>
+                </div>
+                <div class="theme-option" data-theme="light">
+                  <div class="theme-preview light">
+                    <div class="theme-icon">
+                      <i class="fas fa-sun"></i>
+                    </div>
+                  </div>
+                  <span class="theme-label">Light</span>
+                </div>
+                <div class="theme-option" data-theme="dark">
+                  <div class="theme-preview dark">
+                    <div class="theme-icon">
+                      <i class="fas fa-moon"></i>
+                    </div>
+                  </div>
+                  <span class="theme-label">Dark</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Header Style Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-header mr-2"></i>Tampilan Header</h4>
+            <div class="style-option-group">
+              <div class="style-option" data-style="header-light">
+                <div class="style-preview header-light">
+                  <div class="preview-bar" style="background: #f4f6f8"></div>
+                </div>
+                <span class="style-label">Light</span>
+              </div>
+              <div class="style-option" data-style="header-dark">
+                <div class="style-preview header-dark">
+                  <div class="preview-bar" style="background: #24282c"></div>
+                </div>
+                <span class="style-label">Dark</span>
+              </div>
+              <div class="style-option" data-style="header-brand">
+                <div class="style-preview header-brand">
+                  <div class="preview-bar" style="background: var(--netus-primary)"></div>
+                </div>
+                <span class="style-label">Brand</span>
+              </div>
+              <div class="style-option" data-style="header-gradient">
+                <div class="style-preview header-gradient">
+                  <div class="preview-bar" style="background: linear-gradient(135deg, var(--netus-primary), var(--netus-info))"></div>
+                </div>
+                <span class="style-label">Gradient</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar Style Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-columns mr-2"></i>Tampilan Sidebar</h4>
+            <div class="style-option-group">
+              <div class="style-option" data-style="sidebar-light">
+                <div class="style-preview sidebar-light">
+                  <div class="preview-sidebar" style="background: #f4f6f8"></div>
+                </div>
+                <span class="style-label">Light</span>
+              </div>
+              <div class="style-option" data-style="sidebar-dark">
+                <div class="style-preview sidebar-dark">
+                  <div class="preview-sidebar" style="background: #24282c"></div>
+                </div>
+                <span class="style-label">Dark</span>
+              </div>
+              <div class="style-option" data-style="sidebar-brand">
+                <div class="style-preview sidebar-brand">
+                  <div class="preview-sidebar bg-netus-brand"></div>
+                </div>
+                <span class="style-label">Brand</span>
+              </div>
+              <div class="style-option" data-style="sidebar-glass">
+                <div class="style-preview sidebar-glass">
+                  <div class="preview-sidebar" style="background: rgba(var(--netus-primary-rgb), 0.8); backdrop-filter: blur(5px)"></div>
+                </div>
+                <span class="style-label">Glass</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Content Style Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-layer-group mr-2"></i>Tampilan Content</h4>
+            <div class="style-option-group">
+              <div class="style-option" data-style="content-light">
+                <div class="style-preview content-light">
+                  <div class="preview-content"></div>
+                </div>
+                <span class="style-label">Light</span>
+              </div>
+              <div class="style-option" data-style="content-dark">
+                <div class="style-preview content-dark">
+                  <div class="preview-content" style="background: #24282c"></div>
+                </div>
+                <span class="style-label">Dark</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reset Button -->
+          <div class="settings-actions">
+            <button class="btn btn-reset" id="reset-settings"><i class="fas fa-undo mr-2"></i>Reset ke Default</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-menu-overlay"></div>
+
+    <div class="main-container">
+      <div id="main-dashboard-content" class="page-content-wrapper">
+        <!-- 1. STATS CARDS -->
+        <div class="row">
+          <div class="col-md-6 col-xl-3 mb-4">
+            <div class="stat-card card shadow-none">
+              <div class="card-body bg-netus-success-rgb-3">
+                <div class="icon-container bg-netus-success text-netus-gray-200">
+                  <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <div class="stat-content">
+                  <h3 class="stat-value" id="avgOmzet">Rp 12.5M</h3>
+                  <p class="stat-label">Rata-rata Omzet</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-3 mb-4">
+            <div class="stat-card card shadow-none">
+              <div class="card-body">
+                <div class="icon-container bg-netus-success-rgb-2 text-netus-success-rgb-10">
+                  <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-content">
+                  <h3 class="stat-value" id="avgGrowth">+8.2%</h3>
+                  <p class="stat-label">Pertumbuhan Rata-rata</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-3 mb-4">
+            <div class="stat-card card">
+              <div class="card-body">
+                <div class="icon-container bg-netus-success-rgb-2 text-netus-success-rgb-10">
+                  <i class="fas fa-industry"></i>
+                </div>
+                <div class="stat-content">
+                  <h3 class="stat-value" id="countMikro">2,840</h3>
+                  <p class="stat-label">UMKM Mikro</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-3 mb-4">
+            <div class="stat-card card">
+              <div class="card-body">
+                <div class="icon-container bg-netus-success-rgb-2 text-netus-success-rgb-10">
+                  <i class="fas fa-building"></i>
+                </div>
+                <div class="stat-content">
+                  <h3 class="stat-value" id="countKecilMenengah">960</h3>
+                  <p class="stat-label">UMKM Kecil & Menengah</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. FILTER DAN GRAFIK UTAMA -->
+        <div class="row mb-4">
+          <div class="col-12">
+            <div class="card p-4">
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="card-title fw-bold mb-0">Analisis Besar Usaha</h5>
+                <div class="d-flex gap-2">
+                  <button id="btnReset" class="btn btn-outline-secondary btn-sm"><i class="fas fa-rotate-left me-1"></i> Reset Filter</button>
+                  <button id="btnExportCsv" class="btn btn-success btn-sm"><i class="fas fa-file-csv me-1"></i> Export CSV</button>
+                </div>
+              </div>
+
+              <!-- Filter -->
+              <div class="row mb-4">
+                <div class="col-md-3">
+                  <label class="form-label fw-semibold text-secondary">Klasifikasi</label>
+                  <select id="filterKlasifikasi" class="form-select shadow-sm">
+                    <option value="all">Semua Klasifikasi</option>
+                    <option>Mikro</option>
+                    <option>Kecil</option>
+                    <option>Menengah</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Grafik Perbandingan Omzet -->
+              <div class="chart-container mb-4">
+                <canvas id="omzetComparisonChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. KLASIFIKASI DAN TREN -->
+        <div class="row mb-4">
+          <!-- Klasifikasi UMKM -->
+          <div class="col-lg-6 mb-4">
+            <div class="card p-4 h-100">
+              <h5 class="card-title fw-bold mb-4">Klasifikasi UMKM Berdasarkan Omzet</h5>
+              <div class="chart-container">
+                <canvas id="classificationChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tren Pertumbuhan -->
+          <div class="col-lg-6 mb-4">
+            <div class="card p-4 h-100">
+              <h5 class="card-title fw-bold mb-4">Tren Pertumbuhan UMKM</h5>
+              <div class="chart-container">
+                <canvas id="growthTrendChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. PERFORMANCE CARDS -->
+        <div class="row mb-4">
+          <div class="col-12">
+            <div class="card p-4">
+              <h5 class="card-title fw-bold mb-4">Analisis Performa Berdasarkan Klasifikasi</h5>
+              <div class="row">
+                <!-- UMKM Mikro -->
+                <div class="col-md-4 mb-4">
+                  <div class="performance-card card p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                      <div>
+                        <h6 class="fw-bold mb-1">UMKM Mikro</h6>
+                        <p class="text-sm text-secondary mb-0">&lt; Rp 300jt</p>
+                      </div>
+                      <span class="classification-badge classification-micro">Mikro</span>
+                    </div>
+                    <div class="mb-3">
+                      <h3 class="fw-bold text-primary" id="mikroCount">2,840</h3>
+                      <p class="text-sm text-secondary" id="mikroPercentage">74.7% dari total</p>
+                    </div>
+                    <div class="mb-3">
+                      <p class="text-sm fw-semibold mb-1">Rata-rata Omzet</p>
+                      <h5 class="fw-bold" id="mikroAvgOmzet">Rp 185jt</h5>
+                    </div>
+                    <div class="mb-3">
+                      <p class="text-sm fw-semibold mb-1">Tren Pertumbuhan</p>
+                      <div class="trend-indicator growth-positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span id="mikroGrowth">+5.2%</span>
+                      </div>
+                    </div>
+                    <div class="progress-bar-container mt-2" style="background-color: #e5e7eb">
+                      <div class="progress-bar" id="mikroProgress" style="width: 74.7%; background-color: #3b82f6"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- UMKM Kecil -->
+                <div class="col-md-4 mb-4">
+                  <div class="performance-card card p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                      <div>
+                        <h6 class="fw-bold mb-1">UMKM Kecil</h6>
+                        <p class="text-sm text-secondary mb-0">Rp 300jt - Rp 2.5M</p>
+                      </div>
+                      <span class="classification-badge classification-kecil">Kecil</span>
+                    </div>
+                    <div class="mb-3">
+                      <h3 class="fw-bold text-warning" id="kecilCount">760</h3>
+                      <p class="text-sm text-secondary" id="kecilPercentage">20% dari total</p>
+                    </div>
+                    <div class="mb-3">
+                      <p class="text-sm fw-semibold mb-1">Rata-rata Omzet</p>
+                      <h5 class="fw-bold" id="kecilAvgOmzet">Rp 1.2M</h5>
+                    </div>
+                    <div class="mb-3">
+                      <p class="text-sm fw-semibold mb-1">Tren Pertumbuhan</p>
+                      <div class="trend-indicator growth-positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span id="kecilGrowth">+12.8%</span>
+                      </div>
+                    </div>
+                    <div class="progress-bar-container mt-2" style="background-color: #e5e7eb">
+                      <div class="progress-bar" id="kecilProgress" style="width: 20%; background-color: #f59e0b"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- UMKM Menengah -->
+                <div class="col-md-4 mb-4">
+                  <div class="performance-card card p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                      <div>
+                        <h6 class="fw-bold mb-1">UMKM Menengah</h6>
+                        <p class="text-sm text-secondary mb-0">Rp 2.5M - Rp 50M</p>
+                      </div>
+                      <span class="classification-badge classification-menengah">Menengah</span>
+                    </div>
+                    <div class="mb-3">
+                      <h3 class="fw-bold text-success" id="menengahCount">200</h3>
+                      <p class="text-sm text-secondary" id="menengahPercentage">5.3% dari total</p>
+                    </div>
+                    <div class="mb-3">
+                      <p class="text-sm fw-semibold mb-1">Rata-rata Omzet</p>
+                      <h5 class="fw-bold" id="menengahAvgOmzet">Rp 8.5M</h5>
+                    </div>
+                    <div class="mb-3">
+                      <p class="text-sm fw-semibold mb-1">Tren Pertumbuhan</p>
+                      <div class="trend-indicator growth-positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span id="menengahGrowth">+15.4%</span>
+                      </div>
+                    </div>
+                    <div class="progress-bar-container mt-2" style="background-color: #e5e7eb">
+                      <div class="progress-bar" id="menengahProgress" style="width: 5.3%; background-color: #22c55e"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. TABEL DATA UMKM DENGAN ANALISIS -->
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="card-title fw-bold">Analisis Detail UMKM Berdasarkan Omzet</h5>
+              <div class="d-flex align-items-center gap-2">
+                <div class="input-group input-group-sm pt-4" style="width: 250px">
+                  <input type="text" class="form-control" placeholder="Cari UMKM..." id="searchInput" />
+                  <button class="btn btn-outline-secondary" type="button">
+                    <i class="fas fa-search"></i>
+                  </button>
+                </div>
+                <a href="profil-umkm.html" class="btn btn-success btn-sm shadow-sm" style="height: 31px; padding: 3px 10px; line-height: 1">Lihat Semua Data</a>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead>
+                  <tr class="border-bottom">
+                    <th class="py-3 px-4 text-sm fw-semibold text-secondary">Nama UMKM</th>
+                    <th class="py-3 px-4 text-sm fw-semibold text-secondary">Klasifikasi</th>
+                    <th class="py-3 px-4 text-sm fw-semibold text-secondary">Omzet Sekarang</th>
+                    <th class="py-3 px-4 text-sm fw-semibold text-secondary">Omzet Sebelumnya</th>
+                    <th class="py-3 px-4 text-sm fw-semibold text-secondary">Pertumbuhan</th>
+                    <th class="py-3 px-4 text-sm fw-semibold text-secondary">Status</th>
+                    <th class="py-3 px-4 text-sm fw-semibold text-secondary">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="umkmTableBody">
+                  <!-- Data akan diisi oleh JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- js -->
+    <script src="/back/vendors/scripts/core.js"></script>
+    <script src="/back/vendors/scripts/script.min.js"></script>
+    <script src="/back/vendors/scripts/process.js"></script>
+    <script src="/back/vendors/scripts/layout-settings.js"></script>
+    <script src="/back/boostrap/js/bootstrap.min.js"></script>
+    <script src="/extra-assets/jquery-ui-1.14.1/jquery-ui.min.js"></script>
+
+    <script>
+      // Data dinamis untuk chart
+      let chartData = {
+        omzetComparison: {
+          labels: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
+          datasets: [
+            {
+              label: "Omzet Tahun Sekarang",
+              data: [10.2, 11.5, 12.8, 13.2, 14.5, 15.1, 14.8, 15.6, 16.2, 17.1, 17.8, 18.5],
+              backgroundColor: "rgba(34, 197, 94, 0.7)",
+              borderColor: "rgb(34, 197, 94)",
+              borderWidth: 1,
+            },
+            {
+              label: "Omzet Tahun Sebelumnya",
+              data: [9.5, 10.2, 10.8, 11.5, 12.1, 12.8, 13.2, 13.5, 14.1, 14.8, 15.2, 15.8],
+              backgroundColor: "rgba(59, 130, 246, 0.7)",
+              borderColor: "rgb(59, 130, 246)",
+              borderWidth: 1,
+            },
+          ],
+        },
+        classification: {
+          labels: ["Mikro (< Rp 300jt)", "Kecil (Rp 300jt - Rp 2.5M)", "Menengah (Rp 2.5M - Rp 50M)"],
+          datasets: [
+            {
+              data: [2840, 760, 200],
+              backgroundColor: ["rgba(59, 130, 246, 0.7)", "rgba(245, 158, 11, 0.7)", "rgba(34, 197, 94, 0.7)"],
+              borderColor: ["rgb(59, 130, 246)", "rgb(245, 158, 11)", "rgb(34, 197, 94)"],
+              borderWidth: 1,
+            },
+          ],
+        },
+        growthTrend: {
+          labels: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
+          datasets: [
+            {
+              label: "UMKM Mikro",
+              data: [4.2, 4.5, 4.8, 5.1, 5.0, 5.2, 5.1, 5.3, 5.4, 5.2, 5.3, 5.2],
+              borderColor: "rgb(59, 130, 246)",
+              backgroundColor: "rgba(59, 130, 246, 0.1)",
+              tension: 0.3,
+              fill: true,
+            },
+            {
+              label: "UMKM Kecil",
+              data: [10.5, 11.2, 11.8, 12.1, 12.5, 12.3, 12.6, 12.8, 12.7, 12.9, 12.8, 12.8],
+              borderColor: "rgb(245, 158, 11)",
+              backgroundColor: "rgba(245, 158, 11, 0.1)",
+              tension: 0.3,
+              fill: true,
+            },
+            {
+              label: "UMKM Menengah",
+              data: [14.2, 14.5, 14.8, 15.1, 15.3, 15.2, 15.4, 15.3, 15.5, 15.4, 15.3, 15.4],
+              borderColor: "rgb(34, 197, 94)",
+              backgroundColor: "rgba(34, 197, 94, 0.1)",
+              tension: 0.3,
+              fill: true,
+            },
+          ],
+        },
+      };
+
+      // Data untuk setiap klasifikasi (contoh data dummy berdasarkan filter)
+      const filterBasedData = {
+        all: {
+          omzet: [
+            [10.2, 11.5, 12.8, 13.2, 14.5, 15.1, 14.8, 15.6, 16.2, 17.1, 17.8, 18.5],
+            [9.5, 10.2, 10.8, 11.5, 12.1, 12.8, 13.2, 13.5, 14.1, 14.8, 15.2, 15.8],
+          ],
+          classification: [2840, 760, 200],
+          growth: [
+            [4.2, 4.5, 4.8, 5.1, 5.0, 5.2, 5.1, 5.3, 5.4, 5.2, 5.3, 5.2],
+            [10.5, 11.2, 11.8, 12.1, 12.5, 12.3, 12.6, 12.8, 12.7, 12.9, 12.8, 12.8],
+            [14.2, 14.5, 14.8, 15.1, 15.3, 15.2, 15.4, 15.3, 15.5, 15.4, 15.3, 15.4],
+          ],
+          stats: {
+            avgOmzet: "Rp 12.5M",
+            avgGrowth: "+8.2%",
+            countMikro: "2,840",
+            countKecilMenengah: "960",
+          },
+          performance: {
+            mikro: { count: "2,840", percentage: "74.7% dari total", avgOmzet: "Rp 185jt", growth: "+5.2%", progress: "74.7%" },
+            kecil: { count: "760", percentage: "20% dari total", avgOmzet: "Rp 1.2M", growth: "+12.8%", progress: "20%" },
+            menengah: { count: "200", percentage: "5.3% dari total", avgOmzet: "Rp 8.5M", growth: "+15.4%", progress: "5.3%" },
+          },
+        },
+        Mikro: {
+          omzet: [
+            [8.5, 9.2, 9.8, 10.1, 10.5, 10.8, 10.6, 11.2, 11.5, 11.8, 12.1, 12.5],
+            [8.0, 8.5, 9.0, 9.2, 9.8, 10.1, 9.9, 10.5, 10.8, 11.2, 11.5, 11.8],
+          ],
+          classification: [2840, 0, 0],
+          growth: [
+            [4.2, 4.5, 4.8, 5.1, 5.0, 5.2, 5.1, 5.3, 5.4, 5.2, 5.3, 5.2],
+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          ],
+          stats: {
+            avgOmzet: "Rp 185jt",
+            avgGrowth: "+5.2%",
+            countMikro: "2,840",
+            countKecilMenengah: "0",
+          },
+          performance: {
+            mikro: { count: "2,840", percentage: "100% dari total", avgOmzet: "Rp 185jt", growth: "+5.2%", progress: "100%" },
+            kecil: { count: "0", percentage: "0% dari total", avgOmzet: "Rp 0", growth: "0%", progress: "0%" },
+            menengah: { count: "0", percentage: "0% dari total", avgOmzet: "Rp 0", growth: "0%", progress: "0%" },
+          },
+        },
+        Kecil: {
+          omzet: [
+            [1.2, 1.4, 1.6, 1.8, 2.0, 2.1, 2.0, 2.2, 2.3, 2.4, 2.5, 2.6],
+            [1.1, 1.2, 1.4, 1.5, 1.7, 1.8, 1.7, 1.9, 2.0, 2.1, 2.2, 2.3],
+          ],
+          classification: [0, 760, 0],
+          growth: [
+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            [10.5, 11.2, 11.8, 12.1, 12.5, 12.3, 12.6, 12.8, 12.7, 12.9, 12.8, 12.8],
+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          ],
+          stats: {
+            avgOmzet: "Rp 1.2M",
+            avgGrowth: "+12.8%",
+            countMikro: "0",
+            countKecilMenengah: "760",
+          },
+          performance: {
+            mikro: { count: "0", percentage: "0% dari total", avgOmzet: "Rp 0", growth: "0%", progress: "0%" },
+            kecil: { count: "760", percentage: "100% dari total", avgOmzet: "Rp 1.2M", growth: "+12.8%", progress: "100%" },
+            menengah: { count: "0", percentage: "0% dari total", avgOmzet: "Rp 0", growth: "0%", progress: "0%" },
+          },
+        },
+        Menengah: {
+          omzet: [
+            [0.5, 0.9, 1.4, 1.3, 2.0, 2.2, 2.2, 2.2, 2.4, 2.9, 3.2, 3.4],
+            [0.4, 0.5, 0.4, 0.8, 0.6, 0.9, 1.6, 1.1, 1.3, 1.5, 1.5, 1.7],
+          ],
+          classification: [0, 0, 200],
+          growth: [
+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            [14.2, 14.5, 14.8, 15.1, 15.3, 15.2, 15.4, 15.3, 15.5, 15.4, 15.3, 15.4],
+          ],
+          stats: {
+            avgOmzet: "Rp 8.5M",
+            avgGrowth: "+15.4%",
+            countMikro: "0",
+            countKecilMenengah: "200",
+          },
+          performance: {
+            mikro: { count: "0", percentage: "0% dari total", avgOmzet: "Rp 0", growth: "0%", progress: "0%" },
+            kecil: { count: "0", percentage: "0% dari total", avgOmzet: "Rp 0", growth: "0%", progress: "0%" },
+            menengah: { count: "200", percentage: "100% dari total", avgOmzet: "Rp 8.5M", growth: "+15.4%", progress: "100%" },
+          },
+        },
+      };
+
+      // Data dummy UMKM dengan analisis omzet
+      const umkmData = [
+        {
+          nama: "Warung Sunda Rasa",
+          klasifikasi: "Mikro",
+          omzetSekarang: "Rp 185.000.000",
+          omzetSebelumnya: "Rp 175.000.000",
+          pertumbuhan: "+5.7%",
+          status: "Growing",
+        },
+        {
+          nama: "Batik Ciwastra",
+          klasifikasi: "Menengah",
+          omzetSekarang: "Rp 15.000.000.000",
+          omzetSebelumnya: "Rp 12.500.000.000",
+          pertumbuhan: "+20.0%",
+          status: "Growing",
+        },
+        {
+          nama: "Kerajinan Bambu Indah",
+          klasifikasi: "Kecil",
+          omzetSekarang: "Rp 750.000.000",
+          omzetSebelumnya: "Rp 800.000.000",
+          pertumbuhan: "-6.3%",
+          status: "Declining",
+        },
+        {
+          nama: "Kopi Garut Murni",
+          klasifikasi: "Mikro",
+          omzetSekarang: "Rp 220.000.000",
+          omzetSebelumnya: "Rp 210.000.000",
+          pertumbuhan: "+4.8%",
+          status: "Growing",
+        },
+        {
+          nama: "Konveksi Tasikmalaya",
+          klasifikasi: "Menengah",
+          omzetSekarang: "Rp 12.500.000.000",
+          omzetSebelumnya: "Rp 11.000.000.000",
+          pertumbuhan: "+13.6%",
+          status: "Growing",
+        },
+        {
+          nama: "Tahu Sumedang Asli",
+          klasifikasi: "Mikro",
+          omzetSekarang: "Rp 190.000.000",
+          omzetSebelumnya: "Rp 195.000.000",
+          pertumbuhan: "-2.6%",
+          status: "Declining",
+        },
+        {
+          nama: "Batik Trusmi Cirebon",
+          klasifikasi: "Menengah",
+          omzetSekarang: "Rp 14.500.000.000",
+          omzetSebelumnya: "Rp 13.200.000.000",
+          pertumbuhan: "+9.8%",
+          status: "Growing",
+        },
+        {
+          nama: "Keripik Maicih Sumedang",
+          klasifikasi: "Kecil",
+          omzetSekarang: "Rp 1.800.000.000",
+          omzetSebelumnya: "Rp 1.750.000.000",
+          pertumbuhan: "+2.9%",
+          status: "Growing",
+        },
+        {
+          nama: "Anyaman Lestari",
+          klasifikasi: "Mikro",
+          omzetSekarang: "Rp 150.000.000",
+          omzetSebelumnya: "Rp 150.000.000",
+          pertumbuhan: "0.0%",
+          status: "Stable",
+        },
+        {
+          nama: "Butik Cihampelas",
+          klasifikasi: "Menengah",
+          omzetSekarang: "Rp 22.000.000.000",
+          omzetSebelumnya: "Rp 18.500.000.000",
+          pertumbuhan: "+18.9%",
+          status: "Growing",
+        },
+      ];
+
+      // Render tabel
+      const tbody = document.getElementById("umkmTableBody");
+      function renderTable(data) {
+        tbody.innerHTML = "";
+        data.forEach((u) => {
+          const pertumbuhanClass = u.pertumbuhan.includes("+") ? "growth-positive" : u.pertumbuhan.includes("-") ? "growth-negative" : "growth-neutral";
+
+          tbody.innerHTML += `
+                    <tr class="border-bottom">
+                        <td class="py-3 px-4 text-sm fw-medium text-dark">${u.nama}</td>
+                        <td class="py-3 px-4 text-sm">
+                            <span class="classification-badge ${u.klasifikasi === "Mikro" ? "classification-micro" : u.klasifikasi === "Kecil" ? "classification-kecil" : "classification-menengah"}">${u.klasifikasi}</span>
+                        </td>
+                        <td class="py-3 px-4 text-sm text-secondary">${u.omzetSekarang}</td>
+                        <td class="py-3 px-4 text-sm text-secondary">${u.omzetSebelumnya}</td>
+                        <td class="py-3 px-4 text-sm ${pertumbuhanClass}">${u.pertumbuhan}</td>
+                        <td class="py-3 px-4">
+                            <span class="badge ${u.status === "Growing" ? "bg-success" : u.status === "Declining" ? "bg-warning text-dark" : "bg-secondary"}">${u.status}</span>
+                        </td>
+                        <td class="py-3 px-4"><button class="btn btn-outline-secondary btn-sm">Detail</button></td>
+                    </tr>
+                `;
+        });
+      }
+      renderTable(umkmData);
+
+      // Filter
+      const filterKlasifikasi = document.getElementById("filterKlasifikasi");
+      const btnReset = document.getElementById("btnReset");
+      const searchInput = document.getElementById("searchInput");
+
+      // Fungsi untuk update semua chart berdasarkan filter
+      function updateCharts(filterValue) {
+        const data = filterBasedData[filterValue] || filterBasedData["all"];
+
+        // Update Omzet Comparison Chart
+        omzetComparisonChart.data.datasets[0].data = data.omzet[0];
+        omzetComparisonChart.data.datasets[1].data = data.omzet[1];
+        omzetComparisonChart.update();
+
+        // Update Classification Chart
+        classificationChart.data.datasets[0].data = data.classification;
+        classificationChart.update();
+
+        // Update Growth Trend Chart
+        growthTrendChart.data.datasets[0].data = data.growth[0];
+        growthTrendChart.data.datasets[1].data = data.growth[1];
+        growthTrendChart.data.datasets[2].data = data.growth[2];
+        growthTrendChart.update();
+
+        // Update stat cards berdasarkan filter
+        updateStatCards(data.stats);
+
+        // Update performance cards
+        updatePerformanceCards(data.performance);
+      }
+
+      // Fungsi untuk update stat cards
+      function updateStatCards(stats) {
+        document.getElementById("avgOmzet").textContent = stats.avgOmzet;
+        document.getElementById("avgGrowth").textContent = stats.avgGrowth;
+        document.getElementById("countMikro").textContent = stats.countMikro;
+        document.getElementById("countKecilMenengah").textContent = stats.countKecilMenengah;
+      }
+
+      // Fungsi untuk update performance cards
+      function updatePerformanceCards(performance) {
+        // Mikro
+        document.getElementById("mikroCount").textContent = performance.mikro.count;
+        document.getElementById("mikroPercentage").textContent = performance.mikro.percentage;
+        document.getElementById("mikroAvgOmzet").textContent = performance.mikro.avgOmzet;
+        document.getElementById("mikroGrowth").textContent = performance.mikro.growth;
+        document.getElementById("mikroProgress").style.width = performance.mikro.progress;
+
+        // Kecil
+        document.getElementById("kecilCount").textContent = performance.kecil.count;
+        document.getElementById("kecilPercentage").textContent = performance.kecil.percentage;
+        document.getElementById("kecilAvgOmzet").textContent = performance.kecil.avgOmzet;
+        document.getElementById("kecilGrowth").textContent = performance.kecil.growth;
+        document.getElementById("kecilProgress").style.width = performance.kecil.progress;
+
+        // Menengah
+        document.getElementById("menengahCount").textContent = performance.menengah.count;
+        document.getElementById("menengahPercentage").textContent = performance.menengah.percentage;
+        document.getElementById("menengahAvgOmzet").textContent = performance.menengah.avgOmzet;
+        document.getElementById("menengahGrowth").textContent = performance.menengah.growth;
+        document.getElementById("menengahProgress").style.width = performance.menengah.progress;
+      }
+
+      function applyFilter() {
+        const k = filterKlasifikasi.value;
+        const search = searchInput.value.toLowerCase();
+
+        // Filter data
+        const filteredData = umkmData.filter((u) => {
+          const klasifikasiMatch = k === "all" || u.klasifikasi === k;
+          const searchMatch = u.nama.toLowerCase().includes(search);
+
+          return klasifikasiMatch && searchMatch;
+        });
+
+        // Update tabel
+        renderTable(filteredData);
+
+        // Update chart berdasarkan filter klasifikasi
+        updateCharts(k);
+      }
+
+      filterKlasifikasi.addEventListener("change", applyFilter);
+      searchInput.addEventListener("input", applyFilter);
+
+      btnReset.addEventListener("click", () => {
+        filterKlasifikasi.value = "all";
+        searchInput.value = "";
+        applyFilter();
+        updateCharts("all"); // Reset chart ke data semua
+      });
+
+      // Inisialisasi chart
+      let omzetComparisonChart, classificationChart, growthTrendChart;
+
+      // Grafik Perbandingan Omzet
+      const omzetCtx = document.getElementById("omzetComparisonChart").getContext("2d");
+      omzetComparisonChart = new Chart(omzetCtx, {
+        type: "bar",
+        data: chartData.omzetComparison,
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "top",
+            },
+            title: {
+              display: true,
+              text: "Perbandingan Omzet Tahun Sekarang vs Tahun Sebelumnya (dalam Miliar Rupiah)",
+            },
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: {
+                display: true,
+                text: "Omzet (Miliar Rupiah)",
+              },
+              grid: {
+                color: "rgba(0, 0, 0, 0.05)",
+              },
+            },
+            x: {
+              grid: {
+                display: false,
+              },
+            },
+          },
+        },
+      });
+
+      // Grafik Klasifikasi UMKM
+      const classificationCtx = document.getElementById("classificationChart").getContext("2d");
+      classificationChart = new Chart(classificationCtx, {
+        type: "doughnut",
+        data: chartData.classification,
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "bottom",
+            },
+            title: {
+              display: true,
+              text: "Distribusi UMKM Berdasarkan Klasifikasi Omzet",
+            },
+          },
+        },
+      });
+
+      // Grafik Tren Pertumbuhan
+      const growthCtx = document.getElementById("growthTrendChart").getContext("2d");
+      growthTrendChart = new Chart(growthCtx, {
+        type: "line",
+        data: chartData.growthTrend,
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "top",
+            },
+            title: {
+              display: true,
+              text: "Tren Pertumbuhan Omzet per Klasifikasi UMKM (%)",
+            },
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: {
+                display: true,
+                text: "Pertumbuhan (%)",
+              },
+              grid: {
+                color: "rgba(0, 0, 0, 0.05)",
+              },
+            },
+            x: {
+              grid: {
+                display: false,
+              },
+            },
+          },
+        },
+      });
+
+      // Event listener untuk tombol menu (hamburger)
+      document.addEventListener("DOMContentLoaded", function () {
+        const menuButton = document.querySelector(".menu-icon");
+        const sidebar = document.querySelector(".left-side-bar");
+        const mobileOverlay = document.querySelector(".mobile-menu-overlay");
+
+        if (menuButton && sidebar && mobileOverlay) {
+          menuButton.addEventListener("click", function () {
+            document.body.classList.toggle("sidebar-open");
+          });
+
+          mobileOverlay.addEventListener("click", function () {
+            document.body.classList.remove("sidebar-open");
+          });
+        }
+
+        // Menyesuaikan link 'active' di sidebar secara manual
+        document.querySelectorAll("#accordion-menu a").forEach((nav) => {
+          nav.classList.remove("active");
+          if (nav.querySelector(".mtext").textContent.includes("Analisis Besar Usaha")) {
+            nav.classList.add("active");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

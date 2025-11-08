@@ -1,0 +1,598 @@
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="A product of emergent.sh" />
+   
+    <title>Emergent | Fullstack App</title>
+    <script type="text/javascript" crossorigin="anonymous" async="" src="https://us-assets.i.posthog.com/static/array.js"></script>
+    <script src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
+    <script src="https://unpkg.com/rrweb@latest/dist/rrweb.min.js"></script>
+    <script src="https://d2adkz2s9zrlge.cloudfront.net/rrweb-recorder-20250919-1.js"></script>
+   
+    <script>
+      // Only load visual edit scripts when inside an iframe and visual edits are enabled
+      if (window.self !== window.top && "false" === "true") {
+        // Load debug monitor script
+        var debugScript = document.createElement("script");
+        debugScript.src = "https://assets.emergent.sh/scripts/debug-monitor.js";
+        document.head.appendChild(debugScript);
+
+        // Configure Tailwind
+        window.tailwind = window.tailwind || {};
+        tailwind.config = {
+          corePlugins: { preflight: false },
+        };
+
+        // Load Tailwind CDN
+        var tailwindScript = document.createElement("script");
+        tailwindScript.src = "https://cdn.tailwindcss.com";
+        document.head.appendChild(tailwindScript);
+      }
+    </script>
+    <script defer="" src="/static/js/bundle.js"></script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root">
+      <div class="App">
+        <div class="h-screen flex flex-col bg-gray-900">
+          <div class="bg-gray-800 border-b border-gray-700 px-4 py-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-4">
+                <button
+                  class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 hover:text-accent-foreground h-9 w-9 text-white hover:bg-gray-700"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-chevron-left h-5 w-5"
+                    aria-hidden="true"
+                  >
+                    <path d="m15 18-6-6 6-6"></path>
+                  </svg>
+                </button>
+                <div>
+                  <h1 class="text-white font-semibold text-lg">Complete Web Development Bootcamp 2025</h1>
+                  <p class="text-gray-400 text-sm">Getting Started</p>
+                </div>
+              </div>
+              <div class="flex items-center space-x-4">
+                <div class="text-white text-sm"><span class="font-semibold">22%</span> complete</div>
+                <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" class="relative h-2 overflow-hidden rounded-full bg-primary/20 w-32">
+                  <div data-state="indeterminate" data-max="100" class="h-full w-full flex-1 bg-primary transition-all" style="transform: translateX(-77.7778%)"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flex-1 flex overflow-hidden">
+            <div class="flex-1 flex flex-col">
+              <div class="bg-black aspect-video flex items-center justify-center">
+                <iframe
+                  width="100%"
+                  height="100%"
+                  src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                  title="Welcome to the Course"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen=""
+                ></iframe>
+              </div>
+              <div class="bg-gray-800 p-4 flex items-center justify-between">
+                <button
+                  class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 hover:text-accent-foreground h-9 px-4 py-2 text-white hover:bg-gray-700"
+                  disabled=""
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-chevron-left h-5 w-5 mr-2"
+                    aria-hidden="true"
+                  >
+                    <path d="m15 18-6-6 6-6"></path></svg
+                  >Previous</button
+                ><button
+                  class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 text-primary-foreground shadow h-9 px-4 py-2 bg-purple-600 hover:bg-purple-700"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-circle-check-big h-5 w-5 mr-2"
+                    aria-hidden="true"
+                  >
+                    <path d="M21.801 10A10 10 0 1 1 17 3.335"></path>
+                    <path d="m9 11 3 3L22 4"></path></svg
+                  >Mark as Complete</button
+                ><button
+                  class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 hover:text-accent-foreground h-9 px-4 py-2 text-white hover:bg-gray-700"
+                >
+                  Next<svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-chevron-right h-5 w-5 ml-2"
+                    aria-hidden="true"
+                  >
+                    <path d="m9 18 6-6-6-6"></path>
+                  </svg>
+                </button>
+              </div>
+              <div class="bg-gray-800 flex-1 overflow-hidden">
+                <div dir="ltr" data-orientation="horizontal" class="h-full flex flex-col">
+                  <div
+                    role="tablist"
+                    aria-orientation="horizontal"
+                    class="inline-flex h-9 items-center p-1 text-muted-foreground bg-gray-900 border-b border-gray-700 rounded-none justify-start"
+                    tabindex="0"
+                    data-orientation="horizontal"
+                    style="outline: none"
+                  >
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected="true"
+                      aria-controls="radix-_r_14_-content-overview"
+                      data-state="active"
+                      id="radix-_r_14_-trigger-overview"
+                      class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow text-white"
+                      tabindex="-1"
+                      data-orientation="horizontal"
+                      data-radix-collection-item=""
+                    >
+                      Overview</button
+                    ><button
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      aria-controls="radix-_r_14_-content-qa"
+                      data-state="inactive"
+                      id="radix-_r_14_-trigger-qa"
+                      class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow text-white"
+                      tabindex="-1"
+                      data-orientation="horizontal"
+                      data-radix-collection-item=""
+                    >
+                      Q&amp;A</button
+                    ><button
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      aria-controls="radix-_r_14_-content-notes"
+                      data-state="inactive"
+                      id="radix-_r_14_-trigger-notes"
+                      class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow text-white"
+                      tabindex="-1"
+                      data-orientation="horizontal"
+                      data-radix-collection-item=""
+                    >
+                      Notes
+                    </button>
+                  </div>
+                  <div class="flex-1 overflow-y-auto">
+                    <div
+                      data-state="active"
+                      data-orientation="horizontal"
+                      role="tabpanel"
+                      aria-labelledby="radix-_r_14_-trigger-overview"
+                      id="radix-_r_14_-content-overview"
+                      tabindex="0"
+                      class="mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 p-6 text-white"
+                      style="animation-duration: 0s"
+                    >
+                      <h2 class="text-2xl font-bold mb-4">Welcome to the Course</h2>
+                      <p class="text-gray-300">This is the lecture content area. In a real implementation, this would contain detailed descriptions, resources, and additional materials for the lecture.</p>
+                    </div>
+                    <div
+                      data-state="inactive"
+                      data-orientation="horizontal"
+                      role="tabpanel"
+                      aria-labelledby="radix-_r_14_-trigger-qa"
+                      hidden=""
+                      id="radix-_r_14_-content-qa"
+                      tabindex="0"
+                      class="mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 p-6"
+                    ></div>
+                    <div
+                      data-state="inactive"
+                      data-orientation="horizontal"
+                      role="tabpanel"
+                      aria-labelledby="radix-_r_14_-trigger-notes"
+                      hidden=""
+                      id="radix-_r_14_-content-notes"
+                      tabindex="0"
+                      class="mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 p-6"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="w-80 bg-gray-800 border-l border-gray-700 flex flex-col">
+              <div class="p-4 border-b border-gray-700 flex items-center justify-between">
+                <h3 class="text-white font-semibold">Course Content</h3>
+                <button
+                  class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 hover:text-accent-foreground h-9 w-9 text-white hover:bg-gray-700"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-x h-5 w-5"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 6 6 18"></path>
+                    <path d="m6 6 12 12"></path>
+                  </svg>
+                </button>
+              </div>
+              <div class="flex-1 overflow-y-auto">
+                <div class="border-b border-gray-700">
+                  <div class="p-4 bg-gray-900"><h4 class="text-white font-semibold">Getting Started</h4></div>
+                  <div>
+                    <button class="w-full text-left p-3 hover:bg-gray-700 transition-colors bg-gray-700">
+                      <div class="flex items-center space-x-3">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          class="lucide lucide-circle-check-big h-4 w-4 text-green-500 flex-shrink-0"
+                          aria-hidden="true"
+                        >
+                          <path d="M21.801 10A10 10 0 1 1 17 3.335"></path>
+                          <path d="m9 11 3 3L22 4"></path>
+                        </svg>
+                        <div class="flex-1 min-w-0">
+                          <p class="text-white text-sm truncate">Welcome to the Course</p>
+                          <p class="text-gray-400 text-xs">5:30</p>
+                        </div>
+                      </div></button
+                    ><button class="w-full text-left p-3 hover:bg-gray-700 transition-colors">
+                      <div class="flex items-center space-x-3">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          class="lucide lucide-circle-check-big h-4 w-4 text-green-500 flex-shrink-0"
+                          aria-hidden="true"
+                        >
+                          <path d="M21.801 10A10 10 0 1 1 17 3.335"></path>
+                          <path d="m9 11 3 3L22 4"></path>
+                        </svg>
+                        <div class="flex-1 min-w-0">
+                          <p class="text-white text-sm truncate">Course Overview</p>
+                          <p class="text-gray-400 text-xs">8:15</p>
+                        </div>
+                      </div></button
+                    ><button class="w-full text-left p-3 hover:bg-gray-700 transition-colors">
+                      <div class="flex items-center space-x-3">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          class="lucide lucide-circle-play h-4 w-4 text-gray-400 flex-shrink-0"
+                          aria-hidden="true"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                        </svg>
+                        <div class="flex-1 min-w-0">
+                          <p class="text-white text-sm truncate">Setting Up Your Environment</p>
+                          <p class="text-gray-400 text-xs">12:45</p>
+                        </div>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+                <div class="border-b border-gray-700">
+                  <div class="p-4 bg-gray-900"><h4 class="text-white font-semibold">HTML Fundamentals</h4></div>
+                  <div>
+                    <button class="w-full text-left p-3 hover:bg-gray-700 transition-colors">
+                      <div class="flex items-center space-x-3">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          class="lucide lucide-circle-play h-4 w-4 text-gray-400 flex-shrink-0"
+                          aria-hidden="true"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                        </svg>
+                        <div class="flex-1 min-w-0">
+                          <p class="text-white text-sm truncate">Introduction to HTML</p>
+                          <p class="text-gray-400 text-xs">15:20</p>
+                        </div>
+                      </div></button
+                    ><button class="w-full text-left p-3 hover:bg-gray-700 transition-colors">
+                      <div class="flex items-center space-x-3">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          class="lucide lucide-circle-play h-4 w-4 text-gray-400 flex-shrink-0"
+                          aria-hidden="true"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                        </svg>
+                        <div class="flex-1 min-w-0">
+                          <p class="text-white text-sm truncate">HTML Tags and Elements</p>
+                          <p class="text-gray-400 text-xs">18:30</p>
+                        </div>
+                      </div></button
+                    ><button class="w-full text-left p-3 hover:bg-gray-700 transition-colors">
+                      <div class="flex items-center space-x-3">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          class="lucide lucide-circle-play h-4 w-4 text-gray-400 flex-shrink-0"
+                          aria-hidden="true"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                        </svg>
+                        <div class="flex-1 min-w-0">
+                          <p class="text-white text-sm truncate">HTML Forms</p>
+                          <p class="text-gray-400 text-xs">22:15</p>
+                        </div>
+                      </div></button
+                    ><button class="w-full text-left p-3 hover:bg-gray-700 transition-colors">
+                      <div class="flex items-center space-x-3">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          class="lucide lucide-file-text h-4 w-4 text-gray-400 flex-shrink-0"
+                          aria-hidden="true"
+                        >
+                          <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+                          <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                          <path d="M10 9H8"></path>
+                          <path d="M16 13H8"></path>
+                          <path d="M16 17H8"></path>
+                        </svg>
+                        <div class="flex-1 min-w-0">
+                          <p class="text-white text-sm truncate">HTML Quiz</p>
+                          <p class="text-gray-400 text-xs">10 questions</p>
+                        </div>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+                <div class="border-b border-gray-700">
+                  <div class="p-4 bg-gray-900"><h4 class="text-white font-semibold">CSS Styling</h4></div>
+                  <div>
+                    <button class="w-full text-left p-3 hover:bg-gray-700 transition-colors">
+                      <div class="flex items-center space-x-3">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          class="lucide lucide-circle-play h-4 w-4 text-gray-400 flex-shrink-0"
+                          aria-hidden="true"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                        </svg>
+                        <div class="flex-1 min-w-0">
+                          <p class="text-white text-sm truncate">CSS Basics</p>
+                          <p class="text-gray-400 text-xs">16:45</p>
+                        </div>
+                      </div></button
+                    ><button class="w-full text-left p-3 hover:bg-gray-700 transition-colors">
+                      <div class="flex items-center space-x-3">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          class="lucide lucide-circle-play h-4 w-4 text-gray-400 flex-shrink-0"
+                          aria-hidden="true"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                        </svg>
+                        <div class="flex-1 min-w-0">
+                          <p class="text-white text-sm truncate">Flexbox Layout</p>
+                          <p class="text-gray-400 text-xs">25:30</p>
+                        </div>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div role="region" aria-label="Notifications (F8)" tabindex="-1" style="pointer-events: none">
+          <ol tabindex="-1" class="fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]"></ol>
+        </div>
+      </div>
+    </div>
+    <!--
+      This HTML file is a template.
+      If you open it directly in the browser, you will see an empty page.
+
+      You can add webfonts, meta tags, or analytics to this file.
+      The build step will place the bundled scripts into the <body> tag.
+
+      To begin the development, run `npm start` or `yarn start`.
+      To create a production bundle, use `npm run build` or `yarn build`.
+    -->
+    <a
+      id="emergent-badge"
+      target="_blank"
+      href="https://app.emergent.sh/?utm_source=emergent-badge"
+      style="
+        display: flex !important;
+        align-items: center !important;
+        position: fixed !important;
+        bottom: 20px;
+        right: 20px;
+        text-decoration: none;
+        padding: 6px 10px;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif !important;
+        font-size: 12px !important;
+        z-index: 9999 !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+        border-radius: 8px !important;
+        background-color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.25) !important;
+      "
+    >
+      <div style="display: flex; flex-direction: row; align-items: center">
+        <img style="width: 20px; height: 20px; margin-right: 8px" src="https://avatars.githubusercontent.com/in/1201222?s=120&amp;u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&amp;v=4" />
+        <p
+          style="
+            color: #000000;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif !important;
+            font-size: 12px !important;
+            align-items: center;
+            margin-bottom: 0;
+          "
+        >
+          Made with Emergent
+        </p>
+      </div>
+    </a>
+    <script type="text/javascript" crossorigin="anonymous" src="https://us-assets.i.posthog.com/static/surveys.js?v=1.283.0"></script>
+    <script type="text/javascript" crossorigin="anonymous" src="https://us-assets.i.posthog.com/array/phc_yJW1VjHGGwmCbbrtczfqqNxgBDbhlhOWcdzcIJEOTFE/config.js"></script>
+    <script type="text/javascript" crossorigin="anonymous" src="https://us-assets.i.posthog.com/static/web-vitals.js?v=1.283.0"></script>
+    <script type="text/javascript" crossorigin="anonymous" src="https://us-assets.i.posthog.com/static/lazy-recorder.js?v=1.283.0"></script>
+    <script>
+      !(function (t, e) {
+        var o, n, p, r;
+        e.__SV ||
+          ((window.posthog = e),
+          (e._i = []),
+          (e.init = function (i, s, a) {
+            function g(t, e) {
+              var o = e.split(".");
+              2 == o.length && ((t = t[o[0]]), (e = o[1])),
+                (t[e] = function () {
+                  t.push([e].concat(Array.prototype.slice.call(arguments, 0)));
+                });
+            }
+            ((p = t.createElement("script")).type = "text/javascript"),
+              (p.crossOrigin = "anonymous"),
+              (p.async = !0),
+              (p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js"),
+              (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r);
+            var u = e;
+            for (
+              void 0 !== a ? (u = e[a] = []) : (a = "posthog"),
+                u.people = u.people || [],
+                u.toString = function (t) {
+                  var e = "posthog";
+                  return "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e;
+                },
+                u.people.toString = function () {
+                  return u.toString(1) + ".people (stub)";
+                },
+                o =
+                  "init me ws ys ps bs capture je Di ks register register_once register_for_session unregister unregister_for_session Ps getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty Es $s createPersonProfile Is opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing Ss debug xs getPageViewId captureTraceFeedback captureTraceMetric".split(
+                    " "
+                  ),
+                n = 0;
+              n < o.length;
+              n++
+            )
+              g(u, o[n]);
+            e._i.push([i, s, a]);
+          }),
+          (e.__SV = 1));
+      })(document, window.posthog || []);
+      posthog.init("phc_yJW1VjHGGwmCbbrtczfqqNxgBDbhlhOWcdzcIJEOTFE", {
+        api_host: "https://us.i.posthog.com",
+        person_profiles: "identified_only", // or 'always' to create profiles for anonymous users as well
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kelola Feedback - SADULUR</title>
+    <meta name="csrf-token" content="token123456789" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/site/logo-favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/core.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/icon-font.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.structure.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.theme.min.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/style.css" />
+    <link rel="stylesheet" href="/css/netus.css" />
+    <link rel="stylesheet" href="/css/netus_color.css" />
+    <link rel="stylesheet" href="/front/css/costume.css" />
+    <link rel="stylesheet" href="/css/netus_struktur.css" />
+    <link rel="stylesheet" href="/css/netus_spacing.css" />
+    <link rel="stylesheet" href="/css/netus_component.css" />
+    <link rel="stylesheet" href="/css/component/animasi.css" />
+    <link rel="stylesheet" href="/css/component/theme-toggle.css" />
+    <link rel="stylesheet" href="/css/component/mode-setting.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+    <style>
+      /* 1. Body Font & Latar Belakang */
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: var(--netus-gray-100);
+      }
+
+      /* 2. Card Styling (Soft Shadow) */
+      .card,
+      .card-box {
+        background: var(--card-color);
+        border-radius: 12px;
+        /* Ganti shadow & border kaku dengan shadow lembut */
+        box-shadow: 0 4px 12px rgba(var(--netus-gray-900-rgb), 0.04) !important;
+        border: 1px solid var(--netus-gray-200) !important;
+      }
+      .card-header {
+        background: transparent;
+        border-bottom: 1px solid var(--netus-gray-200);
+        font-weight: 600;
+        color: var(--netus-gray-800);
+      }
+
+      /* 3. Stat Card Avatar */
+      .avatar-sm {
+        width: 48px;
+        height: 48px;
+        line-height: 48px;
+        background-color: rgba(var(--netus-success-rgb), 0.1) !important;
+        border-radius: 10px !important;
+      }
+      .avatar-sm i {
+        color: var(--netus-success) !important;
+      }
+      /* Specific colors */
+      .bg-netus-primary.bg-opacity-10 {
+        background-color: rgba(var(--netus-primary-rgb), 0.1) !important;
+      }
+      .text-netus-primary {
+        color: var(--netus-primary) !important;
+      }
+      .bg-netus-success.bg-opacity-10 {
+        background-color: rgba(var(--netus-success-rgb), 0.1) !important;
+      }
+      .text-netus-success {
+        color: var(--netus-success) !important;
+      }
+      .bg-netus-warning.bg-opacity-10 {
+        background-color: rgba(var(--netus-warning-rgb), 0.1) !important;
+      }
+      .text-netus-warning {
+        color: var(--netus-warning) !important;
+      }
+      .bg-netus-info.bg-opacity-10 {
+        background-color: rgba(var(--netus-info-rgb), 0.1) !important;
+      }
+      .text-netus-info {
+        color: var(--netus-info) !important;
+      }
+      .card-body h4 {
+        color: var(--netus-gray-900);
+      }
+
+      /* 4. Feedback Table */
+      .table thead th {
+        background-color: rgba(var(--netus-success-rgb), 0.05);
+        color: var(--netus-success);
+        font-weight: 600;
+        border-bottom: 2px solid rgba(var(--netus-success-rgb), 0.3);
+      }
+      .table td {
+        vertical-align: middle;
+        color: var(--netus-gray-700);
+      }
+      .table-hover tbody tr:hover {
+        background-color: rgba(var(--netus-success-rgb), 0.04);
+      }
+      .text-warning {
+        color: var(--netus-warning) !important;
+      }
+      /* Tombol Aksi */
+      .btn-rounded {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+      }
+      .btn-outline-primary.btn-rounded {
+        color: var(--netus-primary);
+        background-color: rgba(var(--netus-primary-rgb), 0.1);
+      }
+      .btn-outline-primary.btn-rounded:hover {
+        background-color: var(--netus-primary);
+        color: #fff;
+      }
+      .btn-outline-danger.btn-rounded {
+        color: var(--netus-danger);
+        background-color: rgba(var(--netus-danger-rgb), 0.1);
+      }
+      .btn-outline-danger.btn-rounded:hover {
+        background-color: var(--netus-danger);
+        color: #fff;
+      }
+
+      /* 5. Rating Input in Modal */
+      .rating-input {
+        margin: 10px 0;
+      }
+      .star-rating {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+      }
+      .star-rating input {
+        display: none;
+      }
+      .star-rating label {
+        color: #ddd;
+        font-size: 24px;
+        padding: 0 2px;
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+      .star-rating input:checked ~ label,
+      .star-rating label:hover,
+      .star-rating label:hover ~ label {
+        color: var(--netus-warning);
+      }
+    </style>
+    <link rel="stylesheet" href="/umkm.css" />
+    <link rel="stylesheet" href="/css/page/dashboard.css" />
+  </head>
+
+  <body class="header-light sidebar-light">
+    <div class="modal fade" id="notificationModal" tabindex="-1" aria-labelledby="notificationModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="alert d-flex align-items-center mb-0" role="alert" id="alertMessage">
+          <span id="alertIcon" class="me-2"></span>
+          <div id="alertText"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header ps-2 pe-6 border-bottom" id="header" style="box-shadow: none">
+      <div class="header-left">
+        <div class="menu-icon">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="notification-icon">
+          <div class="dropdown">
+            <a class="dropdown-toggle no-arrow" href="javascript:;" data-toggle="dropdown">
+              <i class="fas fa-bell"></i>
+              <span class="notification-badge">3</span>
+            </a>
+            <div class="dropdown-menu dropdown-menu-right notification-dropdown bg-netus-"></div>
+          </div>
+        </div>
+        <div class="user-info dropdown">
+          <a class="d-flex align-items-center" href="javascript:;" data-toggle="dropdown">
+            <div class="user-details me-2">
+              <div class="user-name">Kinet</div>
+              <div class="user-role">Tim SBM ITB</div>
+            </div>
+            <div class="user-avatar">
+              <img src="https://ui-avatars.com/api/?name=Admin+Sadulur&background=4a6cf7&color=fff" alt="Admin" />
+            </div>
+          </a>
+          <div class="dropdown-menu dropdown-menu-right user-dropdown">
+            <a class="dropdown-item" href="javascript:;" data-toggle="right-sidebar"> <i class="fas fa-user me-2"></i>Pengaturan Tema</a>
+            
+            <div class="dropdown-divider m-0"></div>
+            <a class="dropdown-item text-danger" href="/"> <i class="fas fa-sign-out-alt me-2"></i>Keluar </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="left-side-bar border-right" id="sidebar">
+      <div class="brand-logo p-3 d-flex align-items-center justify-content-between">
+        <a href="/" class="text-decoration-none fw-bold" style="color: var(--netus-primary); font-size: 1.2rem"> <i class="fas fa-heart me-2"></i>Logo Sadulur </a>
+        <div class="close-sidebar" data-toggle="left-sidebar-close">
+          <i class="fas fa-times"></i>
+        </div>
+      </div>
+      <div class="menu-block customscroll">
+        <div class="sidebar-menu">
+          <ul id="accordion-menu">
+            <li>
+              <a href="dashboard-admin.html" class="dropdown-toggle no-arrow">
+                <span class="micon bi bi-grid-fill"></span>
+                <span class="mtext">Dashboard Admin</span>
+              </a>
+            </li>
+            <hr class="mt-2 mb-4" style="border-bottom: 1px solid var(--netus-gray-800)" />
+            <div class="sidebar-small-cap">PENGELOLAAN DATA</div>
+            <li>
+              <a href="kelola-pengguna.html" class="dropdown-toggle no-arrow"> <span class="micon bi bi-people-fill"></span> <span class="mtext">Kelola Pengguna</span> </a>
+            </li>
+            <hr class="my-1" style="border-bottom: 1px dashed var(--netus-gray-800)" />
+            <li>
+              <a href="kelola-feedback.html" class="dropdown-toggle no-arrow active"> <span class="micon bi bi-star"></span> <span class="mtext">Kelola Feedback</span> </a>
+            </li>
+            <hr class="my-1" style="border-bottom: 1px dashed var(--netus-gray-800)" />
+            <li>
+              <a href="kelola-pendampingan.html" class="dropdown-toggle no-arrow"> <span class="micon bi bi-journal-check"></span> <span class="mtext">Kelola Pendampingan</span> </a>
+            </li>
+            <hr class="my-1 mb-3" style="border-bottom: 1px dashed var(--netus-gray-800)" />
+            <div class="sidebar-small-cap">SISTEM & PENGATURAN</div>
+            <li>
+              <a href="pengaturan-sistem.html" class="dropdown-toggle no-arrow"> <span class="micon bi bi-gear-fill"></span> <span class="mtext">Pengaturan Sistem</span> </a>
+            </li>
+            <hr class="my-2" style="border-bottom: 1px solid var(--netus-gray-800)" />
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-sidebar border-left" id="right-sidebar">
+      <div class="sidebar-title">
+        <h3 class="weight-600 font-16 text-blue">
+          <i class="dw dw-settings2 mr-2"></i> Pengaturan Tema
+          <span class="btn-block font-weight-400 font-12 text-light">Sesuaikan tampilan dashboard Anda</span>
+        </h3>
+        <div class="close-sidebar" data-toggle="right-sidebar-close">
+          <i class="icon-copy ion-close-round"></i>
+        </div>
+      </div>
+      <div class="right-sidebar-body customscroll">
+        <div class="right-sidebar-body-content"></div>
+      </div>
+    </div>
+
+    <div class="mobile-menu-overlay"></div>
+
+    <div class="main-container">
+      <div class="page-content-wrapper p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4 class="h4 mb-0">Kelola Feedback Peserta</h4>
+          <button class="btn btn-success" onclick="openAddFeedbackModal()"><i class="fas fa-plus me-2"></i>Tambah Feedback</button>
+        </div>
+
+        <div class="row mt-4">
+          <div class="col-xl-3 col-lg-6 col-md-6 mb-4">
+            <div class="card card-box shadow-sm rounded">
+              <div class="card-body">
+                <div class="d-flex align-items-center">
+                  <div class="flex-grow-1">
+                    <h4 class="mb-1">4.3</h4>
+                    <p class="mb-0 text-muted">Rating Rata-rata</p>
+                  </div>
+                  <div class="flex-shrink-0">
+                    <div class="avatar-sm rounded-circle bg-netus-primary bg-opacity-10 text-center">
+                      <i class="fas fa-star text-netus-primary font-size-20"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-lg-6 col-md-6 mb-4">
+            <div class="card card-box shadow-sm rounded">
+              <div class="card-body">
+                <div class="d-flex align-items-center">
+                  <div class="flex-grow-1">
+                    <h4 class="mb-1">5</h4>
+                    <p class="mb-0 text-muted">Total Feedback</p>
+                  </div>
+                  <div class="flex-shrink-0">
+                    <div class="avatar-sm rounded-circle bg-netus-success bg-opacity-10 text-center">
+                      <i class="fas fa-comment-alt text-netus-success font-size-20"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-lg-6 col-md-6 mb-4">
+            <div class="card card-box shadow-sm rounded">
+              <div class="card-body">
+                <div class="d-flex align-items-center">
+                  <div class="flex-grow-1">
+                    <h4 class="mb-1">80%</h4>
+                    <p class="mb-0 text-muted">Kepuasan Tinggi</p>
+                  </div>
+                  <div class="flex-shrink-0">
+                    <div class="avatar-sm rounded-circle bg-netus-warning bg-opacity-10 text-center">
+                      <i class="fas fa-smile text-netus-warning font-size-20"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-lg-6 col-md-6 mb-4">
+            <div class="card card-box shadow-sm rounded">
+              <div class="card-body">
+                <div class="d-flex align-items-center">
+                  <div class="flex-grow-1">
+                    <h4 class="mb-1">90%</h4>
+                    <p class="mb-0 text-muted">SROI Score</p>
+                  </div>
+                  <div class="flex-shrink-0">
+                    <div class="avatar-sm rounded-circle bg-netus-info bg-opacity-10 text-center">
+                      <i class="fas fa-chart-line text-netus-info font-size-20"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-xl-8 mb-4">
+            <div class="chart-card card">
+              <div class="card-header">
+                <h5 class="mb-0">Tren Feedback 6 Bulan Terakhir</h5>
+              </div>
+              <div class="card-body">
+                <div id="feedbackTrendChart" style="min-height: 300px"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-4 mb-4">
+            <div class="chart-card card">
+              <div class="card-header">
+                <h5 class="mb-0">Distribusi Rating Pelatihan</h5>
+              </div>
+              <div class="card-body">
+                <div id="ratingDistributionChart" style="min-height: 300px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-xl-12 mb-4">
+            <div class="card">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Feedback Terbaru dari Peserta</h5>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>Nama Peserta</th>
+                        <th>Rating</th>
+                        <th>Komentar</th>
+                        <th>Tanggal</th>
+                        <th>Kategori</th>
+                        <th class="text-center" style="width: 120px">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Budi Santoso</td>
+                        <td>
+                          <span class="text-warning">★★★★</span>
+                        </td>
+                        <td>Pelatihan yang sangat bermanfaat, instruktur jelas dalam menjelaskan...</td>
+                        <td>15/3/2024</td>
+                        <td>Pemasaran</td>
+                        <td class="text-center">
+                          <button class="btn btn-sm btn-warning me-2" title="Edit">
+                            <i class="fas fa-edit"></i>
+                          </button>
+                          <button class="btn btn-sm btn-danger" title="Hapus">
+                            <i class="fas fa-trash-alt"></i>
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Siti Rahma</td>
+                        <td>
+                          <span class="text-warning">★★★★★</span>
+                        </td>
+                        <td>Materi yang disampaikan sangat relevan dengan kebutuhan bisnis saya...</td>
+                        <td>12/3/2024</td>
+                        <td>Keuangan</td>
+                        <td class="text-center">
+                          <button class="btn btn-sm btn-warning me-2" title="Edit">
+                            <i class="fas fa-edit"></i>
+                          </button>
+                          <button class="btn btn-sm btn-danger" title="Hapus">
+                            <i class="fas fa-trash-alt"></i>
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Ahmad Wijaya</td>
+                        <td>
+                          <span class="text-warning">★★</span>
+                        </td>
+                        <td>Materi terlalu cepat, sulit untuk dipahami. Perlu lebih banyak contoh...</td>
+                        <td>10/3/2024</td>
+                        <td>Operasional</td>
+                        <td class="text-center">
+                          <button class="btn btn-sm btn-warning me-2" title="Edit">
+                            <i class="fas fa-edit"></i>
+                          </button>
+                          <button class="btn btn-sm btn-danger" title="Hapus">
+                            <i class="fas fa-trash-alt"></i>
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Dewi Lestari</td>
+                        <td>
+                          <span class="text-warning">★★★★★</span>
+                        </td>
+                        <td>Pelatihan yang luar biasa! Modul sangat terstruktur dan mudah dipahami...</td>
+                        <td>8/3/2024</td>
+                        <td>Penjualan</td>
+                        <td class="text-center">
+                          <button class="btn btn-sm btn-warning me-2" title="Edit">
+                            <i class="fas fa-edit"></i>
+                          </button>
+                          <button class="btn btn-sm btn-danger" title="Hapus">
+                            <i class="fas fa-trash-alt"></i>
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Rina Melati</td>
+                        <td>
+                          <span class="text-warning">★★★★</span>
+                        </td>
+                        <td>Konten bagus tapi durasi terlalu singkat untuk materi yang kompleks...</td>
+                        <td>5/3/2024</td>
+                        <td>Legalitas</td>
+                        <td class="text-center">
+                          <button class="btn btn-sm btn-warning me-2" title="Edit">
+                            <i class="fas fa-edit"></i>
+                          </button>
+                          <button class="btn btn-sm btn-danger" title="Hapus">
+                            <i class="fas fa-trash-alt"></i>
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="addFeedbackModal" tabindex="-1" aria-labelledby="addFeedbackModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="addFeedbackModalLabel">Tambah Feedback Baru</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form id="addFeedbackForm">
+              <div class="form-group">
+                <label for="feedbackName">Nama Peserta *</label>
+                <input type="text" class="form-control" id="feedbackName" required placeholder="Masukkan nama peserta" />
+              </div>
+              <div class="form-group">
+                <label for="feedbackCategory">Kategori Pelatihan *</label>
+                <select class="form-control" id="feedbackCategory" required>
+                  <option value="">Pilih kategori</option>
+                  <option value="pemasaran">Pemasaran Digital</option>
+                  <option value="keuangan">Manajemen Keuangan</option>
+                  <option value="operasional">Operasional</option>
+                  <option value="penjualan">Penjualan</option>
+                  <option value="legalitas">Legalitas</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="feedbackRating">Rating *</label>
+                <div class="rating-input">
+                  <div class="star-rating">
+                    <input type="radio" id="addStar5" name="addRating" value="5" /><label for="addStar5" title="5 stars">★</label> <input type="radio" id="addStar4" name="addRating" value="4" /><label for="addStar4" title="4 stars"
+                      >★</label
+                    >
+                    <input type="radio" id="addStar3" name="addRating" value="3" /><label for="addStar3" title="3 stars">★</label> <input type="radio" id="addStar2" name="addRating" value="2" /><label for="addStar2" title="2 stars"
+                      >★</label
+                    >
+                    <input type="radio" id="addStar1" name="addRating" value="1" /><label for="addStar1" title="1 star">★</label>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="feedbackComment">Komentar</label>
+                <textarea class="form-control" id="feedbackComment" rows="3" placeholder="Masukkan komentar peserta"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="feedbackDate">Tanggal Feedback</label>
+                <input type="date" class="form-control" id="feedbackDate" />
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-primary" onclick="saveFeedback()">Simpan Feedback</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="editFeedbackModal" tabindex="-1" aria-labelledby="editFeedbackModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="editFeedbackModalLabel">Edit Feedback</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form id="editFeedbackForm">
+              <input type="hidden" id="editFeedbackId" />
+              <div class="form-group">
+                <label for="editFeedbackName">Nama Peserta *</label>
+                <input type="text" class="form-control" id="editFeedbackName" required />
+              </div>
+              <div class="form-group">
+                <label for="editFeedbackCategory">Kategori Pelatihan *</label>
+                <select class="form-control" id="editFeedbackCategory" required>
+                  <option value="">Pilih kategori</option>
+                  <option value="pemasaran">Pemasaran Digital</option>
+                  <option value="keuangan">Manajemen Keuangan</option>
+                  <option value="operasional">Operasional</option>
+                  <option value="penjualan">Penjualan</option>
+                  <option value="legalitas">Legalitas</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="editFeedbackRating">Rating *</label>
+                <div class="rating-input">
+                  <div class="star-rating">
+                    <input type="radio" id="editStar5" name="editRating" value="5" /><label for="editStar5" title="5 stars">★</label> <input type="radio" id="editStar4" name="editRating" value="4" /><label for="editStar4" title="4 stars"
+                      >★</label
+                    >
+                    <input type="radio" id="editStar3" name="editRating" value="3" /><label for="editStar3" title="3 stars">★</label> <input type="radio" id="editStar2" name="editRating" value="2" /><label for="editStar2" title="2 stars"
+                      >★</label
+                    >
+                    <input type="radio" id="editStar1" name="editRating" value="1" /><label for="editStar1" title="1 star">★</label>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="editFeedbackComment">Komentar</label>
+                <textarea class="form-control" id="editFeedbackComment" rows="3"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="editFeedbackDate">Tanggal Feedback</label>
+                <input type="date" class="form-control" id="editFeedbackDate" />
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-primary" onclick="updateFeedback()">Simpan Perubahan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="deleteFeedbackModal" tabindex="-1" aria-labelledby="deleteFeedbackModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="deleteFeedbackModalLabel">Konfirmasi Hapus</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <p>Apakah Anda yakin ingin menghapus feedback dari <strong id="deleteFeedbackName"></strong>?</p>
+            <p class="text-danger small">Tindakan ini tidak dapat dibatalkan.</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-danger" onclick="confirmDeleteFeedback()">Hapus</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/back/vendors/scripts/core.js"></script>
+    <script src="/back/vendors/scripts/script.min.js"></script>
+    <script src="/back/vendors/scripts/process.js"></script>
+    <script src="/back/vendors/scripts/layout-settings.js"></script>
+    <script src="/back/boostrap/js/bootstrap.min.js"></script>
+    <script src="/extra-assets/jquery-ui-1.14.1/jquery-ui.min.js"></script>
+    <script src="assets/js/auth.js"></script>
+
+    <script>
+      // Data untuk dashboard Feedback
+      const colorsPalette = ["#3B82F6", "#10B981", "#F59E0B", "#EF4444", "#6366F1", "#8B5CF6"];
+      let currentEditId = null;
+      let currentDeleteId = null;
+
+      // Data feedback contoh
+      let feedbacks = [
+        { id: 1, name: "Budi Santoso", rating: 4, category: "pemasaran", comment: "Pelatihan yang sangat bermanfaat, instruktur jelas...", date: "2024-03-15" },
+        { id: 2, name: "Siti Rahma", rating: 5, category: "keuangan", comment: "Materi yang disampaikan sangat relevan...", date: "2024-03-12" },
+        { id: 3, name: "Ahmad Wijaya", rating: 2, category: "operasional", comment: "Materi terlalu cepat, sulit untuk dipahami.", date: "2024-03-10" },
+        { id: 4, name: "Dewi Lestari", rating: 5, category: "penjualan", comment: "Pelatihan yang luar biasa!", date: "2024-03-08" },
+        { id: 5, name: "Rina Melati", rating: 4, category: "legalitas", comment: "Konten bagus tapi durasi terlalu singkat...", date: "2024-03-05" },
+      ];
+
+      // Data tren feedback 6 bulan terakhir
+      const feedbackTrendData = {
+        series: [
+          { name: "Positif (4-5★)", data: [12, 15, 18, 14, 16, 20] },
+          { name: "Netral (3★)", data: [5, 4, 6, 5, 7, 4] },
+          { name: "Negatif (1-2★)", data: [2, 3, 1, 4, 2, 1] },
+        ],
+        labels: ["Okt", "Nov", "Des", "Jan", "Feb", "Mar"],
+      };
+
+      // Data distribusi rating (dihitung dari data 'feedbacks')
+      function getRatingDistribution() {
+        let distribution = [48, 25, 15, 8, 4]; // 1★, 2★, 3★, 4★, 5★
+        feedbacks.forEach((f) => {
+          if (f.rating >= 1 && f.rating <= 5) {
+            distribution[f.rating - 1]++;
+          }
+        });
+        return distribution;
+      }
+      const ratingDistributionLabels = ["1 Bintang", "2 Bintang", "3 Bintang", "4 Bintang", "5 Bintang"];
+
+      // Chart Tren Feedback
+      function initFeedbackTrendChart() {
+        const options = {
+          series: feedbackTrendData.series,
+          chart: { type: "line", height: 300, toolbar: { show: true }, fontFamily: "Inter, sans-serif" },
+          colors: [colorsPalette[1], colorsPalette[2], colorsPalette[3]],
+          stroke: { width: 3, curve: "smooth" },
+          markers: { size: 5 },
+          xaxis: { categories: feedbackTrendData.labels },
+          yaxis: { title: { text: "Jumlah Feedback" } },
+          tooltip: { y: { formatter: (val) => val + " feedback" } },
+          legend: { position: "top" },
+        };
+        const chart = new ApexCharts(document.querySelector("#feedbackTrendChart"), options);
+        chart.render();
+        return chart;
+      }
+
+      // Chart Distribusi Rating (Polar Area)
+      function initRatingDistributionChart() {
+        const options = {
+          series: getRatingDistribution(),
+          chart: {
+            type: "polarArea",
+            height: 350,
+          },
+          labels: ratingDistributionLabels,
+          colors: ["rgba(16, 185, 129, 0.7)", "rgba(34, 197, 94, 0.7)", "rgba(245, 158, 11, 0.7)", "rgba(249, 115, 22, 0.7)", "rgba(239, 68, 68, 0.7)"],
+          stroke: {
+            colors: ["#fff"],
+          },
+          fill: {
+            opacity: 0.8,
+          },
+          legend: {
+            position: "bottom",
+          },
+        };
+        const chart = new ApexCharts(document.querySelector("#ratingDistributionChart"), options);
+        chart.render();
+        return chart;
+      }
+
+      // --- FUNGSI MODAL BARU ---
+
+      function openAddFeedbackModal() {
+        document.getElementById("addFeedbackForm").reset();
+        document.getElementById("feedbackDate").valueAsDate = new Date();
+        $("#addFeedbackModal").modal("show");
+      }
+
+      function saveFeedback() {
+        const name = document.getElementById("feedbackName").value.trim();
+        const category = document.getElementById("feedbackCategory").value;
+        const rating = document.querySelector('input[name="addRating"]:checked');
+        const comment = document.getElementById("feedbackComment").value.trim();
+        const date = document.getElementById("feedbackDate").value;
+
+        if (!name || !rating || !category) {
+          alert("Nama, kategori, dan rating harus diisi");
+          return;
+        }
+
+        const newFeedback = {
+          id: Date.now(),
+          name,
+          category,
+          comment,
+          date,
+          rating: parseInt(rating.value),
+        };
+        feedbacks.unshift(newFeedback); // Tambah ke awal array
+
+        $("#addFeedbackModal").modal("hide");
+        updateFeedbackDisplay(); // Panggil fungsi update
+        showAlert("success", `Feedback dari "${name}" berhasil ditambahkan`);
+      }
+
+      function openEditFeedbackModal(id) {
+        const feedback = feedbacks.find((f) => f.id === id);
+        if (!feedback) return;
+
+        currentEditId = id;
+
+        $("#editFeedbackId").val(feedback.id);
+        $("#editFeedbackName").val(feedback.name);
+        $("#editFeedbackCategory").val(feedback.category);
+        $("#editFeedbackComment").val(feedback.comment);
+        $("#editFeedbackDate").val(feedback.date);
+
+        // Set rating
+        $(`input[name=editRating][value=${feedback.rating}]`).prop("checked", true);
+
+        $("#editFeedbackModal").modal("show");
+      }
+
+      function updateFeedback() {
+        const id = currentEditId;
+        const name = document.getElementById("editFeedbackName").value.trim();
+        const category = document.getElementById("editFeedbackCategory").value;
+        const rating = document.querySelector('input[name="editRating"]:checked');
+        const comment = document.getElementById("editFeedbackComment").value.trim();
+        const date = document.getElementById("editFeedbackDate").value;
+
+        if (!name || !rating || !category) {
+          alert("Nama, kategori, dan rating harus diisi");
+          return;
+        }
+
+        const feedbackIndex = feedbacks.findIndex((f) => f.id === id);
+        if (feedbackIndex !== -1) {
+          feedbacks[feedbackIndex] = {
+            id: id,
+            name: name,
+            category: category,
+            rating: parseInt(rating.value),
+            comment: comment,
+            date: date,
+          };
+        }
+
+        $("#editFeedbackModal").modal("hide");
+        updateFeedbackDisplay();
+        showAlert("success", `Feedback dari "${name}" berhasil diperbarui`);
+      }
+
+      function openDeleteFeedbackModal(id) {
+        const feedback = feedbacks.find((f) => f.id === id);
+        if (!feedback) return;
+
+        currentDeleteId = id;
+        $("#deleteFeedbackName").text(feedback.name);
+        $("#deleteFeedbackModal").modal("show");
+      }
+
+      function confirmDeleteFeedback() {
+        const id = currentDeleteId;
+        const feedback = feedbacks.find((f) => f.id === id);
+
+        feedbacks = feedbacks.filter((f) => f.id !== id);
+
+        $("#deleteFeedbackModal").modal("hide");
+        updateFeedbackDisplay();
+        showAlert("success", `Feedback dari "${feedback.name}" berhasil dihapus`);
+      }
+
+      // --- FUNGSI TAMPIL DATA ---
+
+      function updateFeedbackDisplay() {
+        updateStatistics();
+        updateFeedbackTable();
+        // Re-render chart distribusi
+        if (window.ratingDistributionChart) {
+          window.ratingDistributionChart.updateSeries(getRatingDistribution());
+        }
+      }
+
+      function updateStatistics() {
+        const total = feedbacks.length;
+        const avgRating = total > 0 ? feedbacks.reduce((sum, f) => sum + f.rating, 0) / total : 0;
+        const highSatisfaction = feedbacks.filter((f) => f.rating >= 4).length;
+        const satisfactionRate = total > 0 ? Math.round((highSatisfaction / total) * 100) : 0;
+        const sroiScore = Math.min(100, satisfactionRate + 10) || 85; // Placeholder SROI
+
+        document.querySelector(".stat-card:nth-child(1) h4").textContent = avgRating.toFixed(1);
+        document.querySelector(".stat-card:nth-child(2) h4").textContent = total;
+        document.querySelector(".stat-card:nth-child(3) h4").textContent = satisfactionRate + "%";
+        document.querySelector(".stat-card:nth-child(4) h4").textContent = sroiScore + "%";
+      }
+
+      function updateFeedbackTable() {
+        const tableBody = document.getElementById("feedbackTableBody");
+        let html = "";
+
+        // Jika tidak ada data
+        if (feedbacks.length === 0) {
+          html = `<tr><td colspan="6" class="text-center p-4 text-muted">Belum ada data feedback.</td></tr>`;
+          tableBody.innerHTML = html;
+          return;
+        }
+
+        // Tampilkan 5 data terbaru
+        feedbacks.slice(0, 5).forEach((feedback) => {
+          const stars = "★".repeat(feedback.rating) + "☆".repeat(5 - feedback.rating);
+          const date = new Date(feedback.date).toLocaleDateString("id-ID", { day: "numeric", month: "numeric", year: "numeric" });
+          const shortComment = feedback.comment.length > 50 ? feedback.comment.substring(0, 50) + "..." : feedback.comment || "-";
+          const categoryMap = { pemasaran: "Pemasaran", keuangan: "Keuangan", operasional: "Operasional", penjualan: "Penjualan", legalitas: "Legalitas" };
+
+          html += `
+          <tr>
+            <td>${feedback.name}</td>
+            <td><span class="text-warning">${stars}</span></td>
+            <td>${shortComment}</td>
+            <td>${date}</td>
+            <td>${categoryMap[feedback.category] || feedback.category}</td>
+            <td>
+              <button class="btn btn-outline-primary btn-rounded me-1" title="Edit" onclick="openEditFeedbackModal(${feedback.id})">
+                <i class="fas fa-pen" style="font-size: 0.8rem;"></i>
+              </button>
+              <button class="btn btn-outline-danger btn-rounded" title="Hapus" onclick="openDeleteFeedbackModal(${feedback.id})">
+                <i class="fas fa-trash" style="font-size: 0.8rem;"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+        });
+        tableBody.innerHTML = html;
+      }
+
+      function showAlert(type, message) {
+        const alertClass = type === "success" ? "alert-success" : "alert-danger";
+        // Menggunakan notifikasi modal bawaan Anda
+        $("#alertIcon").attr("class", type === "success" ? "fas fa-check-circle me-2" : "fas fa-exclamation-triangle me-2");
+        $("#alertMessage").attr("class", `alert ${alertClass} d-flex align-items-center mb-0`);
+        $("#alertText").text(message);
+
+        const notificationModal = new bootstrap.Modal(document.getElementById("notificationModal"));
+        notificationModal.show();
+
+        setTimeout(() => {
+          // Gunakan metode 'hide' dari instance
+          bootstrap.Modal.getInstance(document.getElementById("notificationModal")).hide();
+        }, 3000);
+      }
+
+      // Inisialisasi semua chart
+      document.addEventListener("DOMContentLoaded", function () {
+        // Setup sidebar menu
+        const menuButton = document.querySelector(".menu-icon");
+        const sidebar = document.querySelector(".left-side-bar"); // Menggunakan class yang benar
+        const mobileOverlay = document.querySelector(".mobile-menu-overlay");
+
+        if (menuButton && sidebar && mobileOverlay) {
+          menuButton.addEventListener("click", function () {
+            document.body.classList.toggle("sidebar-open");
+          });
+          mobileOverlay.addEventListener("click", function () {
+            document.body.classList.remove("sidebar-open");
+          });
+        }
+
+        // Set menu 'Kelola Feedback' sebagai active
+        document.querySelectorAll("#accordion-menu a").forEach((nav) => {
+          // Anda perlu mengganti ini agar sesuai dengan nama file Anda
+          var isFeedbackPage = window.location.href.includes("kelola-feedback.html");
+
+          if (nav.querySelector(".mtext").textContent.includes("Kelola Feedback") && isFeedbackPage) {
+            nav.classList.add("active");
+          } else {
+            nav.classList.remove("active");
+          }
+        });
+
+        // Inisialisasi Charts
+        window.feedbackTrendChart = initFeedbackTrendChart();
+        window.ratingDistributionChart = initRatingDistributionChart();
+
+        // Tampilkan data awal
+        updateFeedbackDisplay();
+      });
+    </script>
+  </body>
+</html>

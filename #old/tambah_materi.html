@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <!-- Basic Page Info -->
+    <meta charset="utf-8" />
+    <title>Dashboard Admin - BAA LPKIA</title>
+    <meta name="csrf-token" content="token123456789" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/site/logo-favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- CSS -->
+    <link rel="stylesheet" href="/back/vendors/styles/core.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/icon-font.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.structure.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.theme.min.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/style.css" />
+    <link rel="stylesheet" href="/css/netus.css" />
+    <link rel="stylesheet" href="/css/netus_color.css" />
+    <link rel="stylesheet" href="/front/css/costume.css" />
+    <link rel="stylesheet" href="/css/netus_struktur.css" />
+    <link rel="stylesheet" href="/css/netus_spacing.css" />
+    <link rel="stylesheet" href="/css/netus_component.css" />
+    <link rel="stylesheet" href="/css/component/animasi.css" />
+    <link rel="stylesheet" href="/css/component/theme-toggle.css" />
+    <link rel="stylesheet" href="/css/component/mode-setting.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+      /* CSS tambahan untuk data contoh */
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #3498db;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+      }
+
+      .user-details {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .user-name {
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .user-role {
+        font-size: 12px;
+        color: #6c757d;
+      }
+
+      .content-placeholder {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 30px;
+        text-align: center;
+        margin: 20px 0;
+      }
+
+      .content-placeholder h2 {
+        color: #495057;
+        margin-bottom: 15px;
+      }
+
+      .content-placeholder p {
+        color: #6c757d;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+    </style>
+
+    <link rel="stylesheet" href="/css/page/dashboard.css" />
+  </head>
+
+  <body class="header-light sidebar-light">
+    <!-- Nontifikasi -->
+    <div class="modal fade" id="notificationModal" tabindex="-1" aria-labelledby="notificationModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="alert d-flex align-items-center mb-0" role="alert" id="alertMessage">
+          <span id="alertIcon" class="me-2"></span>
+          <div id="alertText"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header Navbar -->
+    <div class="header px-2" id="header">
+      <div class="header-left">
+        <div class="menu-icon bi bi-list"></div>
+      </div>
+      <div class="header-right">
+        <div class="dashboard-setting user-notification">
+          <div class="dropdown">
+            <a class="dropdown-toggle no-arrow" href="javascript:;" data-toggle="right-sidebar">
+              <i class="dw dw-settings2"></i>
+            </a>
+          </div>
+        </div>
+        <!-- User Info (data contoh) -->
+        <div class="user-info">
+          <div class="user-avatar">AS</div>
+          <div class="user-details">
+            <div class="user-name">Admin</div>
+            <div class="user-role">Superadmin</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modern Settings Panel -->
+    <div class="right-sidebar">
+      <div class="sidebar-title">
+        <h3 class="weight-600 font-16 text-blue">
+          <i class="dw dw-settings2 mr-2"></i> Pengaturan Tema
+          <span class="btn-block font-weight-400 font-12 text-light">Sesuaikan tampilan dashboard Anda</span>
+        </h3>
+        <div class="close-sidebar" data-toggle="right-sidebar-close">
+          <i class="icon-copy ion-close-round"></i>
+        </div>
+      </div>
+      <div class="right-sidebar-body customscroll">
+        <div class="right-sidebar-body-content">
+          <!-- Theme Mode Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-palette mr-2"></i>Tema Mode</h4>
+            <div class="theme-toggle-container">
+              <div class="theme-option-group">
+                <div class="theme-option" data-theme="system">
+                  <div class="theme-preview system">
+                    <div class="theme-icon">
+                      <i class="fas fa-desktop"></i>
+                    </div>
+                  </div>
+                  <span class="theme-label">System</span>
+                </div>
+                <div class="theme-option" data-theme="light">
+                  <div class="theme-preview light">
+                    <div class="theme-icon">
+                      <i class="fas fa-sun"></i>
+                    </div>
+                  </div>
+                  <span class="theme-label">Light</span>
+                </div>
+                <div class="theme-option" data-theme="dark">
+                  <div class="theme-preview dark">
+                    <div class="theme-icon">
+                      <i class="fas fa-moon"></i>
+                    </div>
+                  </div>
+                  <span class="theme-label">Dark</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Header Style Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-header mr-2"></i>Tampilan Header</h4>
+            <div class="style-option-group">
+              <div class="style-option" data-style="header-light">
+                <div class="style-preview header-light">
+                  <div class="preview-bar" style="background: #f4f6f8"></div>
+                </div>
+                <span class="style-label">Light</span>
+              </div>
+              <div class="style-option" data-style="header-dark">
+                <div class="style-preview header-dark">
+                  <div class="preview-bar" style="background: #24282c"></div>
+                </div>
+                <span class="style-label">Dark</span>
+              </div>
+              <div class="style-option" data-style="header-brand">
+                <div class="style-preview header-brand">
+                  <div class="preview-bar" style="background: var(--netus-primary)"></div>
+                </div>
+                <span class="style-label">Brand</span>
+              </div>
+              <div class="style-option" data-style="header-gradient">
+                <div class="style-preview header-gradient">
+                  <div class="preview-bar" style="background: linear-gradient(135deg, var(--netus-primary), var(--netus-info))"></div>
+                </div>
+                <span class="style-label">Gradient</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar Style Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-columns mr-2"></i>Tampilan Sidebar</h4>
+            <div class="style-option-group">
+              <div class="style-option" data-style="sidebar-light">
+                <div class="style-preview sidebar-light">
+                  <div class="preview-sidebar" style="background: #f4f6f8"></div>
+                </div>
+                <span class="style-label">Light</span>
+              </div>
+              <div class="style-option" data-style="sidebar-dark">
+                <div class="style-preview sidebar-dark">
+                  <div class="preview-sidebar" style="background: #24282c"></div>
+                </div>
+                <span class="style-label">Dark</span>
+              </div>
+              <div class="style-option" data-style="sidebar-brand">
+                <div class="style-preview sidebar-brand">
+                  <div class="preview-sidebar bg-netus-brand"></div>
+                </div>
+                <span class="style-label">Brand</span>
+              </div>
+              <div class="style-option" data-style="sidebar-glass">
+                <div class="style-preview sidebar-glass">
+                  <div class="preview-sidebar" style="background: rgba(var(--netus-primary-rgb), 0.8); backdrop-filter: blur(5px)"></div>
+                </div>
+                <span class="style-label">Glass</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Content Style Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-layer-group mr-2"></i>Tampilan Content</h4>
+            <div class="style-option-group">
+              <div class="style-option" data-style="content-light">
+                <div class="style-preview content-light">
+                  <div class="preview-content"></div>
+                </div>
+                <span class="style-label">Light</span>
+              </div>
+              <div class="style-option" data-style="content-dark">
+                <div class="style-preview content-dark">
+                  <div class="preview-content" style="background: #24282c"></div>
+                </div>
+                <span class="style-label">Dark</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reset Button -->
+          <div class="settings-actions">
+            <button class="btn btn-reset" id="reset-settings"><i class="fas fa-undo mr-2"></i>Reset ke Default</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="left-side-bar" id="sidebar">
+      <div class="brand-logo p-2 m-2 w-auto h-auto">
+        <a href="/" style="max-width: 100%; color: var(--netus-primary)"> Logo Sadulur </a>
+        <div class="close-sidebar" data-toggle="left-sidebar-close">
+          <i class="ion-close-round"></i>
+        </div>
+      </div>
+      <div class="menu-block customscroll">
+        <div class="sidebar-menu">
+          <ul id="accordion-menu">
+            <li>
+              <a href="dashboard.html" class="dropdown-toggle no-arrow">
+                <span class="micon bi bi-speedometer2"></span>
+                <span class="mtext">Dashboard</span>
+              </a>
+            </li>
+
+            <li>
+              <div class="dropdown-divider"></div>
+            </li>
+            <li>
+              <div class="sidebar-small-cap">Materi Pembelajaran</div>
+            </li>
+            <li>
+              <a href="materi.html" class="dropdown-toggle no-arrow">
+                <span class="micon fas fa-book-open"></span>
+                <span class="mtext">Kelola Materi</span>
+              </a>
+            </li>
+            <li>
+              <a href="tambah_materi.html" class="dropdown-toggle no-arrow">
+                <span class="micon fas fa-plus-circle"></span>
+                <span class="mtext">Tambah Materi Baru</span>
+              </a>
+            </li>
+            <li>
+              <a href="kategori.html" class="dropdown-toggle no-arrow">
+                <span class="micon fas fa-th-list"></span>
+                <span class="mtext">Kategori Kursus</span>
+              </a>
+            </li>
+
+            <li>
+              <div class="dropdown-divider mt-0"></div>
+            </li>
+            <li>
+              <div class="sidebar-small-cap">Manajemen</div>
+            </li>
+            <li>
+              <a href="users.html" class="dropdown-toggle no-arrow">
+                <span class="micon fas fa-user-friends"></span>
+                <span class="mtext">Manajemen Peserta</span>
+              </a>
+            </li>
+            <li>
+              <a href="/admin/feedback.html" class="dropdown-toggle no-arrow">
+                <span class="micon fas fa-question-circle"></span>
+                <span class="mtext">Feedback</span>
+              </a>
+            </li>
+            <li>
+              <div class="sidebar-small-cap">Keluar</div>
+            </li>
+            <li>
+              <a id="keluar" onclick="logout()" class="dropdown-toggle no-arrow" href="javascript:void(0);">
+                <span class="micon fas fa-sign-out-alt"></span>
+                <span class="mtext">Logout</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-menu-overlay"></div>
+
+    <div class="main-container">
+      <div id="main-dashboard-content">
+        <div class="page-header">
+          <div class="row">
+            <div class="col-md-6 col-sm-12">
+              <div class="title">
+                <h4>Tambah Materi Kursus Baru</h4>
+              </div>
+              <nav aria-label="breadcrumb" role="navigation">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                  <li class="breadcrumb-item"><a href="materi.html">Materi Kursus</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">Tambah Materi</li>
+                </ol>
+              </nav>
+            </div>
+            <div class="col-md-6 col-sm-12 text-md-right py-2">
+              <a href="materi.html" class="btn btn-primary"><i class="fas fa-list-ul mr-1"></i> Lihat Semua Materi</a>
+            </div>
+          </div>
+        </div>
+
+        <form action="#" method="post" autocomplete="off" enctype="multipart/form-data" id="addCourseForm">
+          <div class="row">
+            <!-- LEFT COLUMN: CORE CONTENT (8/12) -->
+            <div class="col-md-8">
+              <div class="card card-box mb-3">
+                <div class="card-body">
+                  <h5 class="mb-3 text-primary"><i class="fas fa-info-circle mr-2"></i>Informasi Inti Materi</h5>
+
+                  <!-- Judul Materi -->
+                  <div class="form-group">
+                    <label for="judul"><b>Judul Materi</b></label>
+                    <input type="text" class="form-control" name="judul" id="judul" placeholder="Masukkan judul materi kursus..." required />
+                    <span class="text-danger error-text judul_error"></span>
+                  </div>
+
+                 
+
+                  <!-- Deskripsi Singkat -->
+                  <div class="form-group">
+                    <label for="deskripsi_singkat" class="form-label"><b>Deskripsi Singkat</b></label>
+                    <textarea class="form-control" name="deskripsi_singkat" id="deskripsi_singkat" rows="3" placeholder="Deskripsi singkat tentang materi kursus..." required></textarea>
+                    <span class="text-danger error-text deskripsi_singkat_error"></span>
+                  </div>
+
+                  <!-- Konten Materi Lengkap -->
+                  <div class="form-group">
+                    <label for="konten_materi" class="form-label"><b>Link Youtube</b></label>
+                    <input id="konten_materi" name="konten_materi" class="form-control" cols="30" rows="15" placeholder="Masukkan konten materi kursus lengkap (teks, link, dll)..."></input>
+                    <span class="text-danger error-text konten_materi_error"></span>
+                  </div>
+                  <div class="form-group">
+                    <label><b>Thumbnail</b></label>
+                  <div class="mb-2">
+                    <input type="file" name="resources[]" id="resources" class="form-control" multiple />
+                  </div>
+                  <div id="resources_preview" class="mt-2"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dynamic Requirements & Modules dihapus -->
+            </div>
+
+            <!-- RIGHT COLUMN: SETTINGS & FILES (4/12) -->
+            <div class="col-md-4">
+              <!-- Publish & Settings -->
+              <div class="card card-box mb-3">
+                <div class="card-header d-flex justify-content-between align-items-center bg-white p-3 border-bottom">
+                  <label class="mb-0"><b>Opsi Publikasi</b></label>
+                  <button type="submit" class="btn btn-success btn-sm"><i class="fas fa-save mr-1"></i> Simpan Materi</button>
+                </div>
+                <div class="card-body py-3">
+                  <!-- Status Materi -->
+                  <div class="form-group">
+                    <label for="status"><b>Status Materi</b></label>
+                    <select class="form-control" name="status" id="status">
+                      <option value="draft">Draft</option>
+                      <option value="published" selected>Published</option>
+                      <option value="archived">Diarsipkan</option>
+                    </select>
+                    <span class="text-danger error-text status_error"></span>
+                  </div>
+
+                  <!-- Kategori Kursus -->
+                  <div class="form-group mt-3">
+                    <label for="kategori"><b>Kategori Kursus</b></label>
+                    <select class="form-control" name="kategori" id="kategori" required>
+                      <option value="">Pilih Kategori</option>
+                      <option value="pemasaran">Pemasaran Digital</option>
+                      <option value="keuangan">Manajemen Keuangan</option>
+                      <option value="operasional">Operasional</option>
+                      <option value="penjualan">Penjualan</option>
+                      <option value="legalitas">Legalitas</option>
+                      <option value="teknologi">Teknologi</option>
+                    </select>
+                    <span class="text-danger error-text kategori_error"></span>
+                  </div>
+
+                  <!-- Harga Kursus, Featured, Sertifikat dihapus -->
+
+                  <!-- Tanggal Publikasi -->
+                  <div class="form-group mt-3">
+                    <label for="tanggal_publikasi"><b>Tanggal Publikasi</b></label>
+                    <input type="date" class="form-control" name="tanggal_publikasi" id="tanggal_publikasi" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Thumbnail Image dihapus -->
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // --- UTILITY: CUSTOM ALERT (Pengganti window.alert) ---
+        function showCustomAlert(message, type = "danger") {
+          console.error("ALERT: " + message);
+          const alertPlaceholder = document.getElementById("main-dashboard-content");
+
+          // Create a simple dismissible alert
+          const alertDiv = document.createElement("div");
+          alertDiv.className = `alert alert-${type} alert-dismissible fade show mt-3`;
+          alertDiv.setAttribute("role", "alert");
+          alertDiv.innerHTML = `
+                <strong>${type === "danger" ? "Error!" : "Berhasil!"}</strong> ${message}
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            `;
+          alertPlaceholder.prepend(alertDiv);
+
+          // Auto-hide alert after 5 seconds
+          setTimeout(() => {
+            $(alertDiv).alert("close");
+          }, 5000);
+        }
+
+        // --- SECTION: RESOURCES PREVIEW ---
+        const resourcesInput = document.getElementById("resources");
+        const resourcesPreview = document.getElementById("resources_preview");
+
+        resourcesInput.addEventListener("change", function (e) {
+          resourcesPreview.innerHTML = "";
+          const files = e.target.files;
+
+          if (files.length > 5) {
+            showCustomAlert("Maksimum 5 file pendukung diizinkan.");
+            // Clear input value if too many files selected
+            resourcesInput.value = "";
+            return;
+          }
+
+          for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+            const fileItem = document.createElement("div");
+            fileItem.className = "file-item d-flex justify-content-between";
+            fileItem.innerHTML = `
+                    <div>
+                        <i class="fas fa-file-alt mr-2 text-primary"></i>
+                        <span class="file-name">${file.name}</span>
+                    </div>
+                    <span class="file-size text-muted">(${(file.size / 1024).toFixed(1)} KB)</span>
+                `;
+            resourcesPreview.appendChild(fileItem);
+          }
+        });
+
+        // --- SECTION: FORM SUBMISSION (Simulated) ---
+        document.getElementById("addCourseForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // Validation for core remaining required fields
+          const judul = document.getElementById("judul").value.trim();
+          const kodeMateri = document.getElementById("kode_materi").value.trim();
+          const kategori = document.getElementById("kategori").value;
+          const deskripsiSingkat = document.getElementById("deskripsi_singkat").value.trim();
+
+          // Clear previous errors
+          document.querySelectorAll(".error-text").forEach((span) => (span.textContent = ""));
+
+          let hasError = false;
+
+          if (!judul) {
+            document.querySelector(".judul_error").textContent = "Judul materi harus diisi.";
+            hasError = true;
+          }
+
+          if (!kodeMateri) {
+            document.querySelector(".kode_materi_error").textContent = "Kode materi harus diisi.";
+            hasError = true;
+          }
+
+          if (!deskripsiSingkat) {
+            document.querySelector(".deskripsi_singkat_error").textContent = "Deskripsi singkat harus diisi.";
+            hasError = true;
+          }
+
+          if (!kategori) {
+            document.querySelector(".kategori_error").textContent = "Kategori harus dipilih.";
+            hasError = true;
+          }
+
+          if (hasError) {
+            showCustomAlert("Terdapat kesalahan input. Mohon periksa kembali formulir Anda.");
+            return;
+          }
+
+          // If no error, simulate successful submission
+          showCustomAlert("Materi kursus berhasil disimpan dan di-draft!", "success");
+          console.log("Form Data Minimalis Terkumpul, siap untuk submission Laravel/AJAX.");
+
+          // Di implementasi nyata, Anda akan mengirim data form di sini.
+        });
+
+        // --- INITIALIZATION ---
+        // Set default publication date to today
+        document.getElementById("tanggal_publikasi").valueAsDate = new Date();
+      });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- js -->
+    <script src="/back/vendors/scripts/core.js"></script>
+    <script src="/back/vendors/scripts/script.min.js"></script>
+    <script src="/back/vendors/scripts/process.js"></script>
+    <script src="/back/vendors/scripts/layout-settings.js"></script>
+    <script src="/back/boostrap/js/bootstrap.min.js"></script>
+    <script src="/extra-assets/jquery-ui-1.14.1/jquery-ui.min.js"></script>
+    <script src="assets/js/auth.js"></script>
+  </body>
+</html>

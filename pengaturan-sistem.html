@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pengaturan Sistem - SADULUR</title>
+    <meta name="csrf-token" content="token123456789" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/site/logo-favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/core.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/icon-font.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.structure.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.theme.min.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/style.css" />
+    <link rel="stylesheet" href="/css/netus.css" />
+    <link rel="stylesheet" href="/css/netus_color.css" />
+    <link rel="stylesheet" href="/front/css/costume.css" />
+    <link rel="stylesheet" href="/css/netus_struktur.css" />
+    <link rel="stylesheet" href="/css/netus_spacing.css" />
+    <link rel="stylesheet" href="/css/netus_component.css" />
+    <link rel="stylesheet" href="/css/component/animasi.css" />
+    <link rel="stylesheet" href="/css/component/theme-toggle.css" />
+    <link rel="stylesheet" href="/css/component/mode-setting.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <style>
+      /* 1. Body Font & Latar Belakang */
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: var(--netus-gray-100);
+      }
+
+      /* 2. Card Styling (Soft Shadow) */
+      .card,
+      .card-box {
+        background: var(--card-color);
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(var(--netus-gray-900-rgb), 0.04) !important;
+        border: 1px solid var(--netus-gray-200) !important;
+      }
+      .card-header {
+        background: transparent;
+        border-bottom: 1px solid var(--netus-gray-200);
+        padding: 1.25rem 1.5rem;
+      }
+      .card-header h5 {
+        font-weight: 600;
+        color: var(--netus-gray-800);
+        margin-bottom: 0;
+      }
+      .card-footer {
+        background: var(--netus-gray-50);
+        border-top: 1px solid var(--netus-gray-200);
+      }
+
+      /* 3. Form Styling */
+      .form-label {
+        font-weight: 500;
+        color: var(--netus-gray-700);
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+      }
+      .form-control,
+      .form-select {
+        border-radius: 8px;
+        border: 1px solid var(--netus-gray-300);
+        background-color: var(--card-color);
+        color: var(--netus-gray-800);
+      }
+      .form-control:focus,
+      .form-select:focus {
+        border-color: var(--netus-success);
+        box-shadow: 0 0 0 0.2rem rgba(var(--netus-success-rgb), 0.25);
+      }
+
+      /* 4. Image Upload Preview */
+      .image-preview-box {
+        width: 150px;
+        height: 150px;
+        border: 2px dashed var(--netus-gray-300);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--netus-gray-100);
+        overflow: hidden;
+        padding: 5px;
+      }
+      .image-preview-box img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+      .favicon-preview-box {
+        width: 64px;
+        height: 64px;
+        min-width: 64px;
+        border: 2px dashed var(--netus-gray-300);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--netus-gray-100);
+        overflow: hidden;
+        padding: 5px;
+      }
+      .favicon-preview-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .custom-file-input-wrapper {
+        margin-top: 10px;
+      }
+    </style>
+
+    <link rel="stylesheet" href="/umkm.css" />
+    <link rel="stylesheet" href="/css/page/dashboard.css" />
+  </head>
+
+  <body class="header-light sidebar-light">
+    <div class="modal fade" id="notificationModal" tabindex="-1" aria-labelledby="notificationModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="alert d-flex align-items-center mb-0" role="alert" id="alertMessage">
+          <span id="alertIcon" class="me-2"></span>
+          <div id="alertText"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header ps-2 pe-6 border-bottom" id="header" style="box-shadow: none">
+      <div class="header-left">
+        <div class="menu-icon">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="notification-icon">
+          <div class="dropdown">
+            <a class="dropdown-toggle no-arrow" href="javascript:;" data-toggle="dropdown">
+              <i class="fas fa-bell"></i>
+              <span class="notification-badge">3</span>
+            </a>
+          </div>
+        </div>
+        <div class="user-info dropdown">
+          <a class="d-flex align-items-center" href="javascript:;" data-toggle="dropdown">
+            <div class="user-details me-2">
+              <div class="user-name">Kinet</div>
+              <div class="user-role">Tim SBM ITB</div>
+            </div>
+            <div class="user-avatar">
+              <img src="https://ui-avatars.com/api/?name=Admin+Sadulur&background=4a6cf7&color=fff" alt="Admin" />
+            </div>
+          </a>
+          <div class="dropdown-menu dropdown-menu-right user-dropdown">
+            <a class="dropdown-item" href="javascript:;" data-toggle="right-sidebar"> <i class="fas fa-user me-2"></i>Pengaturan Tema</a>
+            
+            <div class="dropdown-divider m-0"></div>
+            <a class="dropdown-item text-danger" href="/"> <i class="fas fa-sign-out-alt me-2"></i>Keluar </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="left-side-bar border-right" id="sidebar">
+      <div class="brand-logo p-3 d-flex align-items-center justify-content-between">
+        <a href="/" class="text-decoration-none fw-bold" style="color: var(--netus-primary); font-size: 1.2rem"> <i class="fas fa-heart me-2"></i>Logo Sadulur </a>
+        <div class="close-sidebar" data-toggle="left-sidebar-close">
+          <i class="fas fa-times"></i>
+        </div>
+      </div>
+      <div class="menu-block customscroll">
+        <div class="sidebar-menu">
+          <ul id="accordion-menu">
+            <li>
+              <a href="dashboard-admin.html" class="dropdown-toggle no-arrow">
+                <span class="micon bi bi-grid-fill"></span>
+                <span class="mtext">Dashboard Admin</span>
+              </a>
+            </li>
+            <hr class="mt-2 mb-4" style="border-bottom: 1px solid var(--netus-gray-800)" />
+            <div class="sidebar-small-cap">PENGELOLAAN DATA</div>
+            <li>
+              <a href="kelola-pengguna.html" class="dropdown-toggle no-arrow"> <span class="micon bi bi-people-fill"></span> <span class="mtext">Kelola Pengguna</span> </a>
+            </li>
+            <hr class="my-1" style="border-bottom: 1px dashed var(--netus-gray-800)" />
+            <li>
+              <a href="kelola-feedback.html" class="dropdown-toggle no-arrow"> <span class="micon bi bi-star"></span> <span class="mtext">Kelola Feedback</span> </a>
+            </li>
+            <hr class="my-1" style="border-bottom: 1px dashed var(--netus-gray-800)" />
+            <li>
+              <a href="kelola-pendampingan.html" class="dropdown-toggle no-arrow"> <span class="micon bi bi-journal-check"></span> <span class="mtext">Kelola Pendampingan</span> </a>
+            </li>
+            <hr class="my-1 mb-3" style="border-bottom: 1px dashed var(--netus-gray-800)" />
+            <div class="sidebar-small-cap">SISTEM & PENGATURAN</div>
+            <li>
+              <a href="pengaturan-sistem.html" class="dropdown-toggle no-arrow active"> <span class="micon bi bi-gear-fill"></span> <span class="mtext">Pengaturan Sistem</span> </a>
+            </li>
+            <hr class="my-2" style="border-bottom: 1px solid var(--netus-gray-800)" />
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-sidebar border-left" id="right-sidebar">
+      <div class="sidebar-title">
+        <h3 class="weight-600 font-16 text-blue">
+          <i class="dw dw-settings2 mr-2"></i> Pengaturan Tema
+          <span class="btn-block font-weight-400 font-12 text-light">Sesuaikan tampilan dashboard Anda</span>
+        </h3>
+        <div class="close-sidebar" data-toggle="right-sidebar-close">
+          <i class="icon-copy ion-close-round"></i>
+        </div>
+      </div>
+      <div class="right-sidebar-body customscroll">
+        <div class="right-sidebar-body-content"></div>
+      </div>
+    </div>
+
+    <div class="mobile-menu-overlay"></div>
+
+    <div class="main-container">
+      <div class="page-content-wrapper p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4 class="h4 mb-0">Pengaturan Sistem</h4>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-7 mb-4">
+            <div class="card h-100">
+              <div class="card-header">
+                <h5>Pengaturan Website</h5>
+              </div>
+              <div class="card-body">
+                <form id="formPengaturanWeb">
+                  <div class="form-group mb-3">
+                    <label for="judulSistem" class="form-label">Judul Sistem</label>
+                    <input type="text" class="form-control" id="judulSistem" value="SADULUR - Sistem Kemitraan UMKM" />
+                  </div>
+
+                  <div class="form-group mb-3">
+                    <label for="uploadLogo" class="form-label">Logo Website (Rekomendasi: .png transparan)</label>
+                    <div class="image-preview-box mb-2">
+                      <img id="logoPreview" src="/images/site/logo-favicon.png" alt="Logo Preview" />
+                    </div>
+                    <input type="file" class="form-control" id="uploadLogo" accept="image/png, image/jpeg" />
+                  </div>
+
+                  <div class="form-group mb-3">
+                    <label for="uploadFavicon" class="form-label">Favicon (Rekomendasi: .ico atau .png 32x32)</label>
+                    <div class="d-flex align-items-center">
+                      <div class="favicon-preview-box">
+                        <img id="faviconPreview" src="/images/site/logo-favicon.png" alt="Favicon Preview" />
+                      </div>
+                      <div class="custom-file-input-wrapper ms-3 flex-grow-1">
+                        <input type="file" class="form-control" id="uploadFavicon" accept="image/png, image/x-icon" />
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+              <div class="card-footer text-end">
+                <button type="button" class="btn btn-success" onclick="savePengaturanWeb()">Simpan Perubahan Website</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5 mb-4">
+            <div class="card h-100">
+              <div class="card-header">
+                <h5>Pengaturan Akun Admin</h5>
+              </div>
+              <div class="card-body">
+                <form id="formPengaturanAdmin">
+                  <div class="form-group mb-3">
+                    <label for="adminUsername" class="form-label">Username Admin</label>
+                    <input type="text" class="form-control" id="adminUsername" value="admin_utama" />
+                  </div>
+                  <hr />
+                  <div class="form-group mb-3">
+                    <label for="adminPasswordBaru" class="form-label">Password Baru</label>
+                    <input type="password" class="form-control" id="adminPasswordBaru" placeholder="Masukkan password baru" />
+                  </div>
+                  <div class="form-group mb-3">
+                    <label for="adminKonfirmasiPassword" class="form-label">Konfirmasi Password Baru</label>
+                    <input type="password" class="form-control" id="adminKonfirmasiPassword" placeholder="Ulangi password baru" />
+                  </div>
+                </form>
+              </div>
+              <div class="card-footer text-end">
+                <button type="button" class="btn btn-success" onclick="savePengaturanAdmin()">Update Akun Admin</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="/back/vendors/scripts/core.js"></script>
+    <script src="/back/vendors/scripts/script.min.js"></script>
+    <script src="/back/vendors/scripts/process.js"></script>
+    <script src="/back/vendors/scripts/layout-settings.js"></script>
+    <script src="/back/boostrap/js/bootstrap.min.js"></script>
+    <script src="/extra-assets/jquery-ui-1.14.1/jquery-ui.min.js"></script>
+    <script>
+      // Fungsi notifikasi (dari file Anda)
+      function showAlert(type, message) {
+        const alertClass = type === "success" ? "alert-success" : "alert-danger";
+        $("#alertIcon").attr("class", type === "success" ? "fas fa-check-circle me-2" : "fas fa-exclamation-triangle me-2");
+        $("#alertMessage").attr("class", `alert ${alertClass} d-flex align-items-center mb-0`);
+        $("#alertText").text(message);
+
+        const notificationModal = new bootstrap.Modal(document.getElementById("notificationModal"));
+        notificationModal.show();
+
+        setTimeout(() => {
+          const modalInstance = bootstrap.Modal.getInstance(document.getElementById("notificationModal"));
+          if (modalInstance) {
+            modalInstance.hide();
+          }
+        }, 3000);
+      }
+
+      // --- Fungsi Simpan (Contoh) ---
+      function savePengaturanWeb() {
+        const judul = $("#judulSistem").val();
+        // (Di sini, Anda akan menambahkan logika upload file logo & favicon)
+        console.log("Menyimpan Pengaturan Web:", judul);
+        showAlert("success", "Pengaturan website berhasil disimpan!");
+      }
+
+      function savePengaturanAdmin() {
+        const username = $("#adminUsername").val();
+        const passBaru = $("#adminPasswordBaru").val();
+        const konfirmasiPass = $("#adminKonfirmasiPassword").val();
+
+        if (passBaru && passBaru !== konfirmasiPass) {
+          showAlert("error", "Password Baru dan Konfirmasi Password tidak cocok!");
+          return;
+        }
+
+        console.log("Menyimpan Akun Admin:", username);
+        showAlert("success", "Akun admin berhasil diperbarui!");
+        // Kosongkan field password
+        $("#adminPasswordBaru").val("");
+        $("#adminKonfirmasiPassword").val("");
+      }
+
+      // --- Fungsi Preview Image ---
+      function setupImagePreview(inputId, previewId) {
+        $(`#${inputId}`).on("change", function (event) {
+          const [file] = event.target.files;
+          if (file) {
+            $(`#${previewId}`).attr("src", URL.createObjectURL(file));
+          }
+        });
+      }
+
+      // --- Inisialisasi Utama ---
+      document.addEventListener("DOMContentLoaded", function () {
+        // Setup sidebar menu
+        const menuButton = document.querySelector(".menu-icon");
+        const sidebar = document.querySelector(".left-side-bar");
+        const mobileOverlay = document.querySelector(".mobile-menu-overlay");
+
+        if (menuButton && sidebar && mobileOverlay) {
+          menuButton.addEventListener("click", function () {
+            document.body.classList.toggle("sidebar-open");
+          });
+          mobileOverlay.addEventListener("click", function () {
+            document.body.classList.remove("sidebar-open");
+          });
+        }
+
+        // Set menu 'Pengaturan Sistem' sebagai active
+        document.querySelectorAll("#accordion-menu a").forEach((nav) => {
+          var isPage = window.location.href.includes("pengaturan-sistem.html"); // Sesuaikan nama file ini
+
+          if (nav.querySelector(".mtext").textContent.includes("Pengaturan Sistem")) {
+            document.querySelectorAll("#accordion-menu a").forEach((a) => a.classList.remove("active"));
+            nav.classList.add("active");
+          }
+        });
+
+        // Inisialisasi preview gambar
+        setupImagePreview("uploadLogo", "logoPreview");
+        setupImagePreview("uploadFavicon", "faviconPreview");
+      });
+    </script>
+  </body>
+</html>

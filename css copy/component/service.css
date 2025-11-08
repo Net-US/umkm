@@ -1,0 +1,155 @@
+/* Service Card - Base Styles */
+.service_card {
+    border: 1px solid rgba(126, 133, 139, 0.2);
+    padding: 1.5rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    background-color: var(--netus-body-bg);
+    height: 100%;
+}
+
+.service_card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-color: var(--primaryColor);
+}
+
+/* Service Icon and Content Wrapper */
+.service_icon_content_wrapper {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+}
+
+/* Service Icon */
+.service_icon {
+    flex-shrink: 0;
+    padding: 0.75rem;
+    border: 1px solid rgba(95, 45, 237, 0.15);
+    border-radius: 0.5rem;
+    font-size: 1.5rem;
+    background: rgba(142, 102, 255, 0.05);
+    color: var(--netus-primary);
+    transition: all 0.3s ease;
+}
+
+/* Service Content */
+.service_content {
+    flex: 1;
+}
+
+.service_title {
+    font-size: 1.1rem;
+    color: var(--blackColor);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    transition: color 0.3s ease;
+}
+
+.service_desc {
+    font-size: 0.875rem;
+    color: var(--netus-gray-700);
+    margin-bottom: 0;
+    line-height: 1.5;
+}
+
+/* Color Variants */
+.service_card.service_danger:hover {
+    border-color: var(--netus-danger);
+    box-shadow: 0 5px 15px rgba(var(--netus-danger-rgb), 0.1);
+}
+
+.service_card.service_success:hover {
+    border-color: var(--netus-success);
+    box-shadow: 0 5px 15px rgba(var(--netus-success-rgb), 0.1);
+}
+
+.service_card.service_info:hover {
+    border-color: var(--netus-info);
+    box-shadow: 0 5px 15px rgba(var(--netus-info-rgb), 0.1);
+}
+
+.service_card.service_warning:hover {
+    border-color: var(--netus-warning);
+    box-shadow: 0 5px 15px rgba(var(--netus-warning-rgb), 0.1);
+}
+
+.service_card.service_danger .service_icon {
+    color: var(--netus-danger);
+    background: rgba(var(--netus-danger-rgb), 0.1);
+}
+
+.service_card.service_success .service_icon {
+    color: var(--netus-success);
+    background: rgba(var(--netus-success-rgb), 0.1);
+}
+
+.service_card.service_info .service_icon {
+    color: var(--netus-info);
+    background: rgba(var(--netus-info-rgb), 0.1);
+}
+
+.service_card.service_warning .service_icon {
+    color: var(--netus-warning);
+    background: rgba(var(--netus-warning-rgb), 0.1);
+}
+
+.service_card.service_danger:hover .service_title {
+    color: var(--netus-danger) !important;
+}
+
+.service_card.service_success:hover .service_title {
+    color: var(--netus-success) !important;
+}
+
+.service_card.service_info:hover .service_title {
+    color: var(--netus-info) !important;
+}
+
+.service_card.service_warning:hover .service_title {
+    color: var(--netus-warning) !important;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 767.98px) {
+    .service_card {
+        padding: 1rem;
+    }
+
+    .service_icon_content_wrapper {
+        gap: 1rem;
+        align-items: center;
+    }
+
+    .service_icon {
+        padding: 0.6rem;
+        font-size: 1.25rem;
+    }
+
+    .service_title {
+        font-size: 1rem;
+    }
+
+    .service_desc {
+        font-size: 0.8125rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .service_icon_content_wrapper {
+        gap: 0.75rem;
+    }
+
+    .service_icon {
+        padding: 0.5rem;
+        font-size: 1.1rem;
+    }
+
+    .service_title {
+        font-size: 0.95rem;
+    }
+
+    .service_desc {
+        font-size: 0.75rem;
+    }
+}

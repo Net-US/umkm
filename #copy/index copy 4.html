@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <title>Login | LMS UMKM Sadulur</title>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Halaman Login dan Registrasi Demo LMS UMKM Sadulur" />
+
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="css/netus.css" />
+    <link rel="stylesheet" href="css/netus_color.css" />
+    <link rel="stylesheet" href="front/css/costume.css" />
+    <!-- <link rel="stylesheet" href="css/page/auth.css" /> -->
+    <link rel="stylesheet" href="css/netus_struktur.css" />
+    <link rel="stylesheet" href="css/netus_spacing.css" />
+    <link rel="stylesheet" href="css/netus_component.css" />
+    <link rel="stylesheet" href="css/component/animasi.css" />
+    <link rel="stylesheet" href="css/component/theme-toggle.css" />
+    <style>
+      /* CSS Kustom Modern dan Responsif */
+      :root {
+        --netus-primary-gradient: linear-gradient(135deg, var(--netus-primary) 0%, var(--netus-link-hover-color) 100%);
+        --netus-shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.08);
+        --netus-shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.12);
+        --netus-border-radius-lg: 20px;
+        --netus-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* Login Container Modern */
+      .login-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .login-container::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, rgba(var(--netus-primary-rgb, 67, 97, 238), 0.05) 0%, transparent 70%);
+        z-index: 0;
+      }
+
+      /* Login Card Modern */
+      .login-card {
+        width: 100%;
+        max-width: 720px;
+
+        border-radius: var(--netus-border-radius-lg);
+        padding: 40px 35px;
+        backdrop-filter: blur(10px);
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Login Header Modern */
+      .login-header {
+        text-align: center;
+        margin-bottom: 35px;
+      }
+
+      .login-header h1 {
+        font-size: 28px;
+        font-weight: 700;
+        background: var(--netus-primary-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 12px;
+      }
+
+      .login-subtitle {
+        color: var(--netus-gray-200);
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      /* Form Styles Modern */
+      .form-group {
+        margin-bottom: 24px;
+        position: relative;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--netus-heading-color, #2d3748);
+        font-size: 14px;
+        transition: var(--netus-transition);
+      }
+
+      .input-with-icon {
+        position: relative;
+        transition: var(--netus-transition);
+      }
+
+      .input-with-icon i {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--netus-gray-500, #a0aec0);
+        transition: var(--netus-transition);
+        z-index: 2;
+      }
+
+      .input-with-icon input {
+        width: 100%;
+        padding: 16px 20px 16px 48px;
+        border: 2px solid var(--netus-border-color, #e2e8f0);
+        border-radius: 12px;
+        background: var(--netus-form-control-bg, #ffffff);
+        color: var(--netus-body-color, #4a5568);
+        font-size: 15px;
+        transition: var(--netus-transition);
+        position: relative;
+      }
+
+      .input-with-icon input:focus {
+        outline: none;
+        border-color: var(--netus-primary, #4361ee);
+        box-shadow: 0 0 0 4px rgba(var(--netus-primary-rgb, 67, 97, 238), 0.1);
+        transform: translateY(-1px);
+      }
+
+      .input-with-icon input:focus + i {
+        color: var(--netus-primary, #4361ee);
+        transform: translateY(-50%) scale(1.1);
+      }
+
+      /* Form Options Modern */
+      .form-options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 25px 0;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .remember-me {
+        display: flex;
+        align-items: center;
+        position: relative;
+      }
+
+      .remember-me input {
+        margin-right: 8px;
+        width: 18px;
+        height: 18px;
+        border-radius: 4px;
+        border: 2px solid var(--netus-border-color, #e2e8f0);
+        transition: var(--netus-transition);
+      }
+
+      .remember-me input:checked {
+        background-color: var(--netus-primary, #4361ee);
+        border-color: var(--netus-primary, #4361ee);
+      }
+
+      .forgot-password {
+        color: var(--netus-primary, #4361ee);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: var(--netus-transition);
+        position: relative;
+      }
+
+      .forgot-password::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--netus-primary, #4361ee);
+        transition: var(--netus-transition);
+      }
+
+      .forgot-password:hover {
+        color: var(--netus-link-hover-color, #3a56d4);
+      }
+
+      .forgot-password:hover::after {
+        width: 100%;
+      }
+
+      /* Login Button Modern */
+      .login-btn {
+        width: 100%;
+        padding: 16px;
+        background: var(--netus-primary-gradient);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 16px;
+        cursor: pointer;
+        transition: var(--netus-transition);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .login-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.5s;
+      }
+
+      .login-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(var(--netus-primary-rgb, 67, 97, 238), 0.3);
+      }
+
+      .login-btn:hover::before {
+        left: 100%;
+      }
+
+      .login-btn:active {
+        transform: translateY(0);
+      }
+
+      /* Login Footer Modern */
+      .login-footer {
+        text-align: center;
+
+        color: var(--netus-gray-500, #a0aec0);
+        font-size: 14px;
+
+        border-top: 1px solid var(--netus-border-color, #e2e8f0);
+      }
+
+      .login-footer a {
+        color: var(--netus-primary, #4361ee);
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--netus-transition);
+        position: relative;
+      }
+
+      .login-footer a::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--netus-primary, #4361ee);
+        transition: var(--netus-transition);
+      }
+
+      .login-footer a:hover {
+        color: var(--netus-link-hover-color, #3a56d4);
+      }
+
+      .login-footer a:hover::after {
+        width: 100%;
+      }
+
+      /* Illustration Section Modern */
+      .d-lg-flex .text-center {
+        padding: 40px 20px;
+      }
+
+      .d-lg-flex .text-center h2 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 20px;
+        background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .d-lg-flex .text-center p {
+        font-size: 0.9em;
+        line-height: 1.6;
+        color: var(--netus-gray-800);
+      }
+
+      .d-lg-flex .text-center img {
+        max-width: 560px;
+        height: auto;
+        filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.1));
+        transition: var(--netus-transition);
+      }
+
+      .d-lg-flex .text-center img:hover {
+        transform: translateY(-5px) scale(1.02);
+      }
+
+      /* Tab Content Animation */
+      .tab-pane {
+        animation: fadeIn 0.4s ease-in-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Dark Mode Adjustments */
+      .is_dark .login-container {
+        background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+      }
+
+      .is_dark .login-card {
+        background: var(--netus-body-bg, #1a202c);
+        border-color: var(--netus-gray-700, #4a5568);
+      }
+
+      .is_dark .input-with-icon input {
+        background: var(--netus-gray-800, #2d3748);
+        border-color: var(--netus-gray-700, #4a5568);
+      }
+
+      .is_dark .d-lg-flex .text-center h2 {
+        background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e0 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* Responsive Design Improvements */
+      @media (max-width: 991.98px) {
+        .login-container {
+          padding: 40px 20px;
+        }
+
+        .d-lg-flex .text-center {
+          padding: 20px 0 40px;
+        }
+
+        .d-lg-flex .text-center h2 {
+          font-size: 2rem;
+        }
+
+        .d-lg-flex .text-center img {
+          max-width: 300px;
+        }
+        .d-lg-flex .text-center p {
+          font-size: 0.95rem;
+        }
+      }
+
+      @media (max-width: 575.98px) {
+        .login-card {
+          border-radius: 16px;
+        }
+
+        .login-header h1 {
+          font-size: 24px;
+        }
+
+        .form-options {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 15px;
+        }
+
+        .d-lg-flex .text-center h2 {
+          font-size: 1.75rem;
+        }
+
+        .d-lg-flex .text-center p {
+          font-size: 0.95rem;
+        }
+
+        .input-with-icon input {
+          padding: 14px 16px 14px 44px;
+        }
+      }
+
+      /* Loading State */
+      .login-btn.loading {
+        pointer-events: none;
+        opacity: 0.8;
+      }
+
+      .login-btn.loading::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        top: 50%;
+        left: 50%;
+        margin: -10px 0 0 -10px;
+        border: 2px solid transparent;
+        border-top: 2px solid #ffffff;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      .auth-icon {
+        font-size: 3rem;
+        color: var(--netus-primary);
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Demo Info Styles */
+      .demo-info {
+        background: linear-gradient(135deg, #4361ee, #3a56d4);
+        color: white;
+        padding: 15px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+      }
+
+      .demo-info h5 {
+        margin-bottom: 10px;
+        font-weight: 600;
+      }
+
+      .demo-info p {
+        margin-bottom: 5px;
+        font-size: 14px;
+      }
+
+      .demo-credentials {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 10px;
+      }
+
+      .demo-credential {
+        flex: 1;
+        min-width: 200px;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 10px;
+        border-radius: 8px;
+        font-size: 13px;
+      }
+
+      .demo-credential h6 {
+        margin-bottom: 5px;
+        font-weight: 600;
+      }
+
+      .demo-credential p {
+        margin: 0;
+        font-family: monospace;
+        background: rgba(0, 0, 0, 0.2);
+        padding: 5px;
+        border-radius: 4px;
+      }
+
+      @media (max-width: 575.98px) {
+        .demo-credentials {
+          flex-direction: column;
+        }
+        
+        .demo-credential {
+          min-width: 100%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <div class="login-container">
+        <div class="w-100 row d-flex justify-content-center p-lg-5 gy-2">
+          <div class="col-12 col-lg-6 d-lg-flex align-items-center justify-content-center bg-netus-info-rgb-7 rounded-3 vh-lg-100">
+            <div class="p-3 p-lg-5 text-center">
+              <h2 class="fw-bold text-dark">Selamat Datang di LMS UMKM Sadulur</h2>
+              <p class="mb-0 h6 text-netus-dark">Kelola bisnis Anda dengan mudah dan efisien. Dapatkan akses ke semua fitur yang membantu mengembangkan usaha Anda bersama Sadulur.</p>
+              <img src="images/site/login.png" class="mt-5 img-fluid" alt="Ilustrasi Login" />
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6 d-flex align-items-center justify-content-center vh-lg-100">
+            <div class="login-card">
+              <!-- Demo Info Section -->
+              <div class="demo-info">
+                <h5><i class="fas fa-info-circle me-2"></i>Demo Login</h5>
+                <p>Gunakan kredensial berikut untuk mencoba sistem:</p>
+                <div class="demo-credentials">
+                  <div class="demo-credential">
+                    <h6><i class="fas fa-user me-1"></i>UMKM</h6>
+                    <p>Username: umkm</p>
+                    <p>Password: umkm123</p>
+                  </div>
+                  <div class="demo-credential">
+                    <h6><i class="fas fa-user-shield me-1"></i>Admin</h6>
+                    <p>Username: admin</p>
+                    <p>Password: admin123</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="tab-content" id="pills-tabContent">
+                <div class="tab-pane fade show active" id="pills-login" role="tabpanel" aria-labelledby="pills-login-tab">
+                  <div class="text-center mb-3">
+                    <i class="fas fa-graduation-cap auth-icon text-center"></i>
+                  </div>
+                  <div class="login-header">
+                    <h1>Masuk ke LMS UMKM Sadulur</h1>
+                  </div>
+
+                  <form id="loginForm">
+                    <div class="form-group">
+                      <label for="login_id">Email atau Username</label>
+                      <div class="input-with-icon">
+                        <i class="icon fa fa-user"></i>
+                        <input type="text" id="login_id" name="login_id" placeholder="Masukkan email atau username Anda" required />
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="password">Password</label>
+                      <div class="input-with-icon">
+                        <i class="icon fa fa-key"></i>
+                        <input type="password" id="password" name="password" placeholder="Masukkan password Anda" required />
+                      </div>
+                    </div>
+
+                    <div class="form-options">
+                      <div class="remember-me">
+                        <input type="checkbox" id="remember" name="remember" />
+                        <label for="remember">Ingat saya</label>
+                      </div>
+                    </div>
+
+                    <button type="submit" class="login-btn">Masuk</button>
+                  </form>
+                  <div class="login-footer pt-4">
+                    Belum punya akun?
+                    <a href="#" data-bs-toggle="pill" data-bs-target="#pills-register" role="tab" aria-controls="pills-register" aria-selected="false">Daftar Akun</a>
+                  </div>
+                </div>
+                <div class="tab-pane fade" id="pills-register" role="tabpanel" aria-labelledby="pills-register-tab">
+                  <div class="login-header">
+                    <span>🚀</span>
+                    <h1>Daftar Akun Baru</h1>
+                    <p class="login-subtitle">Bergabunglah dengan komunitas UMKM Sadulur untuk mulai belajar!</p>
+                  </div>
+
+                  <form id="registerForm">
+                    <div class="form-group">
+                      <label for="register_name">Nama Lengkap</label>
+                      <div class="input-with-icon">
+                        <i class="icon fa fa-address-card"></i>
+                        <input type="text" id="register_name" name="register_name" placeholder="Nama Lengkap Anda" required />
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="register_email">Email</label>
+                      <div class="input-with-icon">
+                        <i class="icon fa fa-envelope"></i>
+                        <input type="email" id="register_email" name="register_email" placeholder="Alamat Email Aktif" required />
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="register_password">Password</label>
+                      <div class="input-with-icon">
+                        <i class="icon fa fa-key"></i>
+                        <input type="password" id="register_password" name="register_password" placeholder="Buat Password" required />
+                      </div>
+                    </div>
+
+                    <button type="submit" class="login-btn">Daftar Sekarang</button>
+                  </form>
+                  <div class="login-footer">
+                    Sudah punya akun?
+                    <a href="#" data-bs-toggle="pill" data-bs-target="#pills-login" role="tab" aria-controls="pills-login" aria-selected="true">Masuk di sini</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="assets/vendor/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/functions.js"></script>
+    <script src="assets/js/auth.js"></script>
+  </body>
+</html>

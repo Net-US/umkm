@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <!-- Basic Page Info -->
+    <meta charset="utf-8" />
+    <title>Dashboard UMKM - BAA LPKIA</title>
+    <meta name="csrf-token" content="token123456789" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/site/logo-favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- CSS -->
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/core.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/icon-font.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.structure.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.theme.min.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/style.css" />
+    <link rel="stylesheet" href="/css/netus.css" />
+    <link rel="stylesheet" href="/css/netus_color.css" />
+    <link rel="stylesheet" href="/front/css/costume.css" />
+    <link rel="stylesheet" href="/css/netus_struktur.css" />
+    <link rel="stylesheet" href="/css/netus_spacing.css" />
+    <link rel="stylesheet" href="/css/netus_component.css" />
+    <link rel="stylesheet" href="/css/component/animasi.css" />
+    <link rel="stylesheet" href="/css/component/theme-toggle.css" />
+    <link rel="stylesheet" href="/css/component/mode-setting.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <style>
+      /* Mobile First Responsive Design dengan Warna Netus */
+      :root {
+        --brand-color: #0b43a3;
+        --netus-brand-rgb: 11, 67, 163;
+        --brand-color-rgb: 11, 67, 163;
+
+        /* Light Mode */
+        --title-card: #dddfea;
+        --nav-small: #b6b7be;
+        --dark-color: #34394b;
+        --colorheading: #24292d;
+        --bodyBg: #fafbfc;
+        --contentColor: #48494b;
+        --card-color: white;
+
+        /* Netus Colors */
+        --netus-blue: #1c3a52;
+        --netus-indigo: #6510f1;
+        --netus-purple: #6e42c0;
+        --netus-pink: #e73e8b;
+        --netus-red: #d5283d;
+        --netus-orange: #fc7d13;
+        --netus-yellow: #f6c22d;
+        --netus-green: #0bbb86;
+        --netus-teal: #1fc896;
+        --netus-cyan: #16a1b7;
+
+        --netus-black: #000000;
+        --netus-white: #fff;
+        --netus-gray: #6e7891;
+        --netus-gray-dark: #141824;
+        --netus-gray-50: #f5f7fa;
+        --netus-gray-100: #eff2f6;
+        --netus-gray-200: #e3e6ed;
+        --netus-gray-300: #cbd0dd;
+        --netus-gray-400: #9fa6bc;
+        --netus-gray-500: #8a94ad;
+        --netus-gray-600: #6e7891;
+        --netus-gray-700: #525b75;
+        --netus-gray-800: #3e465b;
+        --netus-gray-900: #31374a;
+        --netus-gray-1000: #222834;
+        --netus-gray-1100: #141824;
+
+        /* Netus Theme Colors */
+        --netus-primary: #4270db;
+        --netus-secondary: #989ca2;
+        --netus-success: #0bbb86;
+        --netus-info: #16a1b7;
+        --netus-warning: #f6c22d;
+        --netus-danger: #d5283d;
+        --netus-light: #f4f6f8;
+        --netus-dark: #24282c;
+
+        /* Netus RGB Colors */
+        --netus-primary-rgb: 66, 112, 219;
+        --netus-secondary-rgb: 152, 156, 162;
+        --netus-success-rgb: 11, 187, 134;
+        --netus-info-rgb: 22, 161, 183;
+        --netus-warning-rgb: 246, 194, 45;
+        --netus-danger-rgb: 213, 40, 61;
+        --netus-light-rgb: 244, 246, 248;
+        --netus-dark-rgb: 36, 40, 44;
+        --netus-white-rgb: 255, 255, 255;
+        --netus-black-rgb: 0, 0, 0;
+
+        /* Netus Text Colors */
+        --netus-primary-text: #0a57c9;
+        --netus-secondary-text: #6c757d;
+        --netus-success-text: #146c43;
+        --netus-info-text: #087990;
+        --netus-warning-text: #997404;
+        --netus-danger-text: #b02a37;
+        --netus-light-text: #6c757d;
+        --netus-dark-text: #495057;
+
+        /* Netus Background Subtle */
+        --netus-primary-bg-subtle: #cfe2ff;
+        --netus-secondary-bg-subtle: #f8f9fa;
+        --netus-success-bg-subtle: #d1e7dd;
+        --netus-info-bg-subtle: #cff4fc;
+        --netus-warning-bg-subtle: #fff3cd;
+        --netus-danger-bg-subtle: #f8d7da;
+        --netus-light-bg-subtle: #fcfcfd;
+        --netus-dark-bg-subtle: #ced4da;
+
+        /* Netus Border Subtle */
+        --netus-primary-border-subtle: #9ec5fe;
+        --netus-secondary-border-subtle: #e9ecef;
+        --netus-success-border-subtle: #a3cfbb;
+        --netus-info-border-subtle: #9eeaf9;
+        --netus-warning-border-subtle: #ffe69c;
+        --netus-danger-border-subtle: #f1aeb5;
+        --netus-light-border-subtle: #e9ecef;
+        --netus-dark-border-subtle: #adb5bd;
+
+        --opacity-0: 0;
+        --opacity-10: 0.1;
+        --opacity-20: 0.2;
+        --opacity-30: 0.3;
+        --opacity-40: 0.4;
+        --opacity-50: 0.5;
+        --opacity-60: 0.6;
+        --opacity-70: 0.7;
+        --opacity-80: 0.8;
+        --opacity-90: 0.9;
+        --opacity-100: 1;
+
+        /* Netus Typography */
+        --netus-font-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+        --netus-font-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        --netus-body-font-family: "Roboto", sans-serif;
+        --netus-body-font-size: 1rem;
+        --netus-body-font-weight: 400;
+        --netus-body-line-height: 1.5;
+
+        /* Netus Body */
+        --netus-body-bg: #fff;
+        --netus-body-bg-rgb: 255, 255, 255;
+        --netus-body-color: #525355;
+        --netus-body-color-rgb: 116, 117, 121;
+
+        /* Netus Links */
+        --netus-link-color: #0561b8;
+        --netus-link-color-rgb: 5, 97, 184;
+        --netus-link-decoration: none;
+        --netus-link-hover-color: var(--brand-color);
+        --netus-link-hover-color-rgb: 4, 74, 141;
+
+        /* Netus UI Elements */
+        --netus-heading-color: var(--netus-gray-800);
+        --netus-code-color: #d63384;
+        --netus-highlight-bg: #fff3cd;
+        --netus-border-width: 1px;
+        --netus-border-style: solid;
+        --netus-border-color: var(--netus-gray-200);
+        --netus-border-color-translucent: rgba(0, 0, 0, 0.175);
+        --netus-border-radius: 0.325rem;
+        --netus-border-radius-sm: 0.2rem;
+        --netus-border-radius-lg: 0.5rem;
+        --netus-border-radius-xl: 1rem;
+        --netus-border-radius-2xl: 2rem;
+        --netus-border-radius-pill: 50rem;
+
+        /* Netus Shadows */
+        --netus-box-shadow: 0px 0px 40px rgba(29, 58, 83, 0.15);
+        --netus-box-shadow-sm: 0 0.125rem 0.25rem rgba(29, 58, 83, 0.15);
+        --netus-box-shadow-lg: 0 1rem 3rem rgba(29, 58, 83, 0.15);
+        --netus-box-shadow-inset: inset 0 1px 2px rgba(var(--netus-body-color-rgb), 0.075);
+
+        /* Netus Forms */
+        --netus-form-control-bg: var(--netus-body-bg);
+        --netus-form-control-disabled-bg: var(--netus-secondary-bg);
+
+        /* Netus Breakpoints */
+        --netus-breakpoint-xs: 0;
+        --netus-breakpoint-sm: 576px;
+        --netus-breakpoint-md: 768px;
+        --netus-breakpoint-lg: 992px;
+        --netus-breakpoint-xl: 1200px;
+        --netus-breakpoint-xxl: 1400px;
+
+        /* Netus Misc */
+        --netus-emphasis-color: #000;
+        --netus-emphasis-color-rgb: 0, 0, 0;
+        --netus-secondary-color: rgba(33, 37, 41, 0.75);
+        --netus-secondary-color-rgb: 33, 37, 41;
+        --netus-secondary-bg: #e9ecef;
+        --netus-secondary-bg-rgb: 233, 236, 239;
+        --netus-tertiary-color: rgba(33, 37, 41, 0.5);
+        --netus-tertiary-color-rgb: 33, 37, 41;
+        --netus-tertiary-bg: #f8f9fa;
+        --netus-tertiary-bg-rgb: 248, 249, 250;
+
+        /* Netus Gradient */
+        --netus-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0));
+
+        /* Custom Variables untuk Dashboard */
+        --border-radius: var(--netus-border-radius-lg);
+        --box-shadow: var(--netus-box-shadow);
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: var(--netus-body-font-family);
+        background-color: var(--netus-body-bg);
+        line-height: var(--netus-body-line-height);
+        color: var(--netus-body-color);
+      }
+
+      /* Header Styles */
+      .dashboard-header {
+        background: linear-gradient(135deg, var(--netus-primary), var(--brand-color));
+        padding: 1.5rem 1rem;
+        border-radius: 0 0 var(--border-radius) var(--border-radius);
+        margin-bottom: 1.5rem;
+        box-shadow: var(--box-shadow);
+      }
+
+      .dashboard-header h2 {
+        font-weight: 700;
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: var(--netus-white);
+      }
+
+      .dashboard-header p {
+        opacity: 0.9;
+        font-size: 0.9rem;
+        color: var(--netus-white);
+        margin-bottom: 0;
+      }
+
+      /* User Info Dropdown */
+      .user-info-dropdown .dropdown-toggle {
+        background: rgba(var(--netus-white-rgb), 0.15);
+        border: 1px solid rgba(var(--netus-white-rgb), 0.2);
+        border-radius: 50px;
+        padding: 0.5rem 1rem;
+        backdrop-filter: blur(10px);
+        transition: var(--transition);
+        color: var(--netus-white);
+      }
+
+      .user-info-dropdown .dropdown-toggle:hover {
+        background: rgba(var(--netus-white-rgb), 0.25);
+        color: var(--netus-white);
+        text-decoration: none;
+      }
+
+      .user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px solid rgba(var(--netus-white-rgb), 0.3);
+      }
+
+      .user-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .user-info {
+        margin-left: 0.75rem;
+        text-align: left;
+      }
+
+      .user-name {
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-bottom: 0.1rem;
+        color: var(--netus-white);
+      }
+
+      .user-info small {
+        font-size: 0.75rem;
+        opacity: 0.8;
+        color: var(--netus-white);
+      }
+
+      /* Statistics Cards */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .stat-card {
+        background: var(--netus-white);
+        border-radius: var(--border-radius);
+        padding: 1.5rem;
+        box-shadow: var(--box-shadow);
+        transition: var(--transition);
+        border-left: 4px solid var(--netus-primary);
+        display: flex;
+        align-items: center;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--netus-box-shadow-lg);
+      }
+
+      .stat-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: var(--netus-border-radius);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+        font-size: 1.5rem;
+        color: var(--netus-white);
+      }
+
+      .stat-icon-1 {
+        background: linear-gradient(135deg, var(--netus-success), var(--netus-teal));
+      }
+
+      .stat-icon-2 {
+        background: linear-gradient(135deg, var(--netus-primary), var(--brand-color));
+      }
+
+      .stat-icon-3 {
+        background: linear-gradient(135deg, var(--netus-warning), var(--netus-orange));
+      }
+
+      .stat-icon-4 {
+        background: linear-gradient(135deg, var(--netus-purple), var(--netus-indigo));
+      }
+
+      .stat-content {
+        flex: 1;
+      }
+
+      .stat-value {
+        font-size: 1.75rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+        color: var(--netus-gray-800);
+      }
+
+      .stat-label {
+        font-size: 0.85rem;
+        color: var(--netus-gray-600);
+        font-weight: 500;
+      }
+
+      /* Tab Navigation */
+      .tab-container {
+        background: var(--netus-white);
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        overflow: hidden;
+        margin-bottom: 2rem;
+      }
+
+      .tab-nav {
+        display: flex;
+        background: var(--netus-gray-100);
+        border-bottom: 1px solid var(--netus-gray-200);
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .tab-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .tab-item {
+        flex: 1;
+        min-width: 120px;
+        padding: 1rem 1.5rem;
+        text-align: center;
+        border: none;
+        background: transparent;
+        color: var(--netus-gray-600);
+        font-weight: 500;
+        transition: var(--transition);
+        white-space: nowrap;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+        font-family: var(--netus-body-font-family);
+      }
+
+      .tab-item.active {
+        color: var(--netus-primary);
+        border-bottom-color: var(--netus-primary);
+        background: var(--netus-white);
+      }
+
+      .tab-item:hover {
+        color: var(--netus-primary);
+        background: var(--netus-gray-50);
+      }
+
+      .tab-item i {
+        margin-right: 0.5rem;
+        font-size: 1rem;
+      }
+
+      .tab-content {
+        padding: 1.5rem;
+      }
+
+      .tab-pane {
+        display: none;
+      }
+
+      .tab-pane.active {
+        display: block;
+      }
+
+      /* Course Player Layout */
+      .course-player-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      @media (min-width: 992px) {
+        .course-player-container {
+          grid-template-columns: 2fr 1fr;
+        }
+      }
+
+      .video-player {
+        background: var(--netus-white);
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        overflow: hidden;
+      }
+
+      .video-header {
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid var(--netus-gray-200);
+        background: var(--netus-white);
+      }
+
+      .video-header h5 {
+        margin: 0;
+        color: var(--netus-gray-800);
+        font-weight: 600;
+      }
+
+      .video-container {
+        position: relative;
+        padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+        height: 0;
+        overflow: hidden;
+        background: var(--netus-gray-100);
+      }
+
+      .video-container iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+
+      .video-placeholder {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: var(--netus-gray-100);
+        color: var(--netus-gray-600);
+      }
+
+      .video-placeholder i {
+        margin-bottom: 1rem;
+      }
+
+      .video-info {
+        padding: 1.5rem;
+        display: none;
+      }
+
+      .video-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--netus-gray-800);
+      }
+
+      .video-description {
+        color: var(--netus-gray-600);
+        margin-bottom: 1rem;
+        line-height: 1.6;
+      }
+
+      .video-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .video-tags {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+
+      .tag {
+        padding: 0.25rem 0.75rem;
+        border-radius: var(--netus-border-radius-pill);
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+
+      .tag-primary {
+        background: rgba(var(--netus-primary-rgb), 0.1);
+        color: var(--netus-primary);
+      }
+
+      .tag-secondary {
+        background: rgba(var(--netus-secondary-rgb), 0.1);
+        color: var(--netus-gray-600);
+      }
+
+      /* Course List */
+      .course-sidebar {
+        background: var(--netus-white);
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        overflow: hidden;
+        height: fit-content;
+      }
+
+      .course-header {
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid var(--netus-gray-200);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .course-header h5 {
+        margin: 0;
+        color: var(--netus-gray-800);
+        font-weight: 600;
+      }
+
+      .course-list {
+        max-height: 600px;
+        overflow-y: auto;
+      }
+
+      .course-item {
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid var(--netus-gray-100);
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: flex-start;
+      }
+
+      .course-item:last-child {
+        border-bottom: none;
+      }
+
+      .course-item:hover {
+        background: var(--netus-gray-50);
+      }
+
+      .course-item.active {
+        background: rgba(var(--netus-primary-rgb), 0.05);
+        border-left: 4px solid var(--netus-primary);
+      }
+
+      .course-item.completed .course-title {
+        text-decoration: line-through;
+        opacity: 0.7;
+      }
+
+      .course-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: var(--netus-border-radius);
+        background: rgba(var(--netus-primary-rgb), 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+        color: var(--netus-primary);
+        flex-shrink: 0;
+      }
+
+      .course-content {
+        flex: 1;
+      }
+
+      .course-title {
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+        font-size: 0.95rem;
+        line-height: 1.4;
+        color: var(--netus-gray-800);
+      }
+
+      .course-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 0.5rem;
+      }
+
+      .course-duration {
+        font-size: 0.8rem;
+        color: var(--netus-gray-600);
+      }
+
+      .course-progress {
+        width: 80px;
+        height: 4px;
+        background: var(--netus-gray-200);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+
+      .course-progress-bar {
+        height: 100%;
+        background: var(--netus-success);
+        transition: width 0.3s ease;
+      }
+
+      /* Progress Dashboard */
+      .progress-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .progress-card {
+        background: var(--netus-white);
+        border-radius: var(--border-radius);
+        padding: 1.5rem;
+        box-shadow: var(--box-shadow);
+      }
+
+      .progress-header {
+        margin-bottom: 1rem;
+      }
+
+      .progress-header h5 {
+        margin: 0;
+        color: var(--netus-gray-800);
+        font-weight: 600;
+      }
+
+      .progress-overview {
+        margin-bottom: 1.5rem;
+      }
+
+      .progress-label {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+        color: var(--netus-gray-700);
+      }
+
+      .progress-label span:last-child {
+        font-weight: 600;
+        color: var(--netus-gray-800);
+      }
+
+      .progress-bar-container {
+        height: 8px;
+        background: var(--netus-gray-200);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+
+      .progress-bar {
+        height: 100%;
+        border-radius: 4px;
+        transition: width 0.3s ease;
+      }
+
+      .bg-success {
+        background: var(--netus-success);
+      }
+      .bg-info {
+        background: var(--netus-info);
+      }
+      .bg-warning {
+        background: var(--netus-warning);
+      }
+      .bg-primary {
+        background: var(--netus-primary);
+      }
+
+      .category-progress {
+        margin-bottom: 1rem;
+      }
+
+      .category-progress:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Profile Section */
+      .profile-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      @media (min-width: 768px) {
+        .profile-grid {
+          grid-template-columns: 1fr 2fr;
+        }
+      }
+
+      .profile-sidebar {
+        background: var(--netus-white);
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        padding: 1.5rem;
+        height: fit-content;
+      }
+
+      .profile-image-container {
+        text-align: center;
+        margin-bottom: 1.5rem;
+      }
+
+      .profile-image {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid var(--netus-gray-200);
+        margin: 0 auto 1rem;
+      }
+
+      .account-info {
+        border-top: 1px solid var(--netus-gray-200);
+        padding-top: 1rem;
+      }
+
+      .info-item {
+        margin-bottom: 1rem;
+      }
+
+      .info-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .info-label {
+        font-size: 0.8rem;
+        color: var(--netus-gray-600);
+        margin-bottom: 0.25rem;
+      }
+
+      .info-value {
+        font-weight: 500;
+        color: var(--netus-gray-800);
+      }
+
+      .profile-form {
+        background: var(--netus-white);
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        padding: 1.5rem;
+      }
+
+      .profile-form h5 {
+        margin-bottom: 1.5rem;
+        color: var(--netus-gray-800);
+        font-weight: 600;
+      }
+
+      .form-group {
+        margin-bottom: 1.25rem;
+      }
+
+      .form-label {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        display: block;
+        color: var(--netus-gray-800);
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--netus-gray-300);
+        border-radius: var(--netus-border-radius);
+        transition: var(--transition);
+        font-family: var(--netus-body-font-family);
+        background: var(--netus-form-control-bg);
+        color: var(--netus-body-color);
+      }
+
+      .form-control:focus {
+        outline: none;
+        border-color: var(--netus-primary);
+        box-shadow: 0 0 0 3px rgba(var(--netus-primary-rgb), 0.1);
+      }
+
+      /* Buttons */
+      .btn {
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: var(--netus-border-radius);
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        font-family: var(--netus-body-font-family);
+        text-decoration: none;
+      }
+
+      .btn-primary {
+        background: var(--netus-primary);
+        color: var(--netus-white);
+      }
+
+      .btn-primary:hover {
+        background: var(--brand-color);
+        transform: translateY(-2px);
+        color: var(--netus-white);
+      }
+
+      .btn-success {
+        background: var(--netus-success);
+        color: var(--netus-white);
+      }
+
+      .btn-success:hover {
+        background: var(--netus-teal);
+        color: var(--netus-white);
+      }
+
+      .btn-sm {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+      }
+
+      .btn-outline-secondary {
+        background: transparent;
+        border: 1px solid var(--netus-gray-300);
+        color: var(--netus-gray-600);
+      }
+
+      .btn-outline-secondary:hover {
+        background: var(--netus-gray-100);
+        border-color: var(--netus-gray-400);
+        color: var(--netus-gray-700);
+      }
+
+      /* Badges */
+      .badge {
+        display: inline-block;
+        padding: 0.35em 0.65em;
+        font-size: 0.75em;
+        font-weight: 600;
+        line-height: 1;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: baseline;
+        border-radius: var(--netus-border-radius-pill);
+      }
+
+      .badge-success {
+        background: var(--netus-success);
+        color: var(--netus-white);
+      }
+
+      .badge-primary {
+        background: var(--netus-primary);
+        color: var(--netus-white);
+      }
+
+      /* Dropdown */
+      .dropdown-menu {
+        border: none;
+        box-shadow: var(--netus-box-shadow-lg);
+        border-radius: var(--netus-border-radius);
+      }
+
+      .dropdown-item {
+        padding: 0.5rem 1rem;
+        color: var(--netus-gray-700);
+        transition: var(--transition);
+      }
+
+      .dropdown-item:hover {
+        background: var(--netus-gray-100);
+        color: var(--netus-gray-900);
+      }
+
+      /* Table */
+      .table {
+        width: 100%;
+        margin-bottom: 1rem;
+        color: var(--netus-body-color);
+        border-collapse: collapse;
+      }
+
+      .table th {
+        background: var(--netus-gray-50);
+        color: var(--netus-gray-700);
+        font-weight: 600;
+        padding: 0.75rem;
+        border-bottom: 1px solid var(--netus-gray-200);
+      }
+
+      .table td {
+        padding: 0.75rem;
+        border-bottom: 1px solid var(--netus-gray-100);
+      }
+
+      .table-hover tbody tr:hover {
+        background: var(--netus-gray-50);
+      }
+
+      /* Achievement List */
+      .achievement-list {
+        margin-top: 1rem;
+      }
+
+      .achievement-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+
+      .achievement-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .achievement-icon {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: var(--netus-gray-100);
+        margin-right: 1rem;
+        flex-shrink: 0;
+      }
+
+      .achievement-item h6 {
+        margin: 0 0 0.25rem 0;
+        color: var(--netus-gray-800);
+        font-weight: 600;
+      }
+
+      .achievement-item p {
+        margin: 0;
+        color: var(--netus-gray-600);
+        font-size: 0.875rem;
+      }
+
+      /* Custom Checkbox */
+      .custom-control {
+        position: relative;
+        display: block;
+        min-height: 1.5rem;
+        padding-left: 1.5rem;
+      }
+
+      .custom-control-input {
+        position: absolute;
+        left: 0;
+        z-index: -1;
+        width: 1rem;
+        height: 1.25rem;
+        opacity: 0;
+      }
+
+      .custom-control-label {
+        position: relative;
+        margin-bottom: 0;
+        vertical-align: top;
+        cursor: pointer;
+        color: var(--netus-gray-700);
+      }
+
+      .custom-control-label::before {
+        content: "";
+        position: absolute;
+        left: -1.5rem;
+        display: block;
+        width: 1rem;
+        height: 1rem;
+        pointer-events: none;
+        background-color: var(--netus-white);
+        border: var(--netus-border-width) solid var(--netus-gray-400);
+        border-radius: var(--netus-border-radius-sm);
+      }
+
+      .custom-control-input:checked ~ .custom-control-label::before {
+        color: var(--netus-white);
+        border-color: var(--netus-primary);
+        background-color: var(--netus-primary);
+      }
+
+      .custom-control-input:checked ~ .custom-control-label::after {
+        content: "";
+        position: absolute;
+        left: -1.5rem;
+        display: block;
+        width: 1rem;
+        height: 1rem;
+        background: no-repeat 50% / 50% 50%;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%23fff' d='M6.564.75l-3.59 3.612-1.538-1.55L0 4.26 2.974 7.25 8 2.193z'/%3e%3c/svg%3e");
+      }
+
+      /* Mobile Optimizations */
+      @media (max-width: 768px) {
+        .dashboard-header {
+          padding: 1rem;
+          text-align: center;
+        }
+
+        .user-info-dropdown {
+          margin-top: 1rem;
+          justify-content: center;
+        }
+
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .stat-card {
+          padding: 1.25rem;
+        }
+
+        .tab-item {
+          padding: 0.875rem 1rem;
+          font-size: 0.875rem;
+        }
+
+        .tab-content {
+          padding: 1rem;
+        }
+
+        .video-info {
+          padding: 1rem;
+        }
+
+        .video-meta {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.75rem;
+        }
+
+        .course-header {
+          padding: 1rem;
+          flex-direction: column;
+          gap: 0.75rem;
+          align-items: flex-start;
+        }
+
+        .course-item {
+          padding: 1rem;
+        }
+
+        .progress-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .profile-sidebar,
+        .profile-form {
+          padding: 1.25rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .dashboard-header h2 {
+          font-size: 1.25rem;
+        }
+
+        .stat-value {
+          font-size: 1.5rem;
+        }
+
+        .tab-item {
+          min-width: 100px;
+          padding: 0.75rem 0.5rem;
+          font-size: 0.8rem;
+        }
+
+        .tab-item i {
+          margin-right: 0.25rem;
+        }
+
+        .course-item {
+          flex-direction: column;
+        }
+
+        .course-icon {
+          margin-right: 0;
+          margin-bottom: 0.75rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="header-light sidebar-light">
+    <!-- Modern Settings Panel -->
+    <div class="right-sidebar">
+      <!-- Settings panel content remains the same -->
+    </div>
+
+    <section class="p-2">
+      <div id="main-dashboard-content">
+        <div class="dashboard-header">
+          <div class="row align-items-center">
+            <div class="col-md-8">
+              <h2 class="mb-2 text-white">Dashboard UMKM</h2>
+              <p class="mb-0 text-white">Kelola pembelajaran dan perkembangan bisnis Anda</p>
+            </div>
+            <div class="col-md-4 text-md-right my-2">
+              <div class="user-info-dropdown">
+                <div class="dropdown">
+                  <a class="dropdown-toggle no-arrow d-flex align-items-center" href="#" role="button" data-toggle="dropdown">
+                    <div class="user-avatar mr-2">
+                      <img src="/images/users/user.png" alt="User" class="rounded-circle" width="40" height="40" />
+                    </div>
+                    <div class="user-info text-white">
+                      <span class="user-name">Nama UMKM Anda</span>
+                      <small>Status: Aktif</small>
+                    </div>
+                  </a>
+                  <div class="dropdown-menu dropdown-menu-right">
+                    <a class="dropdown-item" href="#" onclick="showTab('profile')"> <i class="fas fa-user-cog mr-2"></i>Edit Profil </a>
+                    <button class="dropdown-item" id="keluar" onclick="logout()" class="btn btn-danger">Keluar</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STATISTICS CARDS -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669)">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value">12</div>
+              <div class="stat-label">Materi Diselesaikan</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8)">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value">65%</div>
+              <div class="stat-label">Progress Keseluruhan</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706)">
+              <i class="fas fa-book"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value">8</div>
+              <div class="stat-label">Materi Tersisa</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed)">
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value">4.5</div>
+              <div class="stat-label">Rating Rata-rata</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB NAVIGATION -->
+        <div class="tab-container">
+          <div class="tab-nav">
+            <button class="tab-item active" onclick="showTab('courses')"><i class="fas fa-play-circle"></i>Kursus</button>
+            <button class="tab-item" onclick="showTab('progress')"><i class="fas fa-chart-bar"></i>Analisis</button>
+            <button class="tab-item" onclick="showTab('profile')"><i class="fas fa-user-edit"></i>Profil</button>
+          </div>
+
+          <div class="tab-content">
+            <!-- TAB 1: KURSUS -->
+            <div id="courses-tab" class="tab-pane active">
+              <div class="course-player-container">
+                <div class="video-player">
+                  <div class="video-header">
+                    <h5 class="mb-0">Pemutar Video</h5>
+                  </div>
+                  <div class="video-container">
+                    <div id="videoPlayer" class="video-placeholder">
+                      <i class="fas fa-play-circle fa-3x mb-3"></i>
+                      <p>Pilih materi kursus untuk mulai menonton</p>
+                    </div>
+                  </div>
+                  <div class="video-info" id="videoInfo" style="display: none">
+                    <h4 id="videoTitle" class="video-title"></h4>
+                    <p id="videoDescription" class="video-description"></p>
+                    <div class="video-meta">
+                      <div class="video-tags">
+                        <span id="videoCategory" class="tag tag-primary"></span>
+                        <span id="videoDuration" class="tag tag-secondary"></span>
+                      </div>
+                      <button class="btn btn-success btn-sm" onclick="markAsCompleted()"><i class="fas fa-check mr-1"></i>Tandai Selesai</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="course-sidebar">
+                  <div class="course-header">
+                    <h5 class="mb-0">Daftar Materi</h5>
+                    <div class="dropdown">
+                      <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-toggle="dropdown">Filter Kategori</button>
+                      <div class="dropdown-menu">
+                        <a class="dropdown-item" href="#" onclick="filterCourses('all')">Semua</a>
+                        <a class="dropdown-item" href="#" onclick="filterCourses('pemasaran')">Pemasaran</a>
+                        <a class="dropdown-item" href="#" onclick="filterCourses('keuangan')">Keuangan</a>
+                        <a class="dropdown-item" href="#" onclick="filterCourses('operasional')">Operasional</a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="course-list" id="courseList">
+                    <!-- Course items will be populated by JavaScript -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: ANALISIS -->
+            <div id="progress-tab" class="tab-pane" style="display: none">
+              <div class="progress-grid">
+                <div class="progress-card">
+                  <div class="progress-header">
+                    <h5 class="mb-0">Progress Pembelajaran</h5>
+                  </div>
+                  <div class="progress-overview">
+                    <div class="progress-label">
+                      <span>Progress Keseluruhan</span>
+                      <span class="font-weight-bold">65%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                      <div class="progress-bar bg-success" style="width: 65%"></div>
+                    </div>
+                  </div>
+
+                  <div class="progress-by-category">
+                    <h6 class="mb-3">Progress per Kategori</h6>
+                    <div class="category-progress">
+                      <div class="progress-label">
+                        <span>Pemasaran Digital</span>
+                        <span>80%</span>
+                      </div>
+                      <div class="progress-bar-container">
+                        <div class="progress-bar bg-info" style="width: 80%"></div>
+                      </div>
+                    </div>
+                    <div class="category-progress">
+                      <div class="progress-label">
+                        <span>Manajemen Keuangan</span>
+                        <span>60%</span>
+                      </div>
+                      <div class="progress-bar-container">
+                        <div class="progress-bar bg-warning" style="width: 60%"></div>
+                      </div>
+                    </div>
+                    <div class="category-progress">
+                      <div class="progress-label">
+                        <span>Operasional Bisnis</span>
+                        <span>45%</span>
+                      </div>
+                      <div class="progress-bar-container">
+                        <div class="progress-bar bg-primary" style="width: 45%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="progress-card">
+                  <div class="progress-header">
+                    <h5 class="mb-0">Pencapaian</h5>
+                  </div>
+                  <div class="achievement-list">
+                    <div class="achievement-item d-flex align-items-center mb-3">
+                      <div class="achievement-icon mr-3">
+                        <i class="fas fa-trophy text-warning fa-2x"></i>
+                      </div>
+                      <div>
+                        <h6 class="mb-1">Pemula Berdedikasi</h6>
+                        <p class="mb-0 text-muted small">Menyelesaikan 5 materi pertama</p>
+                      </div>
+                    </div>
+                    <div class="achievement-item d-flex align-items-center mb-3">
+                      <div class="achievement-icon mr-3">
+                        <i class="fas fa-star text-info fa-2x"></i>
+                      </div>
+                      <div>
+                        <h6 class="mb-1">Ahli Pemasaran</h6>
+                        <p class="mb-0 text-muted small">Selesaikan semua materi pemasaran</p>
+                      </div>
+                    </div>
+                    <div class="achievement-item d-flex align-items-center">
+                      <div class="achievement-icon mr-3">
+                        <i class="fas fa-medal text-success fa-2x"></i>
+                      </div>
+                      <div>
+                        <h6 class="mb-1">Konsistensi Bulanan</h6>
+                        <p class="mb-0 text-muted small">Akses platform selama 30 hari berturut-turut</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="progress-card">
+                <div class="progress-header">
+                  <h5 class="mb-0">Riwayat Penyelesaian Materi</h5>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>Materi</th>
+                        <th>Kategori</th>
+                        <th>Tanggal Selesai</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="completionHistory">
+                      <!-- Will be populated by JavaScript -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 3: PROFIL -->
+            <div id="profile-tab" class="tab-pane" style="display: none">
+              <div class="profile-grid">
+                <div class="profile-sidebar">
+                  <div class="profile-image-container">
+                    <img src="/images/users/IMG_67fdb5ca6d3ce.png" alt="Profile" class="profile-image" id="profileImage" />
+                    <div class="mt-2">
+                      <input type="file" id="profileImageInput" accept="image/*" style="display: none" />
+                      <button class="btn btn-primary btn-sm" onclick="document.getElementById('profileImageInput').click()"><i class="fas fa-camera mr-1"></i>Ubah Foto</button>
+                    </div>
+                  </div>
+
+                  <div class="account-info">
+                    <div class="info-item">
+                      <div class="info-label">Email</div>
+                      <div class="info-value">umkm@example.com</div>
+                    </div>
+                    <div class="info-item">
+                      <div class="info-label">Bergabung Sejak</div>
+                      <div class="info-value">15 Januari 2024</div>
+                    </div>
+                    <div class="info-item">
+                      <div class="info-label">Status</div>
+                      <div class="info-value"><span class="badge badge-success">Aktif</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="profile-form">
+                  <h5 class="mb-4">Edit Profil UMKM</h5>
+                  <form id="profileForm">
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label for="businessName" class="form-label">Nama UMKM</label>
+                          <input type="text" class="form-control" id="businessName" value="Toko Contoh UMKM" />
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label for="ownerName" class="form-label">Nama Pemilik</label>
+                          <input type="text" class="form-control" id="ownerName" value="Nama Pemilik" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label for="businessType" class="form-label">Jenis Usaha</label>
+                          <select class="form-control" id="businessType">
+                            <option value="makanan">Makanan & Minuman</option>
+                            <option value="fashion">Fashion</option>
+                            <option value="kerajinan">Kerajinan</option>
+                            <option value="jasa">Jasa</option>
+                            <option value="retail">Retail</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label for="businessScale" class="form-label">Skala Usaha</label>
+                          <select class="form-control" id="businessScale">
+                            <option value="mikro">Mikro</option>
+                            <option value="kecil">Kecil</option>
+                            <option value="menengah">Menengah</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="businessAddress" class="form-label">Alamat Usaha</label>
+                      <textarea class="form-control" id="businessAddress" rows="3">Jl. Contoh No. 123, Jakarta</textarea>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label for="phoneNumber" class="form-label">Nomor Telepon</label>
+                          <input type="tel" class="form-control" id="phoneNumber" value="081234567890" />
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label for="website" class="form-label">Website/Media Sosial</label>
+                          <input type="text" class="form-control" id="website" placeholder="https://..." />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="businessDescription" class="form-label">Deskripsi Usaha</label>
+                      <textarea class="form-control" id="businessDescription" rows="4" placeholder="Ceritakan tentang usaha Anda..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                      <div class="custom-control custom-checkbox">
+                        <input type="checkbox" class="custom-control-input" id="newsletterSubscription" checked />
+                        <label class="custom-control-label" for="newsletterSubscription"> Berlangganan newsletter dan update materi baru </label>
+                      </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save mr-1"></i>Simpan Perubahan</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Sample course data
+      const courses = [
+        {
+          id: 1,
+          title: "Strategi Pemasaran Digital untuk UMKM",
+          category: "pemasaran",
+          youtubeId: "yqtbz8ANW8w",
+          description: "Pelajari cara memanfaatkan platform digital untuk memasarkan produk UMKM Anda secara efektif dan efisien",
+          duration: "45 menit",
+          completed: true,
+          progress: 100,
+        },
+        {
+          id: 2,
+          title: "Manajemen Keuangan Sederhana",
+          category: "keuangan",
+          youtubeId: "9bZkp7q19f0",
+          description: "Teknik mengelola keuangan usaha dengan sistem yang mudah dipahami dan diterapkan",
+          duration: "38 menit",
+          completed: false,
+          progress: 80,
+        },
+        {
+          id: 3,
+          title: "Digital Branding & Social Media",
+          category: "pemasaran",
+          youtubeId: "JGwWNGJdvx8",
+          description: "Bangun brand yang kuat melalui media sosial dan platform digital lainnya",
+          duration: "52 menit",
+          completed: false,
+          progress: 60,
+        },
+        {
+          id: 4,
+          title: "Pengelolaan Inventori & Stok",
+          category: "operasional",
+          youtubeId: "3JZ_D3ELwOQ",
+          description: "Sistem manajemen stok yang efisien untuk UMKM dengan biaya minimal",
+          duration: "35 menit",
+          completed: false,
+          progress: 30,
+        },
+        {
+          id: 5,
+          title: "Teknik Penjualan Online",
+          category: "pemasaran",
+          youtubeId: "kXYiU_JCYtU",
+          description: "Strategi meningkatkan penjualan melalui platform online dan marketplace",
+          duration: "40 menit",
+          completed: false,
+          progress: 0,
+        },
+      ];
+
+      // Completion history data
+      const completionHistory = [
+        { title: "Strategi Pemasaran Digital", category: "Pemasaran", date: "15 Mar 2024", status: "Selesai" },
+        { title: "Dasar-dasar Branding", category: "Pemasaran", date: "12 Mar 2024", status: "Selesai" },
+        { title: "Analisis Pasar", category: "Pemasaran", date: "10 Mar 2024", status: "Selesai" },
+        { title: "Pembukuan Dasar", category: "Keuangan", date: "8 Mar 2024", status: "Selesai" },
+      ];
+
+      let currentVideoId = null;
+
+      // Initialize the dashboard
+      document.addEventListener("DOMContentLoaded", function () {
+        loadCourseList();
+        loadCompletionHistory();
+        setupEventListeners();
+      });
+
+      // Load course list
+      function loadCourseList(filter = "all") {
+        const courseList = document.getElementById("courseList");
+        let html = "";
+
+        const filteredCourses = filter === "all" ? courses : courses.filter((course) => course.category === filter);
+
+        filteredCourses.forEach((course) => {
+          const isCompleted = course.completed ? "completed" : "";
+          const isActive = currentVideoId === course.id ? "active" : "";
+
+          html += `
+                <div class="course-item ${isCompleted} ${isActive}" onclick="playVideo(${course.id})">
+                    <div class="course-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-title">${course.title}</div>
+                        <div class="course-meta">
+                            <span class="course-duration"><i class="fas fa-clock mr-1"></i>${course.duration}</span>
+                            ${
+                              course.completed
+                                ? '<span class="badge badge-success"><i class="fas fa-check mr-1"></i>Selesai</span>'
+                                : `<div class="course-progress">
+                                    <div class="course-progress-bar" style="width: ${course.progress}%"></div>
+                                </div>`
+                            }
+                        </div>
+                    </div>
+                </div>
+                `;
+        });
+
+        courseList.innerHTML = html;
+      }
+
+      // Load completion history
+      function loadCompletionHistory() {
+        const completionHistoryElement = document.getElementById("completionHistory");
+        let html = "";
+
+        completionHistory.forEach((item) => {
+          html += `
+                <tr>
+                    <td>${item.title}</td>
+                    <td><span class="badge badge-${getCategoryBadge(item.category.toLowerCase())}">${item.category}</span></td>
+                    <td>${item.date}</td>
+                    <td><span class="badge badge-success">${item.status}</span></td>
+                </tr>
+                `;
+        });
+
+        completionHistoryElement.innerHTML = html;
+      }
+
+      // Play video
+      function playVideo(courseId) {
+        const course = courses.find((c) => c.id === courseId);
+        if (!course) return;
+
+        currentVideoId = courseId;
+
+        // Update active course item
+        document.querySelectorAll(".course-item").forEach((item) => {
+          item.classList.remove("active");
+        });
+        event.currentTarget.classList.add("active");
+
+        // Load YouTube video
+        const videoPlayer = document.getElementById("videoPlayer");
+        videoPlayer.innerHTML = `
+                <iframe 
+                    src="https://www.youtube.com/embed/${course.youtubeId}?autoplay=1" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            `;
+
+        // Show video info
+        const videoInfo = document.getElementById("videoInfo");
+        document.getElementById("videoTitle").textContent = course.title;
+        document.getElementById("videoDescription").textContent = course.description;
+        document.getElementById("videoCategory").textContent = getCategoryName(course.category);
+        document.getElementById("videoDuration").textContent = course.duration;
+
+        videoInfo.style.display = "block";
+      }
+
+      // Filter courses by category
+      function filterCourses(category) {
+        loadCourseList(category);
+      }
+
+      // Mark video as completed
+      function markAsCompleted() {
+        if (!currentVideoId) return;
+
+        const course = courses.find((c) => c.id === currentVideoId);
+        if (course) {
+          course.completed = true;
+          course.progress = 100;
+
+          // Update UI
+          loadCourseList();
+
+          // Show success message
+          showNotification(`Materi "${course.title}" berhasil ditandai sebagai selesai!`, "success");
+        }
+      }
+
+      // Show tab
+      function showTab(tabName) {
+        // Hide all tab panes
+        document.querySelectorAll(".tab-pane").forEach((pane) => {
+          pane.style.display = "none";
+        });
+
+        // Remove active class from all tabs
+        document.querySelectorAll(".tab-item").forEach((tab) => {
+          tab.classList.remove("active");
+        });
+
+        // Show selected tab and add active class
+        document.getElementById(`${tabName}-tab`).style.display = "block";
+        event.currentTarget.classList.add("active");
+      }
+
+      // Setup event listeners
+      function setupEventListeners() {
+        // Profile image upload
+        document.getElementById("profileImageInput").addEventListener("change", function (e) {
+          const file = e.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+              document.getElementById("profileImage").src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+
+        // Profile form submission
+        document.getElementById("profileForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          showNotification("Profil berhasil diperbarui!", "success");
+        });
+      }
+
+      // Show notification
+      function showNotification(message, type = "info") {
+        // Create notification element
+        const notification = document.createElement("div");
+        notification.className = `alert alert-${type} alert-dismissible fade show`;
+        notification.style.cssText = "position: fixed; top: 20px; right: 20px; z-index: 9999; min-width: 300px;";
+        notification.innerHTML = `
+                ${message}
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            `;
+
+        // Add to body
+        document.body.appendChild(notification);
+
+        // Auto remove after 3 seconds
+        setTimeout(() => {
+          if (notification.parentNode) {
+            notification.parentNode.removeChild(notification);
+          }
+        }, 3000);
+      }
+
+      // Helper functions
+      function getCategoryName(category) {
+        const categories = {
+          pemasaran: "Pemasaran",
+          keuangan: "Keuangan",
+          operasional: "Operasional",
+          penjualan: "Penjualan",
+        };
+        return categories[category] || category;
+      }
+
+      function getCategoryBadge(category) {
+        const badges = {
+          pemasaran: "primary",
+          keuangan: "success",
+          operasional: "info",
+          penjualan: "warning",
+        };
+        return badges[category] || "secondary";
+      }
+    </script>
+
+    <script src="/back/vendors/scripts/core.js"></script>
+    <script src="/back/vendors/scripts/script.min.js"></script>
+    <script src="/back/vendors/scripts/process.js"></script>
+    <script src="/back/vendors/scripts/layout-settings.js"></script>
+    <script src="/back/boostrap/js/bootstrap.min.js"></script>
+    <script src="assets/js/auth.js"></script>
+  </body>
+</html>

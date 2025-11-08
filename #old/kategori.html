@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <!-- Basic Page Info -->
+    <meta charset="utf-8" />
+    <title>Dashboard Admin - BAA LPKIA</title>
+    <meta name="csrf-token" content="token123456789" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/site/logo-favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- CSS -->
+    <link rel="stylesheet" href="/back/vendors/styles/core.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/icon-font.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.structure.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.theme.min.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/style.css" />
+    <link rel="stylesheet" href="/css/netus.css" />
+    <link rel="stylesheet" href="/css/netus_color.css" />
+    <link rel="stylesheet" href="/front/css/costume.css" />
+    <link rel="stylesheet" href="/css/netus_struktur.css" />
+    <link rel="stylesheet" href="/css/netus_spacing.css" />
+    <link rel="stylesheet" href="/css/netus_component.css" />
+    <link rel="stylesheet" href="/css/component/animasi.css" />
+    <link rel="stylesheet" href="/css/component/theme-toggle.css" />
+    <link rel="stylesheet" href="/css/component/mode-setting.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+      /* CSS tambahan untuk data contoh */
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #3498db;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+      }
+
+      .user-details {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .user-name {
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .user-role {
+        font-size: 12px;
+        color: #6c757d;
+      }
+
+      .content-placeholder {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 30px;
+        text-align: center;
+        margin: 20px 0;
+      }
+
+      .content-placeholder h2 {
+        color: #495057;
+        margin-bottom: 15px;
+      }
+
+      .content-placeholder p {
+        color: #6c757d;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+    </style>
+
+    <link rel="stylesheet" href="/css/page/dashboard.css" />
+  </head>
+
+  <body class="header-light sidebar-light">
+    <!-- Nontifikasi -->
+    <div class="modal fade" id="notificationModal" tabindex="-1" aria-labelledby="notificationModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="alert d-flex align-items-center mb-0" role="alert" id="alertMessage">
+          <span id="alertIcon" class="me-2"></span>
+          <div id="alertText"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header Navbar -->
+    <div class="header px-2" id="header">
+      <div class="header-left">
+        <div class="menu-icon bi bi-list"></div>
+      </div>
+      <div class="header-right">
+        <div class="dashboard-setting user-notification">
+          <div class="dropdown">
+            <a class="dropdown-toggle no-arrow" href="javascript:;" data-toggle="right-sidebar">
+              <i class="dw dw-settings2"></i>
+            </a>
+          </div>
+        </div>
+        <!-- User Info (data contoh) -->
+        <div class="user-info">
+          <div class="user-avatar">AS</div>
+          <div class="user-details">
+            <div class="user-name">Admin</div>
+            <div class="user-role">Superadmin</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modern Settings Panel -->
+    <div class="right-sidebar">
+      <div class="sidebar-title">
+        <h3 class="weight-600 font-16 text-blue">
+          <i class="dw dw-settings2 mr-2"></i> Pengaturan Tema
+          <span class="btn-block font-weight-400 font-12 text-light">Sesuaikan tampilan dashboard Anda</span>
+        </h3>
+        <div class="close-sidebar" data-toggle="right-sidebar-close">
+          <i class="icon-copy ion-close-round"></i>
+        </div>
+      </div>
+      <div class="right-sidebar-body customscroll">
+        <div class="right-sidebar-body-content">
+          <!-- Theme Mode Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-palette mr-2"></i>Tema Mode</h4>
+            <div class="theme-toggle-container">
+              <div class="theme-option-group">
+                <div class="theme-option" data-theme="system">
+                  <div class="theme-preview system">
+                    <div class="theme-icon">
+                      <i class="fas fa-desktop"></i>
+                    </div>
+                  </div>
+                  <span class="theme-label">System</span>
+                </div>
+                <div class="theme-option" data-theme="light">
+                  <div class="theme-preview light">
+                    <div class="theme-icon">
+                      <i class="fas fa-sun"></i>
+                    </div>
+                  </div>
+                  <span class="theme-label">Light</span>
+                </div>
+                <div class="theme-option" data-theme="dark">
+                  <div class="theme-preview dark">
+                    <div class="theme-icon">
+                      <i class="fas fa-moon"></i>
+                    </div>
+                  </div>
+                  <span class="theme-label">Dark</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Header Style Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-header mr-2"></i>Tampilan Header</h4>
+            <div class="style-option-group">
+              <div class="style-option" data-style="header-light">
+                <div class="style-preview header-light">
+                  <div class="preview-bar" style="background: #f4f6f8"></div>
+                </div>
+                <span class="style-label">Light</span>
+              </div>
+              <div class="style-option" data-style="header-dark">
+                <div class="style-preview header-dark">
+                  <div class="preview-bar" style="background: #24282c"></div>
+                </div>
+                <span class="style-label">Dark</span>
+              </div>
+              <div class="style-option" data-style="header-brand">
+                <div class="style-preview header-brand">
+                  <div class="preview-bar" style="background: var(--netus-primary)"></div>
+                </div>
+                <span class="style-label">Brand</span>
+              </div>
+              <div class="style-option" data-style="header-gradient">
+                <div class="style-preview header-gradient">
+                  <div class="preview-bar" style="background: linear-gradient(135deg, var(--netus-primary), var(--netus-info))"></div>
+                </div>
+                <span class="style-label">Gradient</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar Style Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-columns mr-2"></i>Tampilan Sidebar</h4>
+            <div class="style-option-group">
+              <div class="style-option" data-style="sidebar-light">
+                <div class="style-preview sidebar-light">
+                  <div class="preview-sidebar" style="background: #f4f6f8"></div>
+                </div>
+                <span class="style-label">Light</span>
+              </div>
+              <div class="style-option" data-style="sidebar-dark">
+                <div class="style-preview sidebar-dark">
+                  <div class="preview-sidebar" style="background: #24282c"></div>
+                </div>
+                <span class="style-label">Dark</span>
+              </div>
+              <div class="style-option" data-style="sidebar-brand">
+                <div class="style-preview sidebar-brand">
+                  <div class="preview-sidebar bg-netus-brand"></div>
+                </div>
+                <span class="style-label">Brand</span>
+              </div>
+              <div class="style-option" data-style="sidebar-glass">
+                <div class="style-preview sidebar-glass">
+                  <div class="preview-sidebar" style="background: rgba(var(--netus-primary-rgb), 0.8); backdrop-filter: blur(5px)"></div>
+                </div>
+                <span class="style-label">Glass</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Content Style Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-layer-group mr-2"></i>Tampilan Content</h4>
+            <div class="style-option-group">
+              <div class="style-option" data-style="content-light">
+                <div class="style-preview content-light">
+                  <div class="preview-content"></div>
+                </div>
+                <span class="style-label">Light</span>
+              </div>
+              <div class="style-option" data-style="content-dark">
+                <div class="style-preview content-dark">
+                  <div class="preview-content" style="background: #24282c"></div>
+                </div>
+                <span class="style-label">Dark</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reset Button -->
+          <div class="settings-actions">
+            <button class="btn btn-reset" id="reset-settings"><i class="fas fa-undo mr-2"></i>Reset ke Default</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="left-side-bar" id="sidebar">
+      <div class="brand-logo p-2 m-2 w-auto h-auto">
+        <a href="/" style="max-width: 100%; color: var(--netus-primary)"> Logo Sadulur </a>
+        <div class="close-sidebar" data-toggle="left-sidebar-close">
+          <i class="ion-close-round"></i>
+        </div>
+      </div>
+      <div class="menu-block customscroll">
+        <div class="sidebar-menu">
+          <ul id="accordion-menu">
+            <li>
+              <a href="dashboard.html" class="dropdown-toggle no-arrow">
+                <span class="micon bi bi-speedometer2"></span>
+                <span class="mtext">Dashboard</span>
+              </a>
+            </li>
+
+            <li>
+              <div class="dropdown-divider"></div>
+            </li>
+            <li>
+              <div class="sidebar-small-cap">Materi Pembelajaran</div>
+            </li>
+            <li>
+              <a href="materi.html" class="dropdown-toggle no-arrow">
+                <span class="micon fas fa-book-open"></span>
+                <span class="mtext">Kelola Materi</span>
+              </a>
+            </li>
+            <li>
+              <a href="tambah_materi.html" class="dropdown-toggle no-arrow">
+                <span class="micon fas fa-plus-circle"></span>
+                <span class="mtext">Tambah Materi Baru</span>
+              </a>
+            </li>
+            <li>
+              <a href="kategori.html" class="dropdown-toggle no-arrow active">
+                <span class="micon fas fa-th-list"></span>
+                <span class="mtext">Kategori Kursus</span>
+              </a>
+            </li>
+
+            <li>
+              <div class="dropdown-divider mt-0"></div>
+            </li>
+            <li>
+              <div class="sidebar-small-cap">Manajemen</div>
+            </li>
+            <li>
+              <a href="users.html" class="dropdown-toggle no-arrow">
+                <span class="micon fas fa-user-friends"></span>
+                <span class="mtext">Manajemen Peserta</span>
+              </a>
+            </li>
+            <li>
+              <a href="feedback.html" class="dropdown-toggle no-arrow">
+                <span class="micon fas fa-question-circle"></span>
+                <span class="mtext">Feedback</span>
+              </a>
+            </li>
+            <li>
+              <div class="sidebar-small-cap">Keluar</div>
+            </li>
+            <li>
+              <a id="keluar" onclick="logout()" class="dropdown-toggle no-arrow" href="javascript:void(0);">
+                <span class="micon fas fa-sign-out-alt"></span>
+                <span class="mtext">Logout</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-menu-overlay"></div>
+
+    <div class="main-container">
+      <div id="main-dashboard-content">
+        <!-- FILTER CARD -->
+        <div class="card card-box shadow mt-2 rounded">
+          <div class="card-body">
+            <div class="mb-3 border border-netus-primary rounded">
+              <!-- Header Filter -->
+              <div class="p-2 d-flex justify-content-between bg-netus-gray-700">
+                <div class="d-flex align-items-center">
+                  <div class="icon m-2 text-netus-gray-200"><i class="dw dw-filter2 me-2"></i>Filter</div>
+                  <!-- Items per page -->
+                  <div class="mb-2 mb-xl-0">
+                    <select id="perPage" class="custom-select custom-select-sm form-control form-control-sm">
+                      <option value="10">10</option>
+                      <option value="25">25</option>
+                      <option value="50">50</option>
+                      <option value="-1">All</option>
+                    </select>
+                  </div>
+                </div>
+                <button class="btn btn-sm btn-danger text-white border border-danger bg-netus-danger-rgb-5" onclick="resetFilters()"><i class="me-2 bi bi-x-circle"></i>Clear Filter</button>
+              </div>
+              <div class="card-content">
+                <div class="card-body">
+                  <div class="row">
+                    <!-- Filter Columns -->
+                    <div class="col-xl-4 col-sm-6 mb-3 mb-xl-0">
+                      <select id="statusFilter" class="custom-select custom-select-sm form-control form-control-sm">
+                        <option value="">Semua Status</option>
+                        <option value="active">Aktif</option>
+                        <option value="inactive">Nonaktif</option>
+                      </select>
+                    </div>
+                    <div class="col-xl-4 col-sm-6 mb-3 mb-xl-0">
+                      <select id="sortBy" class="custom-select custom-select-sm form-control form-control-sm">
+                        <option value="name">Sort By Nama</option>
+                        <option value="materials">Sort By Jumlah Materi</option>
+                        <option value="created">Sort By Tanggal Dibuat</option>
+                      </select>
+                    </div>
+                    <div class="col-xl-4 col-sm-12 mb-2 mb-xl-0">
+                      <input type="text" id="searchInput" class="form-control form-control-sm" placeholder="Cari kategori..." />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TABLE KATEGORI -->
+            <div class="table-responsive border-0 rounded-2">
+              <table class="table align-middle p-4 mb-0">
+                <thead class="bg-netus-gray-100 border-bottom border-0">
+                  <tr class="bg-light border-bottom">
+                    <th scope="col" class="border-0" style="width: 3%">No.</th>
+                    <th scope="col" class="border-0 rounded-end text-center" style="width: 15%">Aksi</th>
+                    <th scope="col" class="border-0" style="width: 25%">
+                      <div class="d-flex align-items-center cursor-pointer" onclick="sortTable('name')">
+                        <span>Nama Kategori</span>
+                        <div class="ms-1">
+                          <i class="ms-2 fa fa-sort text-muted"></i>
+                        </div>
+                      </div>
+                    </th>
+                    <th scope="col" class="border-0" style="width: 30%">Deskripsi</th>
+                    <th scope="col" class="border-0 text-center" style="width: 10%">
+                      <div class="d-flex align-items-center cursor-pointer justify-content-center" onclick="sortTable('materials')">
+                        <span>Jumlah Materi</span>
+                        <div class="ms-1">
+                          <i class="ms-2 fa fa-sort text-muted"></i>
+                        </div>
+                      </div>
+                    </th>
+                    <th scope="col" class="border-0 text-center" style="width: 10%">Status</th>
+                    <th scope="col" class="border-0" style="width: 15%">
+                      <div class="d-flex align-items-center cursor-pointer" onclick="sortTable('created')">
+                        <span>Tanggal Dibuat</span>
+                        <div class="ms-1">
+                          <i class="ms-2 fa fa-sort text-muted"></i>
+                        </div>
+                      </div>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="categoriesTableBody">
+                  <!-- Data akan diisi oleh JavaScript -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- PAGINATION -->
+            <div class="card-footer bg-transparent px-0">
+              <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center mb-0" id="paginationContainer">
+                  <li class="page-item disabled">
+                    <a class="page-link" href="#" tabindex="-1">Previous</a>
+                  </li>
+                  <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                  <li class="page-item"><a class="page-link" href="#">2</a></li>
+                  <li class="page-item"><a class="page-link" href="#">3</a></li>
+                  <li class="page-item">
+                    <a class="page-link" href="#">Next</a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL TAMBAH KATEGORI -->
+    <div class="modal fade" id="addCategoryModal" tabindex="-1" aria-labelledby="addCategoryModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="addCategoryModalLabel">Tambah Kategori Baru</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form id="addCategoryForm">
+              <div class="form-group">
+                <label for="categoryName">Nama Kategori</label>
+                <input type="text" class="form-control" id="categoryName" required placeholder="Masukkan nama kategori" />
+              </div>
+              <div class="form-group">
+                <label for="categoryDescription">Deskripsi</label>
+                <textarea class="form-control" id="categoryDescription" rows="3" placeholder="Masukkan deskripsi kategori"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="categoryColor">Warna Kategori</label>
+                <div class="color-picker-container">
+                  <div class="color-options">
+                    <div class="color-option" data-color="#3B82F6" style="background-color: #3b82f6"></div>
+                    <div class="color-option" data-color="#10B981" style="background-color: #10b981"></div>
+                    <div class="color-option" data-color="#F59E0B" style="background-color: #f59e0b"></div>
+                    <div class="color-option" data-color="#EF4444" style="background-color: #ef4444"></div>
+                    <div class="color-option" data-color="#8B5CF6" style="background-color: #8b5cf6"></div>
+                    <div class="color-option" data-color="#06B6D4" style="background-color: #06b6d4"></div>
+                  </div>
+                  <input type="hidden" id="categoryColor" value="#3B82F6" />
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="categoryStatus" checked />
+                  <label class="form-check-label" for="categoryStatus"> Kategori Aktif </label>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-primary" onclick="saveCategory()">Simpan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL EDIT KATEGORI -->
+    <div class="modal fade" id="editCategoryModal" tabindex="-1" aria-labelledby="editCategoryModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="editCategoryModalLabel">Edit Kategori</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form id="editCategoryForm">
+              <input type="hidden" id="editCategoryId" />
+              <div class="form-group">
+                <label for="editCategoryName">Nama Kategori</label>
+                <input type="text" class="form-control" id="editCategoryName" required placeholder="Masukkan nama kategori" />
+              </div>
+              <div class="form-group">
+                <label for="editCategoryDescription">Deskripsi</label>
+                <textarea class="form-control" id="editCategoryDescription" rows="3" placeholder="Masukkan deskripsi kategori"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="editCategoryColor">Warna Kategori</label>
+                <div class="color-picker-container">
+                  <div class="color-options">
+                    <div class="color-option" data-color="#3B82F6" style="background-color: #3b82f6"></div>
+                    <div class="color-option" data-color="#10B981" style="background-color: #10b981"></div>
+                    <div class="color-option" data-color="#F59E0B" style="background-color: #f59e0b"></div>
+                    <div class="color-option" data-color="#EF4444" style="background-color: #ef4444"></div>
+                    <div class="color-option" data-color="#8B5CF6" style="background-color: #8b5cf6"></div>
+                    <div class="color-option" data-color="#06B6D4" style="background-color: #06b6d4"></div>
+                  </div>
+                  <input type="hidden" id="editCategoryColor" value="#3B82F6" />
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="editCategoryStatus" />
+                  <label class="form-check-label" for="editCategoryStatus"> Kategori Aktif </label>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-primary" onclick="updateCategory()">Update</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL HAPUS KATEGORI -->
+    <div class="modal fade" id="deleteCategoryModal" tabindex="-1" aria-labelledby="deleteCategoryModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="deleteCategoryModalLabel">Konfirmasi Hapus</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <p>Apakah Anda yakin ingin menghapus kategori <strong id="deleteCategoryName"></strong>?</p>
+            <p class="text-danger small">Note: Kategori yang memiliki materi tidak dapat dihapus. Materi akan dipindahkan ke kategori default.</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-danger" onclick="confirmDeleteCategory()">Hapus</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .color-picker-container {
+        margin-top: 8px;
+      }
+
+      .color-options {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .color-option {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+      }
+
+      .color-option:hover {
+        transform: scale(1.1);
+      }
+
+      .color-option.active {
+        border-color: #333;
+        transform: scale(1.1);
+      }
+
+      .category-badge {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: white;
+      }
+
+      .table tbody tr {
+        transition: background-color 0.2s ease;
+      }
+
+      .table tbody tr:hover {
+        background-color: rgba(0, 123, 255, 0.05);
+      }
+
+      .btn-rounded {
+        border-radius: 6px;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+      }
+
+      .status-badge {
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+
+      .badge-active {
+        background-color: #d1fae5;
+        color: #065f46;
+      }
+
+      .badge-inactive {
+        background-color: #f3f4f6;
+        color: #6b7280;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 3rem 1rem;
+        color: #6b7280;
+      }
+
+      .empty-state i {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        .table-responsive {
+          font-size: 0.875rem;
+        }
+
+        .btn-rounded {
+          width: 28px;
+          height: 28px;
+          font-size: 0.75rem;
+        }
+
+        .color-option {
+          width: 25px;
+          height: 25px;
+        }
+      }
+    </style>
+
+    <script>
+      // Data kategori contoh
+      let categories = [
+        {
+          id: 1,
+          name: "Pemasaran Digital",
+          description: "Strategi pemasaran menggunakan platform digital untuk UMKM",
+          color: "#3B82F6",
+          materialsCount: 12,
+          status: "active",
+          createdAt: "2024-01-15",
+        },
+        {
+          id: 2,
+          name: "Manajemen Keuangan",
+          description: "Pengelolaan keuangan dan pembukuan sederhana untuk usaha kecil",
+          color: "#10B981",
+          materialsCount: 8,
+          status: "active",
+          createdAt: "2024-01-20",
+        },
+        {
+          id: 3,
+          name: "Operasional",
+          description: "Manajemen operasional dan pengelolaan inventori",
+          color: "#F59E0B",
+          materialsCount: 6,
+          status: "active",
+          createdAt: "2024-02-01",
+        },
+        {
+          id: 4,
+          name: "Penjualan",
+          description: "Teknik penjualan dan strategi meningkatkan revenue",
+          color: "#EF4444",
+          materialsCount: 5,
+          status: "active",
+          createdAt: "2024-02-10",
+        },
+        {
+          id: 5,
+          name: "Legalitas",
+          description: "Panduan perizinan dan legalitas usaha UMKM",
+          color: "#8B5CF6",
+          materialsCount: 3,
+          status: "inactive",
+          createdAt: "2024-02-15",
+        },
+        {
+          id: 6,
+          name: "Teknologi",
+          description: "Pemanfaatan teknologi untuk efisiensi bisnis",
+          color: "#06B6D4",
+          materialsCount: 0,
+          status: "active",
+          createdAt: "2024-03-01",
+        },
+      ];
+
+      let currentEditingId = null;
+      let currentDeletingId = null;
+
+      // Inisialisasi saat halaman dimuat
+      document.addEventListener("DOMContentLoaded", function () {
+        loadCategories();
+        initializeEventListeners();
+      });
+
+      // Load data kategori ke tabel
+      function loadCategories() {
+        const tbody = document.getElementById("categoriesTableBody");
+
+        if (categories.length === 0) {
+          tbody.innerHTML = `
+      <tr>
+        <td colspan="8" class="text-center py-4">
+          <div class="empty-state">
+            <i class="fas fa-folder-open"></i>
+            <h5>Belum ada kategori</h5>
+            <p>Mulai dengan menambahkan kategori pertama Anda</p>
+            <button class="btn btn-primary mt-2" onclick="openAddCategoryModal()">
+              <i class="fas fa-plus-circle mr-2"></i>Tambah Kategori
+            </button>
+          </div>
+        </td>
+      </tr>
+    `;
+          return;
+        }
+
+        let html = "";
+        categories.forEach((category, index) => {
+          const createdDate = new Date(category.createdAt).toLocaleDateString("id-ID", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+          });
+
+          html += `
+      <tr>
+       
+        <td>${index + 1}</td>
+        <td class="aksi" style="justify-items: center;">
+          <div class="d-flex g-1">
+            <button class="btn btn-sm btn-success btn-rounded me-1 mb-0" title="Edit" onclick="openEditCategoryModal(${category.id})">
+              <i class="fa fa-edit"></i>
+            </button>
+            <button class="btn btn-sm btn-danger btn-rounded mb-0" title="Hapus" onclick="openDeleteCategoryModal(${category.id}, '${category.name}')">
+              <i class="icon-copy fa fa-trash"></i>
+            </button>
+          </div>
+        </td>
+        <td>
+          <div class="d-flex align-items-center">
+            <span class="category-badge me-2" style="background-color: ${category.color}">
+              ${category.name}
+            </span>
+          </div>
+        </td>
+        <td>
+          <small class="text-muted">${category.description}</small>
+        </td>
+        <td class="text-center">
+          <strong>${category.materialsCount}</strong>
+          <br>
+          <small class="text-muted">materi</small>
+        </td>
+        <td class="text-center">
+          <span class="status-badge ${category.status === "active" ? "badge-active" : "badge-inactive"}">
+            ${category.status === "active" ? "Aktif" : "Nonaktif"}
+          </span>
+        </td>
+        <td>
+          <small class="text-muted">${createdDate}</small>
+        </td>
+      </tr>
+    `;
+        });
+
+        tbody.innerHTML = html;
+        initializeCheckboxEvents();
+      }
+
+      // Event listeners
+      function initializeEventListeners() {
+        // Color picker untuk modal tambah
+        document.querySelectorAll("#addCategoryModal .color-option").forEach((option) => {
+          option.addEventListener("click", function () {
+            document.querySelectorAll("#addCategoryModal .color-option").forEach((opt) => opt.classList.remove("active"));
+            this.classList.add("active");
+            document.getElementById("categoryColor").value = this.dataset.color;
+          });
+        });
+
+        // Color picker untuk modal edit
+        document.querySelectorAll("#editCategoryModal .color-option").forEach((option) => {
+          option.addEventListener("click", function () {
+            document.querySelectorAll("#editCategoryModal .color-option").forEach((opt) => opt.classList.remove("active"));
+            this.classList.add("active");
+            document.getElementById("editCategoryColor").value = this.dataset.color;
+          });
+        });
+
+        // Search functionality
+        document.getElementById("searchInput").addEventListener("input", function (e) {
+          filterCategories(e.target.value);
+        });
+
+        // Filter status
+        document.getElementById("statusFilter").addEventListener("change", function (e) {
+          filterCategories();
+        });
+
+        // Sort by
+        document.getElementById("sortBy").addEventListener("change", function (e) {
+          sortCategories(e.target.value);
+        });
+      }
+
+      // Checkbox events
+      function initializeCheckboxEvents() {
+        const selectAll = document.getElementById("selectAllCategoryCheckbox");
+        const checkboxes = document.querySelectorAll(".category-checkbox");
+
+        selectAll.addEventListener("change", function () {
+          checkboxes.forEach((checkbox) => {
+            checkbox.checked = this.checked;
+          });
+          toggleBulkActions();
+        });
+
+        checkboxes.forEach((checkbox) => {
+          checkbox.addEventListener("change", function () {
+            const allChecked = Array.from(checkboxes).every((cb) => cb.checked);
+            const someChecked = Array.from(checkboxes).some((cb) => cb.checked);
+
+            selectAll.checked = allChecked;
+            selectAll.indeterminate = someChecked && !allChecked;
+
+            toggleBulkActions();
+          });
+        });
+      }
+
+      function toggleBulkActions() {
+        const checkedCount = document.querySelectorAll(".category-checkbox:checked").length;
+        console.log(`${checkedCount} categories selected`);
+        // Tambahkan logika bulk actions di sini
+      }
+
+      // Filter categories
+      function filterCategories(searchTerm = "") {
+        const statusFilter = document.getElementById("statusFilter").value;
+
+        let filtered = categories.filter((category) => {
+          const matchesSearch = category.name.toLowerCase().includes(searchTerm.toLowerCase()) || category.description.toLowerCase().includes(searchTerm.toLowerCase());
+          const matchesStatus = !statusFilter || category.status === statusFilter;
+
+          return matchesSearch && matchesStatus;
+        });
+
+        // Re-render table dengan data yang difilter
+        renderFilteredCategories(filtered);
+      }
+
+      function renderFilteredCategories(filteredCategories) {
+        const tbody = document.getElementById("categoriesTableBody");
+
+        if (filteredCategories.length === 0) {
+          tbody.innerHTML = `
+      <tr>
+        <td colspan="8" class="text-center py-4">
+          <div class="empty-state">
+            <i class="fas fa-search"></i>
+            <h5>Tidak ada hasil ditemukan</h5>
+            <p>Coba ubah kata kunci pencarian atau filter</p>
+          </div>
+        </td>
+      </tr>
+    `;
+          return;
+        }
+
+        let html = "";
+        filteredCategories.forEach((category, index) => {
+          const createdDate = new Date(category.createdAt).toLocaleDateString("id-ID", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+          });
+
+          html += `
+      <tr>
+        <td class="text-center mt-2">
+          <input type="checkbox" class="form-check-input category-checkbox m-0" value="${category.id}">
+        </td>
+        <td>${index + 1}</td>
+        <td class="aksi" style="justify-items: center;">
+          <div class="d-flex g-1">
+            <button class="btn btn-sm btn-success btn-rounded me-1 mb-0" title="Edit" onclick="openEditCategoryModal(${category.id})">
+              <i class="fa fa-edit"></i>
+            </button>
+            <button class="btn btn-sm btn-danger btn-rounded mb-0" title="Hapus" onclick="openDeleteCategoryModal(${category.id}, '${category.name}')">
+              <i class="icon-copy fa fa-trash"></i>
+            </button>
+          </div>
+        </td>
+        <td>
+          <div class="d-flex align-items-center">
+            <span class="category-badge me-2" style="background-color: ${category.color}">
+              ${category.name}
+            </span>
+          </div>
+        </td>
+        <td>
+          <small class="text-muted">${category.description}</small>
+        </td>
+        <td class="text-center">
+          <strong>${category.materialsCount}</strong>
+          <br>
+          <small class="text-muted">materi</small>
+        </td>
+        <td class="text-center">
+          <span class="status-badge ${category.status === "active" ? "badge-active" : "badge-inactive"}">
+            ${category.status === "active" ? "Aktif" : "Nonaktif"}
+          </span>
+        </td>
+        <td>
+          <small class="text-muted">${createdDate}</small>
+        </td>
+      </tr>
+    `;
+        });
+
+        tbody.innerHTML = html;
+        initializeCheckboxEvents();
+      }
+
+      // Sort categories
+      function sortCategories(criteria) {
+        let sorted = [...categories];
+
+        switch (criteria) {
+          case "name":
+            sorted.sort((a, b) => a.name.localeCompare(b.name));
+            break;
+          case "materials":
+            sorted.sort((a, b) => b.materialsCount - a.materialsCount);
+            break;
+          case "created":
+            sorted.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            break;
+        }
+
+        renderFilteredCategories(sorted);
+      }
+
+      function sortTable(column) {
+        // Implementasi sorting table
+        console.log(`Sorting by ${column}`);
+      }
+
+      // Modal functions
+      function openAddCategoryModal() {
+        // Reset form
+        document.getElementById("addCategoryForm").reset();
+        document.getElementById("categoryColor").value = "#3B82F6";
+
+        // Reset color picker
+        document.querySelectorAll("#addCategoryModal .color-option").forEach((opt) => opt.classList.remove("active"));
+        document.querySelector('#addCategoryModal .color-option[data-color="#3B82F6"]').classList.add("active");
+
+        $("#addCategoryModal").modal("show");
+      }
+
+      function openEditCategoryModal(id) {
+        const category = categories.find((cat) => cat.id === id);
+        if (!category) return;
+
+        currentEditingId = id;
+
+        // Isi form dengan data kategori
+        document.getElementById("editCategoryId").value = category.id;
+        document.getElementById("editCategoryName").value = category.name;
+        document.getElementById("editCategoryDescription").value = category.description;
+        document.getElementById("editCategoryColor").value = category.color;
+        document.getElementById("editCategoryStatus").checked = category.status === "active";
+
+        // Set color picker
+        document.querySelectorAll("#editCategoryModal .color-option").forEach((opt) => opt.classList.remove("active"));
+        document.querySelector(`#editCategoryModal .color-option[data-color="${category.color}"]`).classList.add("active");
+
+        $("#editCategoryModal").modal("show");
+      }
+
+      function openDeleteCategoryModal(id, name) {
+        currentDeletingId = id;
+        document.getElementById("deleteCategoryName").textContent = name;
+        $("#deleteCategoryModal").modal("show");
+      }
+
+      // CRUD Operations
+      function saveCategory() {
+        const name = document.getElementById("categoryName").value.trim();
+        const description = document.getElementById("categoryDescription").value.trim();
+        const color = document.getElementById("categoryColor").value;
+        const status = document.getElementById("categoryStatus").checked ? "active" : "inactive";
+
+        if (!name) {
+          alert("Nama kategori harus diisi");
+          return;
+        }
+
+        // Check if category name already exists
+        if (categories.some((cat) => cat.name.toLowerCase() === name.toLowerCase())) {
+          alert("Nama kategori sudah ada");
+          return;
+        }
+
+        // Create new category
+        const newCategory = {
+          id: Date.now(), // Simple ID generation
+          name,
+          description,
+          color,
+          materialsCount: 0,
+          status,
+          createdAt: new Date().toISOString().split("T")[0],
+        };
+
+        categories.push(newCategory);
+
+        // Close modal and refresh table
+        $("#addCategoryModal").modal("hide");
+        loadCategories();
+
+        // Show success message
+        showAlert("success", `Kategori "${name}" berhasil ditambahkan`);
+      }
+
+      function updateCategory() {
+        const id = currentEditingId;
+        const name = document.getElementById("editCategoryName").value.trim();
+        const description = document.getElementById("editCategoryDescription").value.trim();
+        const color = document.getElementById("editCategoryColor").value;
+        const status = document.getElementById("editCategoryStatus").checked ? "active" : "inactive";
+
+        if (!name) {
+          alert("Nama kategori harus diisi");
+          return;
+        }
+
+        // Check if category name already exists (excluding current category)
+        if (categories.some((cat) => cat.id !== id && cat.name.toLowerCase() === name.toLowerCase())) {
+          alert("Nama kategori sudah ada");
+          return;
+        }
+
+        // Update category
+        const categoryIndex = categories.findIndex((cat) => cat.id === id);
+        if (categoryIndex !== -1) {
+          categories[categoryIndex] = {
+            ...categories[categoryIndex],
+            name,
+            description,
+            color,
+            status,
+          };
+        }
+
+        // Close modal and refresh table
+        $("#editCategoryModal").modal("hide");
+        loadCategories();
+
+        // Show success message
+        showAlert("success", `Kategori "${name}" berhasil diupdate`);
+      }
+
+      function confirmDeleteCategory() {
+        const id = currentDeletingId;
+        const category = categories.find((cat) => cat.id === id);
+
+        if (!category) return;
+
+        // Check if category has materials
+        if (category.materialsCount > 0) {
+          alert("Tidak dapat menghapus kategori yang memiliki materi. Pindahkan materi terlebih dahulu.");
+          $("#deleteCategoryModal").modal("hide");
+          return;
+        }
+
+        // Delete category
+        categories = categories.filter((cat) => cat.id !== id);
+
+        // Close modal and refresh table
+        $("#deleteCategoryModal").modal("hide");
+        loadCategories();
+
+        // Show success message
+        showAlert("success", `Kategori "${category.name}" berhasil dihapus`);
+      }
+
+      // Utility functions
+      function resetFilters() {
+        document.getElementById("searchInput").value = "";
+        document.getElementById("statusFilter").value = "";
+        document.getElementById("sortBy").value = "name";
+        loadCategories();
+      }
+
+      function showAlert(type, message) {
+        // Simple alert implementation - bisa diganti dengan library notifikasi
+        const alertClass = type === "success" ? "alert-success" : "alert-danger";
+        const alertHtml = `
+    <div class="alert ${alertClass} alert-dismissible fade show" role="alert" style="position: fixed; top: 20px; right: 20px; z-index: 9999; min-width: 300px;">
+      ${message}
+      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+  `;
+
+        // Remove existing alerts
+        document.querySelectorAll(".alert-dismissible").forEach((alert) => alert.remove());
+
+        // Add new alert
+        document.body.insertAdjacentHTML("beforeend", alertHtml);
+
+        // Auto remove after 3 seconds
+        setTimeout(() => {
+          const alert = document.querySelector(".alert-dismissible");
+          if (alert) alert.remove();
+        }, 3000);
+      }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- js -->
+    <script src="/back/vendors/scripts/core.js"></script>
+    <script src="/back/vendors/scripts/script.min.js"></script>
+    <script src="/back/vendors/scripts/process.js"></script>
+    <script src="/back/vendors/scripts/layout-settings.js"></script>
+    <script src="/back/boostrap/js/bootstrap.min.js"></script>
+    <script src="/extra-assets/jquery-ui-1.14.1/jquery-ui.min.js"></script>
+
+    <script src="assets/js/auth.js"></script>
+  </body>
+</html>

@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="Platform Pelatihan UMKM" />
+    <title>Pelatihan UMKM | Dasar-Dasar Pemasaran Digital</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/core.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/icon-font.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.structure.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.theme.min.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/style.css" />
+    <link rel="stylesheet" href="/css/netus.css" />
+    <link rel="stylesheet" href="/css/netus_color.css" />
+    <link rel="stylesheet" href="/front/css/costume.css" />
+    <link rel="stylesheet" href="/css/netus_struktur.css" />
+    <link rel="stylesheet" href="/css/netus_spacing.css" />
+    <link rel="stylesheet" href="/css/netus_component.css" />
+    <link rel="stylesheet" href="/css/component/animasi.css" />
+    <link rel="stylesheet" href="/css/component/theme-toggle.css" />
+    <link rel="stylesheet" href="/css/component/mode-setting.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="/umkm.css" />
+    <link rel="stylesheet" href="/css/page/dashboard.css" />
+
+    <style>
+      body {
+        background-color: var(--netus-gray-100);
+        font-family: "Inter", sans-serif;
+      }
+
+      /* Header Pelatihan */
+      .course-header {
+        background-color: var(--card-color);
+        border-bottom: 1px solid var(--netus-gray-200);
+        padding: 1rem 1.5rem;
+      }
+      .course-header-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--netus-gray-900);
+        margin-bottom: 0;
+      }
+      .course-header-subtitle {
+        font-size: 0.9rem;
+        color: var(--netus-gray-600);
+      }
+      .course-progress-label {
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--netus-gray-600);
+        margin-bottom: 0.25rem;
+      }
+      .course-progress-bar {
+        height: 8px;
+        border-radius: 4px;
+        background-color: var(--netus-gray-200);
+      }
+      .course-progress-bar .progress-bar {
+        background-color: var(--netus-success);
+      }
+      .course-progress-text {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--netus-success);
+        margin-top: 0.25rem;
+      }
+
+      /* Card Utama */
+      .card {
+        background: var(--card-color);
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(var(--netus-gray-900-rgb), 0.04) !important;
+        border: 1px solid var(--netus-gray-200) !important;
+      }
+      .card-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--netus-gray-900);
+      }
+      .card-meta {
+        font-size: 0.9rem;
+        color: var(--netus-gray-600);
+      }
+      .card-meta i {
+        color: var(--netus-success);
+        margin-right: 0.25rem;
+      }
+      .complete-button {
+        background-color: var(--netus-success);
+      }
+      .complete-button:hover {
+        background-color: #1a6e3a; /* Darken success */
+      }
+      .hidden {
+        display: none;
+      }
+
+      /* Video Player */
+      .video-container {
+        position: relative;
+        width: 100%;
+        background-color: black;
+        border-radius: 12px 12px 0 0;
+        overflow: hidden;
+      }
+      .video-container::before {
+        content: "";
+        display: block;
+        padding-top: 56.25%; /* 16:9 */
+      }
+      .video-iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+
+      /* Konten di dalam Card Video */
+      .card-content {
+        padding: 1.5rem;
+      }
+
+      /* Navigasi Tab (Ringkasan, Sumber Daya, Q&A) */
+      .course-tabs .nav-pills .nav-link {
+        color: var(--netus-gray-700);
+        font-weight: 600;
+      }
+      .course-tabs .nav-pills .nav-link.active {
+        background-color: var(--netus-success);
+        color: #fff;
+        box-shadow: 0 4px 12px -2px rgba(var(--netus-success-rgb), 0.4);
+      }
+      .tab-panel ul {
+        list-style-type: none;
+        padding-left: 0;
+      }
+      .tab-panel ul li {
+        position: relative;
+        padding-left: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: var(--netus-gray-700);
+      }
+      .tab-panel ul li i,
+      .tab-panel ul li::before {
+        position: absolute;
+        left: 0;
+        top: 5px;
+        color: var(--netus-success);
+        font-weight: 900;
+        content: "✓"; /* Default icon */
+      }
+
+      /* List Sumber Daya & Q&A */
+      .resource-list .list-group-item,
+      .qa-list .list-group-item {
+        border-radius: 8px;
+        border: 1px solid var(--netus-gray-200);
+        margin-bottom: 0.75rem;
+        transition: all 0.2s ease;
+      }
+      .resource-list .list-group-item:hover,
+      .qa-list .list-group-item:hover {
+        border-color: var(--netus-success);
+        background-color: rgba(var(--netus-success-rgb), 0.05);
+      }
+      .resource-name,
+      .qa-question {
+        font-weight: 600;
+        color: var(--netus-gray-800);
+      }
+      .resource-details,
+      .qa-answer {
+        font-size: 0.85rem;
+        color: var(--netus-gray-600);
+      }
+      .download-button {
+        background-color: var(--netus-gray-100);
+        border: 1px solid var(--netus-gray-300);
+      }
+      .download-button:hover {
+        background-color: var(--netus-gray-200);
+      }
+
+      /* Sidebar Kurikulum */
+      .course-sidebar {
+        position: sticky;
+        top: 2rem; /* Jarak dari atas */
+      }
+      .bar-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--netus-gray-900);
+      }
+      .curriculum-item {
+        /* Menggunakan style nav-pills */
+        border: 1px solid var(--netus-gray-200);
+      }
+      .curriculum-item.active {
+        background-color: var(--netus-success);
+        color: #fff;
+        border-color: var(--netus-success);
+      }
+      .curriculum-item.active .curriculum-meta,
+      .curriculum-item.active .curriculum-icon {
+        color: #fff !important;
+      }
+      .curriculum-icon {
+        color: var(--netus-gray-500);
+      }
+      .curriculum-item.active .curriculum-icon {
+        color: #fff;
+      }
+      .curriculum-title {
+        font-weight: 600;
+      }
+      .curriculum-meta {
+        font-size: 0.8rem;
+        color: var(--netus-gray-600);
+      }
+
+      /* Info Card di Sidebar */
+      .bar-card {
+        background-color: rgba(var(--netus-success-rgb), 0.05);
+        border: 1px solid rgba(var(--netus-success-rgb), 0.2);
+      }
+      .info-title {
+        font-weight: 600;
+        color: var(--netus-success);
+      }
+      .info-label {
+        color: var(--netus-gray-700);
+      }
+      .info-value {
+        font-weight: 600;
+        color: var(--netus-gray-900);
+      }
+
+      /* Kuis */
+      .quiz-option {
+        display: flex;
+        gap: 0.75rem;
+        padding: 1rem;
+        border: 2px solid var(--netus-gray-200);
+        border-radius: 0.5rem;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .quiz-option:hover {
+        background-color: var(--netus-gray-100);
+      }
+      .quiz-option.selected {
+        border-color: var(--netus-success);
+        background-color: rgba(var(--netus-success-rgb), 0.05);
+      }
+      .quiz-option-radio i {
+        font-size: 1.2rem;
+        margin-top: 0.125rem;
+        color: var(--netus-gray-400);
+      }
+      .quiz-option.selected .quiz-option-radio i {
+        color: var(--netus-success);
+      }
+
+      /* Responsif (Fix Tabrakan Mobile) */
+      @media (max-width: 991.98px) {
+        .course-sidebar {
+          position: static;
+          top: auto;
+          margin-top: 2rem;
+        }
+        .course-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 1rem;
+        }
+        .progress-section {
+          width: 100%;
+          text-align: left;
+        }
+        .progress-bar {
+          width: 100%; /* Full width di mobile */
+        }
+        #overview ul {
+          list-style: none;
+          padding-left: 0;
+        }
+
+        #overview ul li {
+          padding-left: 1rem;
+          position: relative;
+          color: var(--netus-gray-700);
+        }
+
+        #overview ul li::before {
+          content: "✓"; /* Ini yang menambahkan ceklis */
+          position: absolute;
+          left: 0;
+          color: var(--netus-success);
+        }
+      }
+    </style>
+  </head>
+
+  <body class="header-light sidebar-light">
+    <header class="course-header shadow-sm">
+      <div class="d-flex flex-wrap align-items-center justify-content-between">
+        <div class="d-flex align-items-center">
+          <button class="btn btn-light btn-sm me-3" id="backButton">
+            <i class="fas fa-arrow-left"></i>
+          </button>
+          <div>
+            <h1 class="course-header-title">Dasar-Dasar Pemasaran Digital untuk UMKM</h1>
+            <p class="course-header-subtitle mb-0">Instruktur: Dr. Budi Santoso</p>
+          </div>
+        </div>
+        <div class="progress-section mt-3 mt-md-0">
+          <p class="course-progress-label">Progress Anda</p>
+          <div class="progress course-progress-bar">
+            <div class="progress-bar" id="progressFill" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+          <p class="course-progress-text" id="progressText">0% Selesai</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="container-fluid p-4">
+      <div class="row course-main-layout">
+        <div class="col-lg-8 course-content-area">
+          <div class="card test-container" id="preTestSection">
+            <div class="card-body">
+              <h2 class="card-title">Pre-test: Dasar-Dasar Pemasaran Digital</h2>
+              <p class="text-muted mb-4">Jawab pertanyaan berikut untuk mengukur pengetahuan awal Anda.</p>
+
+              <div class="question mb-4">
+                <p class="question-text fw-bold mb-3">1. Apa yang dimaksud dengan pemasaran digital?</p>
+                <div class="options d-flex flex-column gap-2">
+                  <div class="quiz-option" data-value="a">
+                    <div class="quiz-option-radio"><i class="far fa-circle"></i></div>
+                    <div class="option-text">Pemasaran menggunakan media tradisional seperti koran dan televisi</div>
+                  </div>
+                  <div class="quiz-option" data-value="b">
+                    <div class="quiz-option-radio"><i class="far fa-circle"></i></div>
+                    <div class="option-text">Pemasaran yang dilakukan secara online melalui internet dan perangkat digital</div>
+                  </div>
+                  <div class="quiz-option" data-value="c">
+                    <div class="quiz-option-radio"><i class="far fa-circle"></i></div>
+                    <div class="option-text">Pemasaran door-to-door secara langsung</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="question mb-4">
+                <p class="question-text fw-bold mb-3">2. Manakah yang BUKAN termasuk platform media sosial?</p>
+                <div class="options d-flex flex-column gap-2">
+                  <div class="quiz-option" data-value="a">
+                    <div class="quiz-option-radio"><i class="far fa-circle"></i></div>
+                    <div class="option-text">Instagram</div>
+                  </div>
+                  <div class="quiz-option" data-value="b">
+                    <div class="quiz-option-radio"><i class="far fa-circle"></i></div>
+                    <div class="option-text">Facebook</div>
+                  </div>
+                  <div class="quiz-option" data-value="d">
+                    <div class="quiz-option-radio"><i class="far fa-circle"></i></div>
+                    <div class="option-text">Koran Minggu</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="question mb-4">
+                <p class="question-text fw-bold mb-3">3. Apa manfaat utama pemasaran digital untuk UMKM?</p>
+                <div class="options d-flex flex-column gap-2">
+                  <div class="quiz-option" data-value="c">
+                    <div class="quiz-option-radio"><i class="far fa-circle"></i></div>
+                    <div class="option-text">Dapat menjangkau audiens yang lebih luas dengan biaya efektif</div>
+                  </div>
+                  <div class="quiz-option" data-value="a">
+                    <div class="quiz-option-radio"><i class="far fa-circle"></i></div>
+                    <div class="option-text">Biaya yang lebih mahal dari pemasaran tradisional</div>
+                  </div>
+                  <div class="quiz-option" data-value="d">
+                    <div class="quiz-option-radio"><i class="far fa-circle"></i></div>
+                    <div class="option-text">Tidak dapat mengukur hasil pemasaran</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-between mt-4">
+                <button class="btn btn-secondary" id="skipPreTest">Lewati Pre-test</button>
+                <button class="btn btn-success" id="submitPreTest">Kirim Jawaban</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card hidden" id="videoSection">
+            <div class="video-container">
+              <iframe
+                class="video-iframe"
+                src="https://www.youtube.com/embed/bixR-KIJKYM"
+                title="Pengenalan Pemasaran Digital"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="card-content">
+              <div class="d-flex flex-wrap justify-content-between align-items-start mb-3">
+                <div>
+                  <h2 class="card-title">Pengenalan Pemasaran Digital</h2>
+                  <div class="card-meta">
+                    <span><i class="fas fa-clock"></i> 15:30</span>
+                  </div>
+                </div>
+                <button class="btn btn-success complete-button mt-2 mt-md-0" id="completeVideo"><i class="fas fa-check me-2"></i> Tandai Selesai</button>
+              </div>
+
+              <ul class="nav nav-pills nav-fill mb-3 course-tabs" id="pills-tab" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="pills-overview-tab" data-toggle="pill" data-target="#pills-overview" type="button" role="tab" aria-controls="pills-overview" aria-selected="true">Ringkasan</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="pills-resources-tab" data-toggle="pill" data-target="#pills-resources" type="button" role="tab" aria-controls="pills-resources" aria-selected="false">Sumber Daya</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="pills-qa-tab" data-toggle="pill" data-target="#pills-qa" type="button" role="tab" aria-controls="pills-qa" aria-selected="false">Q&A</button>
+                </li>
+              </ul>
+              <div class="tab-content" id="pills-tabContent">
+                <div class="tab-panel active" id="overview">
+                  <h3 class="text-lg font-semibold mb-3">Tentang Materi Ini</h3>
+                  <p class="text-gray-700">Pelajari strategi pemasaran digital yang efektif untuk meningkatkan penjualan UMKM Anda</p>
+                  <h4 class="text-md font-semibold mt-4 mb-2">Yang Akan Anda Pelajari:</h4>
+                  <ol class="ps-4 space-y-2 text-gray-700">
+                    <li>1. Konsep dasar dan fundamental</li>
+                    <li>2. Praktik terbaik industri</li>
+                    <li>3. Studi kasus nyata UMKM</li>
+                    <li>4. Tips dan trik dari praktisi</li>
+                  </ol>
+                </div>
+                <div class="tab-pane fade" id="pills-resources" role="tabpanel" aria-labelledby="pills-resources-tab">
+                  <div class="list-group resource-list">
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                      <div class="d-flex align-items-center">
+                        <i class="fas fa-file-pdf fa-lg me-3 text-danger"></i>
+                        <div>
+                          <div class="resource-name">Panduan Pemasaran Digital UMKM</div>
+                          <div class="resource-details">PDF • 2.5 MB</div>
+                        </div>
+                      </div>
+                      <button class="btn btn-sm download-button" data-file="panduan-pemasaran-digital.pdf"><i class="fas fa-download"></i></button>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                      <div class="d-flex align-items-center">
+                        <i class="fas fa-file-word fa-lg me-3 text-primary"></i>
+                        <div>
+                          <div class="resource-name">Template Rencana Pemasaran</div>
+                          <div class="resource-details">DOCX • 1.8 MB</div>
+                        </div>
+                      </div>
+                      <button class="btn btn-sm download-button" data-file="template-rencana-pemasaran.docx"><i class="fas fa-download"></i></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="tab-pane fade" id="pills-qa" role="tabpanel" aria-labelledby="pills-qa-tab">
+                  <div class="list-group qa-list">
+                    <div class="list-group-item">
+                      <div class="qa-question">Apa perbedaan utama pemasaran digital dan tradisional?</div>
+                      <div class="qa-answer mt-2">Pemasaran digital menggunakan media online (website, sosmed), sedangkan tradisional menggunakan media cetak, radio, dan TV.</div>
+                    </div>
+                    <div class="list-group-item">
+                      <div class="qa-question">Platform apa yang paling efektif untuk UMKM?</div>
+                      <div class="qa-answer mt-2">Instagram dan Facebook biasanya paling efektif karena fitur bisnisnya yang lengkap.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card test-container hidden" id="postTestSection">
+            <div class="card-body">
+              <h2 class="card-title">Post-test: Dasar-Dasar Pemasaran Digital</h2>
+              <p class="text-muted mb-4">Uji pemahaman Anda setelah menyelesaikan materi pelatihan.</p>
+
+              <div class="question mb-4">
+                <p class="question-text fw-bold mb-3">1. Manakah yang merupakan contoh strategi content marketing?</p>
+                <div class="options d-flex flex-column gap-2">
+                  <div class="quiz-option" data-value="a">
+                    <div class="quiz-option-radio"><i class="far fa-circle"></i></div>
+                    <div class="option-text">Membagikan konten edukatif dan bermanfaat secara konsisten</div>
+                  </div>
+                  <div class="quiz-option" data-value="b">
+                    <div class="quiz-option-radio"><i class="far fa-circle"></i></div>
+                    <div class="option-text">Hanya memposting promosi produk</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="question mb-4">
+                <p class="question-text fw-bold mb-3">2. Apa yang dimaksud dengan SEO?</p>
+                <div class="options d-flex flex-column gap-2">
+                  <div class="quiz-option" data-value="a">
+                    <div class="quiz-option-radio"><i class="far fa-circle"></i></div>
+                    <div class="option-text">Social Engagement Optimization</div>
+                  </div>
+                  <div class="quiz-option" data-value="b">
+                    <div class="quiz-option-radio"><i class="far fa-circle"></i></div>
+                    <div class="option-text">Search Engine Optimization</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-between mt-4">
+                <button class="btn btn-secondary" id="backToVideo">Kembali ke Video</button>
+                <button class="btn btn-success" id="submitPostTest">Kirim Jawaban</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card test-container hidden" id="resultsSection">
+            <div class="card-body text-center">
+              <div class="results-icon text-success mb-3">
+                <i class="fas fa-trophy fa-3x"></i>
+              </div>
+              <h2 class="card-title">Selamat! Anda telah menyelesaikan modul</h2>
+              <h1 class="display-3 fw-bold text-success" id="finalScore">0%</h1>
+              <p class="text-muted mb-4" id="resultsDescription">Anda telah menyelesaikan Pre-test, Video, dan Post-test.</p>
+              <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                <button class="btn btn-success btn-lg" id="nextModule">Lanjut ke Modul Berikutnya</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="col-lg-4 course-sidebar">
+          <h3 class="bar-title my-2">Kurikulum Kursus</h3>
+          <hr class="my-3" style="border-bottom: 1px dashed var(--netus-gray-800)" />
+          <div class="list-group curriculum-list">
+            <a href="#" class="list-group-item list-group-item-action curriculum-item active" data-module="1">
+              <div class="d-flex align-items-start gap-3">
+                <div class="curriculum-icon"><i class="fas fa-play-circle"></i></div>
+                <div class="curriculum-text">
+                  <p class="curriculum-title mb-1">1. Pengenalan Pemasaran Digital</p>
+                  <div class="curriculum-meta">
+                    <i class="fas fa-clock"></i>
+                    <span>15:30</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <a href="#" class="list-group-item list-group-item-action curriculum-item" data-module="2">
+              <div class="d-flex align-items-start gap-3">
+                <div class="curriculum-icon"><i class="far fa-circle"></i></div>
+                <div class="curriculum-text">
+                  <p class="curriculum-title mb-1">2. Memahami Target Pasar</p>
+                  <div class="curriculum-meta">
+                    <i class="fas fa-clock"></i>
+                    <span>20:15</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <a href="#" class="list-group-item list-group-item-action curriculum-item" data-module="3">
+              <div class="d-flex align-items-start gap-3">
+                <div class="curriculum-icon"><i class="far fa-circle"></i></div>
+                <div class="curriculum-text">
+                  <p class="curriculum-title mb-1">3. Strategi Media Sosial</p>
+                  <div class="curriculum-meta">
+                    <i class="fas fa-clock"></i>
+                    <span>25:00</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <div class="card bar-card mt-4">
+            <div class="card-body">
+              <h4 class="info-title">Informasi Kursus</h4>
+              <hr class="my-3" style="border-bottom: 1px solud var(--netus-gray-800)" />
+              <div class="info-item d-flex justify-content-between">
+                <span class="info-label">Total Materi</span>
+                <span class="info-value">12 modul</span>
+              </div>
+              <hr class="my-1" style="border-bottom: 2px dashed var(--netus-success)" />
+              <div class="info-item d-flex justify-content-between">
+                <span class="info-label">Durasi</span>
+                <span class="info-value">8 jam</span>
+              </div>
+              <hr class="my-1" style="border-bottom: 2px dashed var(--netus-success)" />
+              <div class="info-item d-flex justify-content-between">
+                <span class="info-label">Level</span>
+                <span class="info-value">Pemula</span>
+              </div>
+              <hr class="my-1" style="border-bottom: 2px dashed var(--netus-success)" />
+              <div class="info-item d-flex justify-content-between">
+                <span class="info-label">Peserta</span>
+                <span class="info-value">1,245</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <script src="/back/vendors/scripts/core.js"></script>
+    <script src="/back/vendors/scripts/script.min.js"></script>
+    <script src="/back/vendors/scripts/process.js"></script>
+    <script src="/back/vendors/scripts/layout-settings.js"></script>
+    <script src="/back/boostrap/js/bootstrap.min.js"></script>
+    <script src="/extra-assets/jquery-ui-1.14.1/jquery-ui.min.js"></script>
+
+    <script>
+      // State management
+      const appState = {
+        currentSection: "preTest",
+        preTestScore: 0,
+        postTestScore: 0,
+        videoCompleted: false,
+        progress: 0,
+      };
+
+      // DOM Elements
+      const preTestSection = document.getElementById("preTestSection");
+      const videoSection = document.getElementById("videoSection");
+      const postTestSection = document.getElementById("postTestSection");
+      const resultsSection = document.getElementById("resultsSection");
+      const progressFill = document.getElementById("progressFill");
+      const progressText = document.getElementById("progressText");
+
+      // Pre-test Elements
+      const submitPreTest = document.getElementById("submitPreTest");
+      const skipPreTest = document.getElementById("skipPreTest");
+
+      // Video Elements
+      const completeVideo = document.getElementById("completeVideo");
+
+      // Post-test Elements
+      const submitPostTest = document.getElementById("submitPostTest");
+      const backToVideo = document.getElementById("backToVideo");
+
+      // Results Elements
+      const finalScore = document.getElementById("finalScore");
+      const resultsDescription = document.getElementById("resultsDescription");
+      const nextModule = document.getElementById("nextModule");
+
+      // Curriculum Items
+      const curriculumItems = document.querySelectorAll(".curriculum-item");
+
+      // Download Buttons
+      const downloadButtons = document.querySelectorAll(".download-button");
+
+      // Option Elements
+      const options = document.querySelectorAll(".quiz-option");
+
+      // Initialize the application
+      function init() {
+        setupEventListeners();
+        updateProgress();
+      }
+
+      // Set up event listeners
+      function setupEventListeners() {
+        submitPreTest.addEventListener("click", handlePreTestSubmit);
+        skipPreTest.addEventListener("click", skipToVideo);
+        completeVideo.addEventListener("click", completeVideoSection);
+        submitPostTest.addEventListener("click", handlePostTestSubmit);
+        backToVideo.addEventListener("click", backToVideoSection);
+        nextModule.addEventListener("click", goToNextModule);
+
+        curriculumItems.forEach((item) => {
+          item.addEventListener("click", (e) => {
+            e.preventDefault();
+            switchModule(item.dataset.module);
+          });
+        });
+
+        downloadButtons.forEach((button) => {
+          button.addEventListener("click", () => downloadResource(button.dataset.file));
+        });
+
+        options.forEach((option) => {
+          option.addEventListener("click", () => selectOption(option));
+        });
+
+        document.getElementById("backButton").addEventListener("click", goBack);
+
+        // Catatan: Event listener untuk Bootstrap Tabs (pills) sudah di-handle
+        // secara otomatis oleh bootstrap.min.js, jadi tidak perlu JS kustom
+        // untuk 'switchTab'.
+      }
+
+      function handlePreTestSubmit() {
+        // (Logika untuk cek jawaban kuis pre-test)
+        // ...
+        appState.preTestScore = 70; // Demo score
+        showSection("video");
+        updateProgress();
+      }
+
+      function skipToVideo() {
+        appState.preTestScore = 0; // Tidak ada skor jika dilewati
+        showSection("video");
+        updateProgress(25); // Beri progress 25% karena pre-test 'selesai'
+      }
+
+      function completeVideoSection() {
+        appState.videoCompleted = true;
+        showSection("postTest");
+        updateProgress();
+        completeVideo.innerHTML = '<i class="fas fa-check me-2"></i> Telah Selesai';
+        completeVideo.disabled = true;
+      }
+
+      function handlePostTestSubmit() {
+        // (Logika untuk cek jawaban kuis post-test)
+        // ...
+        appState.postTestScore = 85; // Demo score
+        showSection("results");
+        displayResults();
+        updateProgress();
+      }
+
+      function backToVideoSection() {
+        showSection("video");
+      }
+
+      function goToNextModule() {
+        alert("Berpindah ke modul berikutnya: Memahami Target Pasar");
+        // Logika pindah modul
+      }
+
+      function switchModule(moduleId) {
+        curriculumItems.forEach((item) => {
+          item.classList.toggle("active", item.dataset.module === moduleId);
+        });
+        // (Logika untuk memuat video/kuis modul baru)
+        alert(`Memuat modul ${moduleId}`);
+      }
+
+      function downloadResource(filename) {
+        alert(`Mengunduh file: ${filename}`);
+      }
+
+      function selectOption(selectedOption) {
+        const question = selectedOption.closest(".question");
+        const allOptions = question.querySelectorAll(".quiz-option");
+
+        allOptions.forEach((option) => {
+          option.classList.remove("selected");
+          option.querySelector(".quiz-option-radio i").className = "far fa-circle";
+        });
+
+        selectedOption.classList.add("selected");
+        selectedOption.querySelector(".quiz-option-radio i").className = "fas fa-check-circle";
+      }
+
+      function goBack() {
+        switch (appState.currentSection) {
+          case "video":
+            showSection("preTest");
+            break;
+          case "postTest":
+            showSection("video");
+            break;
+          case "results":
+            showSection("postTest");
+            break;
+          default:
+            // Ganti ini ke halaman daftar pelatihan Anda
+            window.location.href = "dashboard-admin.html";
+        }
+      }
+
+      function showSection(section) {
+        preTestSection.classList.add("hidden");
+        videoSection.classList.add("hidden");
+        postTestSection.classList.add("hidden");
+        resultsSection.classList.add("hidden");
+
+        switch (section) {
+          case "preTest":
+            preTestSection.classList.remove("hidden");
+            break;
+          case "video":
+            videoSection.classList.remove("hidden");
+            break;
+          case "postTest":
+            postTestSection.classList.remove("hidden");
+            break;
+          case "results":
+            resultsSection.classList.remove("hidden");
+            break;
+        }
+        appState.currentSection = section;
+      }
+
+      function updateProgress(forceProgress = null) {
+        let progress = 0;
+
+        if (forceProgress !== null) {
+          progress = forceProgress;
+        } else {
+          if (appState.currentSection !== "preTest" || appState.preTestScore > 0) progress += 25;
+          if (appState.videoCompleted) progress += 50;
+          if (appState.postTestScore > 0) progress += 25;
+        }
+
+        appState.progress = progress;
+        progressFill.style.width = `${progress}%`;
+        progressFill.setAttribute("aria-valuenow", progress);
+        progressText.textContent = `${progress}% Selesai`;
+      }
+
+      function displayResults() {
+        const averageScore = Math.round((appState.preTestScore + appState.postTestScore) / 2);
+        finalScore.textContent = `${averageScore}%`;
+        if (averageScore >= 80) {
+          resultsDescription.textContent = "Hasil yang sangat baik! Anda telah menguasai materi dengan baik.";
+        } else {
+          resultsDescription.textContent = "Disarankan untuk mengulang materi untuk pemahaman yang lebih baik.";
+        }
+      }
+
+      // Initialize the app when DOM is loaded
+      document.addEventListener("DOMContentLoaded", init);
+    </script>
+  </body>
+</html>

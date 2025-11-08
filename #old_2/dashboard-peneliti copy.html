@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Dashboard Admin - BAA LPKIA</title>
+    <meta name="csrf-token" content="token123456789" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/site/logo-favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/core.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/icon-font.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.structure.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.theme.min.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/style.css" />
+    <link rel="stylesheet" href="/css/netus.css" />
+    <link rel="stylesheet" href="/css/netus_color.css" />
+    <link rel="stylesheet" href="/front/css/costume.css" />
+    <link rel="stylesheet" href="/css/netus_struktur.css" />
+    <link rel="stylesheet" href="/css/netus_spacing.css" />
+    <link rel="stylesheet" href="/css/netus_component.css" />
+    <link rel="stylesheet" href="/css/component/animasi.css" />
+    <link rel="stylesheet" href="/css/component/theme-toggle.css" />
+    <link rel="stylesheet" href="/css/component/mode-setting.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+    <link rel="stylesheet" href="/umkm.css" />
+    <link rel="stylesheet" href="/css/page/dashboard.css" />
+    <style>
+      .chart-card,
+      .popular-posts-card,
+      .recent-card {
+        box-shadow: none !important;
+        border: 1px solid rgba(var(--netus-success-rgb), 0.5) !important;
+      }
+    </style>
+  </head>
+
+  <body class="header-light sidebar-light">
+    <div class="modal fade" id="notificationModal" tabindex="-1" aria-labelledby="notificationModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="alert d-flex align-items-center mb-0" role="alert" id="alertMessage">
+          <span id="alertIcon" class="me-2"></span>
+          <div id="alertText"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header ps-2 pe-6 border-bottom" id="header" style="box-shadow: none">
+      <div class="header-left">
+        <div class="menu-icon">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="notification-icon">
+          <div class="dropdown">
+            <a class="dropdown-toggle no-arrow" href="javascript:;" data-toggle="dropdown">
+              <i class="fas fa-bell"></i>
+              <span class="notification-badge">3</span>
+            </a>
+            <div class="dropdown-menu dropdown-menu-right notification-dropdown bg-netus-">
+              <div class="notification-header">
+                <h6>Notifikasi</h6>
+                <a href="#">Tandai sudah dibaca</a>
+              </div>
+              <div class="dropdown-divider m-0"></div>
+              <div class="notification-list">
+                <a href="#" class="notification-item">
+                  <div class="notification-icon">
+                    <i class="fas fa-info-circle text-primary"></i>
+                  </div>
+                  <div class="notification-content">
+                    <p>Pelatihan baru tersedia</p>
+                    <span>2 jam yang lalu</span>
+                  </div>
+                </a>
+                <div class="dropdown-divider m-0"></div>
+                <a href="#" class="notification-item">
+                  <div class="notification-icon">
+                    <i class="fas fa-check-circle text-success"></i>
+                  </div>
+                  <div class="notification-content">
+                    <p>Pembayaran berhasil</p>
+                    <span>1 hari yang lalu</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="user-info dropdown">
+          <a class="d-flex align-items-center" href="javascript:;" data-toggle="dropdown">
+            <div class="user-details me-2">
+              <div class="user-name">Kinet</div>
+              <div class="user-role">Tim SBM ITB</div>
+            </div>
+            <div class="user-avatar">
+              <img src="https://ui-avatars.com/api/?name=Admin+Sadulur&background=4a6cf7&color=fff" alt="Admin" />
+            </div>
+          </a>
+          <div class="dropdown-menu dropdown-menu-right user-dropdown">
+            <a class="dropdown-item" href="javascript:;" data-toggle="right-sidebar"> <i class="fas fa-user me-2"></i>Pengaturan Tema</a>
+            <a class="dropdown-item" href="pengaturan-profil.html"> <i class="fas fa-cog me-2"></i>Pengaturan</a>
+            <div class="dropdown-divider m-0"></div>
+            <a class="dropdown-item text-danger" href="/"> <i class="fas fa-sign-out-alt me-2"></i>Keluar </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="left-side-bar border-right" id="sidebar">
+      <div class="brand-logo p-3 d-flex align-items-center justify-content-between">
+        <a href="/" class="text-decoration-none fw-bold" style="color: var(--netus-primary); font-size: 1.2rem"> <i class="fas fa-heart me-2"></i>Logo Sadulur </a>
+        <div class="close-sidebar" data-toggle="left-sidebar-close">
+          <i class="fas fa-times"></i>
+        </div>
+      </div>
+      <div class="menu-block customscroll">
+        <div class="sidebar-menu">
+          <ul id="accordion-menu">
+            <li>
+              <a href="dashboard-pendampingan.html" class="dropdown-toggle no-arrow active">
+                <span class="micon bi bi-grid-fill"></span>
+                <span class="mtext">Dashboard</span>
+              </a>
+            </li>
+
+            <hr class="mt-2 mb-2" style="border-bottom: 1px solid var(--netus-gray-800)" />
+
+            <div class="sidebar-small-cap">DATA & ANALISIS</div>
+
+            <li>
+              <a href="profil-umkm.html" class="dropdown-toggle no-arrow">
+                <span class="micon bi bi-shop"></span>
+                <span class="mtext">Profil UMKM</span>
+              </a>
+            </li>
+
+            <hr class="my-0" style="border-bottom: 1px dashed var(--netus-gray-800)" />
+
+            <li>
+              <a href="pesebaran-wilayah.html" class="dropdown-toggle no-arrow">
+                <span class="micon bi bi-geo-alt-fill"></span>
+                <span class="mtext">Pesebaran Wilayah</span>
+              </a>
+            </li>
+
+            <hr class="my-0" style="border-bottom: 1px dashed var(--netus-gray-800)" />
+
+            <li>
+              <a href="analisis-besar-usaha.html" class="dropdown-toggle no-arrow">
+                <span class="micon bi bi-bar-chart"></span>
+                <span class="mtext">Analisis Besar Usaha</span>
+              </a>
+            </li>
+
+            <hr class="my-0" style="border-bottom: 1px dashed var(--netus-gray-800)" />
+
+            <li>
+              <a href="analisis-persektor.html" class="dropdown-toggle no-arrow">
+                <span class="micon bi bi-pie-chart"></span>
+                <span class="mtext">Analisis Persektor</span>
+              </a>
+            </li>
+
+            <hr class="mt-2 mb-2" style="border-bottom: 1px solid var(--netus-gray-800)" />
+
+            <div class="sidebar-small-cap">OPERASIONAL</div>
+
+            <li>
+              <a href="pendampingan-pelatihan.html" class="dropdown-toggle no-arrow">
+                <span class="micon bi bi-chat-dots-fill"></span>
+                <span class="mtext">Pendampingan</span>
+              </a>
+            </li>
+
+            <hr class="my-2" style="border-bottom: 1px solid var(--netus-gray-800)" />
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-sidebar border-left" id="right-sidebar">
+      <div class="sidebar-title">
+        <h3 class="weight-600 font-16 text-blue">
+          <i class="dw dw-settings2 mr-2"></i> Pengaturan Tema
+          <span class="btn-block font-weight-400 font-12 text-light">Sesuaikan tampilan dashboard Anda</span>
+        </h3>
+        <div class="close-sidebar" data-toggle="right-sidebar-close">
+          <i class="icon-copy ion-close-round"></i>
+        </div>
+      </div>
+      <div class="right-sidebar-body customscroll">
+        <div class="right-sidebar-body-content"></div>
+      </div>
+    </div>
+
+    <!-- Modern Settings Panel -->
+    <div class="right-sidebar border-left" id="right-sidebar">
+      <div class="sidebar-title">
+        <h3 class="weight-600 font-16 text-blue">
+          <i class="dw dw-settings2 mr-2"></i> Pengaturan Tema
+          <span class="btn-block font-weight-400 font-12 text-light">Sesuaikan tampilan dashboard Anda</span>
+        </h3>
+        <div class="close-sidebar" data-toggle="right-sidebar-close">
+          <i class="icon-copy ion-close-round"></i>
+        </div>
+      </div>
+      <div class="right-sidebar-body customscroll">
+        <div class="right-sidebar-body-content">
+          <!-- Theme Mode Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-palette mr-2"></i>Tema Mode</h4>
+            <div class="theme-toggle-container">
+              <div class="theme-option-group">
+                <div class="theme-option" data-theme="system">
+                  <div class="theme-preview system">
+                    <div class="theme-icon">
+                      <i class="fas fa-desktop"></i>
+                    </div>
+                  </div>
+                  <span class="theme-label">System</span>
+                </div>
+                <div class="theme-option" data-theme="light">
+                  <div class="theme-preview light">
+                    <div class="theme-icon">
+                      <i class="fas fa-sun"></i>
+                    </div>
+                  </div>
+                  <span class="theme-label">Light</span>
+                </div>
+                <div class="theme-option" data-theme="dark">
+                  <div class="theme-preview dark">
+                    <div class="theme-icon">
+                      <i class="fas fa-moon"></i>
+                    </div>
+                  </div>
+                  <span class="theme-label">Dark</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Header Style Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-header mr-2"></i>Tampilan Header</h4>
+            <div class="style-option-group">
+              <div class="style-option" data-style="header-light">
+                <div class="style-preview header-light">
+                  <div class="preview-bar" style="background: #f4f6f8"></div>
+                </div>
+                <span class="style-label">Light</span>
+              </div>
+              <div class="style-option" data-style="header-dark">
+                <div class="style-preview header-dark">
+                  <div class="preview-bar" style="background: #24282c"></div>
+                </div>
+                <span class="style-label">Dark</span>
+              </div>
+              <div class="style-option" data-style="header-brand">
+                <div class="style-preview header-brand">
+                  <div class="preview-bar" style="background: var(--netus-primary)"></div>
+                </div>
+                <span class="style-label">Brand</span>
+              </div>
+              <div class="style-option" data-style="header-gradient">
+                <div class="style-preview header-gradient">
+                  <div class="preview-bar" style="background: linear-gradient(135deg, var(--netus-primary), var(--netus-info))"></div>
+                </div>
+                <span class="style-label">Gradient</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar Style Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-columns mr-2"></i>Tampilan Sidebar</h4>
+            <div class="style-option-group">
+              <div class="style-option" data-style="sidebar-light">
+                <div class="style-preview sidebar-light">
+                  <div class="preview-sidebar" style="background: #f4f6f8"></div>
+                </div>
+                <span class="style-label">Light</span>
+              </div>
+              <div class="style-option" data-style="sidebar-dark">
+                <div class="style-preview sidebar-dark">
+                  <div class="preview-sidebar" style="background: #24282c"></div>
+                </div>
+                <span class="style-label">Dark</span>
+              </div>
+              <div class="style-option" data-style="sidebar-brand">
+                <div class="style-preview sidebar-brand">
+                  <div class="preview-sidebar bg-netus-brand"></div>
+                </div>
+                <span class="style-label">Brand</span>
+              </div>
+              <div class="style-option" data-style="sidebar-glass">
+                <div class="style-preview sidebar-glass">
+                  <div class="preview-sidebar" style="background: rgba(var(--netus-primary-rgb), 0.8); backdrop-filter: blur(5px)"></div>
+                </div>
+                <span class="style-label">Glass</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Content Style Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-layer-group mr-2"></i>Tampilan Content</h4>
+            <div class="style-option-group">
+              <div class="style-option" data-style="content-light">
+                <div class="style-preview content-light">
+                  <div class="preview-content"></div>
+                </div>
+                <span class="style-label">Light</span>
+              </div>
+              <div class="style-option" data-style="content-dark">
+                <div class="style-preview content-dark">
+                  <div class="preview-content" style="background: #24282c"></div>
+                </div>
+                <span class="style-label">Dark</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reset Button -->
+          <div class="settings-actions">
+            <button class="btn btn-reset" id="reset-settings"><i class="fas fa-undo mr-2"></i>Reset ke Default</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-menu-overlay"></div>
+
+    <div class="main-container">
+      <div class="page-content-wrapper p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4 class="h4 mb-0">Dashboard</h4>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 col-xl-3 mb-4">
+            <div class="stat-card card shadow-none h-100">
+              <div class="card-body">
+                <div class="icon-container bg-netus-success-rgb-2 text-netus-success-rgb-10">
+                  <i class="fas fa-store"></i>
+                </div>
+                <div class="stat-content">
+                  <h3 class="stat-value">124</h3>
+                  <p class="stat-label">Total UMKM</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3 mb-4">
+            <div class="stat-card card shadow-none h-100">
+              <div class="card-body">
+                <div class="icon-container bg-netus-success-rgb-2 text-netus-success-rgb-10">
+                  <i class="fas fa-id-card"></i>
+                </div>
+                <div class="stat-content">
+                  <h3 class="stat-value">64.5%</h3>
+                  <p class="stat-label">Persentase Ber-NIB</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3 mb-4">
+            <div class="stat-card card shadow-none h-100">
+              <div class="card-body">
+                <div class="icon-container bg-netus-success-rgb-2 text-netus-success-rgb-10">
+                  <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-content">
+                  <h3 class="stat-value">450</h3>
+                  <p class="stat-label">Tenaga Kerja Total</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3 mb-4">
+            <div class="stat-card card shadow-none h-100">
+              <div class="card-body">
+                <div class="icon-container bg-netus-success-rgb-2 text-netus-success-rgb-10">
+                  <i class="fas fa-wallet"></i>
+                </div>
+                <div class="stat-content">
+                  <h3 class="stat-value">Rp 85.5Jt</h3>
+                  <p class="stat-label">Rata-rata Omzet/Tahun</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12 mb-4">
+            <div class="chart-card card avoid-break">
+              <div class="card-body">
+                <h5>Peta Sebaran UMKM (Jawa Barat)</h5>
+
+                <div
+                  id="map-placeholder"
+                  style="
+                    height: 350px;
+                    background: var(--netus-gray-100); /* Warna lebih soft */
+                    border-radius: 8px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: var(--netus-gray-500); /* Warna teks soft */
+                    font-weight: 500;
+                  "
+                >
+                  (Placeholder Peta Interaktif)
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-7 mb-4">
+            <div class="chart-card card avoid-break">
+              <div class="card-body">
+                <h5>Profil Kategori Usaha (Top 5)</h5>
+                <div id="kategoriUsahaChart"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5 mb-4">
+            <div class="chart-card card avoid-break">
+              <div class="card-body">
+                <h5 m-4>Total Omzet 2 Tahun Terakhir</h5>
+                <div id="omzetTahunanChart"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-6 mb-4">
+            <div class="chart-card card avoid-break">
+              <div class="card-body">
+                <h5 class="text-center">Profil Jenis Kelamin Pemilik</h5>
+                <div id="jenisKelaminChart"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 mb-4">
+            <div class="chart-card card avoid-break">
+              <div class="card-body d-flex flex-column align-items-center justify-content-center text-center">
+                <h5>Rata-rata Penjualan Online</h5>
+                <div class="progress-item">
+                  <div class="progress-label-value"><span class="progress-label">Pemasaran</span><span class="progress-value">75%</span></div>
+                  <div class="progress-bar-container">
+                    <div class="progress-bar" style="transform: translateX(-25%)"></div>
+                  </div>
+                </div>
+                <div id="persentaseOnlineChart"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 mb-4">
+            <div class="chart-card card avoid-break">
+              <div class="card-body">
+                <h5>Platform Online Top 3</h5>
+                <ol class="list-group list-group-flush custom-list-group">
+                  <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center"><i class="fab fa-shopify platform-icon" style="color: #ee4d2d"></i>Shopee</div>
+                    <span class="badge">90</span>
+                  </li>
+                  <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center"><i class="fab fa-instagram platform-icon" style="color: #e4405f"></i>Instagram</div>
+                    <span class="badge">75</span>
+                  </li>
+                  <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center"><i class="fas fa-store platform-icon" style="color: #4db33c"></i>Tokopedia</div>
+                    <span class="badge">60</span>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-4">
+            <div class="chart-card card avoid-break">
+              <div class="card-body">
+                <h5>Kesiapan Ekspor</h5>
+                <p class="mb-2"><strong style="color: var(--netus-success)">20%</strong> (25 dari 124 UMKM) "Sudah Siap"</p>
+                <div class="progress-item">
+                  <div class="progress-label-value"><span class="progress-label">Pemasaran</span><span class="progress-value">25%</span></div>
+                  <div class="progress-bar-container">
+                    <div class="progress-bar" style="transform: translateX(-75%)"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 mb-4">
+            <div class="chart-card card avoid-break">
+              <div class="card-body">
+                <h5>Kebutuhan Fasilitas Prioritas</h5>
+                <ul class="list-group list-group-flush custom-list-group">
+                  <li class="list-group-item">1. Pemasaran Digital</li>
+                  <li class="list-group-item">2. Legalitas (NIB/PIRT)</li>
+                  <li class="list-group-item">3. Akses Permodalan</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/back/vendors/scripts/core.js"></script>
+    <script src="/back/vendors/scripts/script.min.js"></script>
+    <script src="/back/vendors/scripts/process.js"></script>
+    <script src="/back/vendors/scripts/layout-settings.js"></script>
+    <script src="/back/boostrap/js/bootstrap.min.js"></script>
+    <script src="/extra-assets/jquery-ui-1.14.1/jquery-ui.min.js"></script>
+
+    <script>
+      // Event listener untuk tombol menu (hamburger)
+      document.addEventListener("DOMContentLoaded", function () {
+        const menuButton = document.querySelector(".menu-icon");
+        const sidebar = document.querySelector(".left-side-bar");
+        const mobileOverlay = document.querySelector(".mobile-menu-overlay");
+
+        if (menuButton && sidebar && mobileOverlay) {
+          menuButton.addEventListener("click", function () {
+            document.body.classList.toggle("sidebar-open");
+          });
+
+          mobileOverlay.addEventListener("click", function () {
+            document.body.classList.remove("sidebar-open");
+          });
+        }
+
+        // ========================================================
+        // BARU: INISIALISASI APEXCHARTS DENGAN STYLE SOFT
+        // ========================================================
+
+        if (typeof ApexCharts !== "undefined") {
+          // --- PALET WARNA SOFT BARU ---
+          // Kita definisikan di sini agar konsisten
+          var softGreen = "#3DD598";
+          var softBlue = "#5B95F5";
+          var softYellow = "#FBC02D";
+          var softRed = "#F55B5B";
+          var softGray = "var(--netus-gray-600)"; // Warna teks abu-abu gelap
+          var softGridColor = "#f0f2f5"; // Warna grid/track
+          var fontFamily = "Inter, sans-serif"; // Sesuaikan dengan font utama
+
+          // 1. Kategori Usaha (Bar Chart)
+          // ========================================================
+          // --- 1. Kategori Usaha (Bar Chart HORIZONTAL TOP 10) ---
+          // ========================================================
+
+          var kategoriData = [14398, 2045, 1838, 1401, 707, 355, 353, 246, 52, 47];
+          var kategoriLabels = ["Makanan", "Fashion", "Craft", "Minuman", "Jasa", "Industri", "Agribisnis", "Konvensi", "Mebel", "Batik"];
+
+          // Asumsikan Anda memiliki variabel JavaScript untuk warna:
+          // const varNetusGray600 = '#6c757d'; // Contoh representasi CSS var
+          const dataLabelColor = "#6c757d"; // Menggunakan hex code representasi dari --netus-gray-600
+
+          var optionsKategoriUsaha = {
+            series: [
+              {
+                name: "Jumlah UMKM",
+                data: kategoriData, // Data Top 10 (Descending)
+              },
+            ],
+            chart: {
+              type: "bar",
+              height: 450,
+              toolbar: {
+                show: false,
+              },
+              fontFamily: fontFamily,
+            },
+            plotOptions: {
+              bar: {
+                horizontal: true,
+                borderRadius: 8,
+                barHeight: "70%",
+                distributed: true,
+                // Mengatur properti di luar bar (untuk horizontal bar)
+                dataLabels: {
+                  position: "top", // Ini adalah 'right' di chart horizontal
+                },
+              },
+            },
+            // Palet warna soft (10 warna)
+            colors: [softGreen, softGreen, softBlue, softBlue, softYellow, softYellow, softRed, softRed, softGray, softGray],
+            dataLabels: {
+              enabled: true, // <-- DIAKTIFKAN
+              style: {
+                fontSize: "12px",
+                fontWeight: "bold",
+                colors: [dataLabelColor], // <-- WARNA TEXT DATALABEL
+              },
+              // Mengatur posisi label agar berada di luar bar.
+              // Nilai negatif menggeser ke kiri, positif menggeser ke kanan (di luar bar).
+              offsetX: 20,
+              formatter: function (val) {
+                return val; // Menampilkan nilai murni (jumlah UMKM)
+              },
+              dropShadow: {
+                enabled: true,
+                top: 0,
+                left: 0,
+                blur: 1,
+                opacity: 0.5,
+                color: "#fff", // Sedikit bayangan putih agar terlihat jelas
+              },
+            },
+
+            grid: {
+              borderColor: softGridColor,
+              strokeDashArray: 4,
+              xaxis: {
+                lines: {
+                  show: false,
+                },
+              },
+            },
+            xaxis: {
+              // Sumbu X: Value (Jumlah)
+              categories: kategoriLabels,
+              title: {
+                text: "Jumlah UMKM",
+                style: { color: softGray, fontWeight: 500 },
+              },
+              labels: {
+                style: {
+                  colors: softGray,
+                },
+              },
+            },
+            yaxis: {
+              // Sumbu Y: Category (Label)
+              title: {
+                text: undefined,
+              },
+              axisBorder: {
+                show: false,
+              },
+              labels: {
+                style: {
+                  colors: softGray,
+                  fontSize: "13px",
+                  fontWeight: 500,
+                },
+              },
+            },
+            legend: {
+              show: false,
+            },
+            tooltip: {
+              custom: function ({ series, seriesIndex, dataPointIndex, w }) {
+                const category = w.config.xaxis.categories[dataPointIndex];
+                const count = series[seriesIndex][dataPointIndex];
+
+                return `<div class="arrow_box" style="padding: 5px 10px;">
+        <span style="font-weight: 600;">${category} : ${count}</span>
+      </div>`;
+              },
+              x: { show: false },
+              y: { show: false },
+            },
+          };
+
+          var chartKategoriUsaha = new ApexCharts(document.querySelector("#kategoriUsahaChart"), optionsKategoriUsaha);
+          chartKategoriUsaha.render();
+
+          // 2. Jenis Kelamin (Pie Chart)
+          var optionsJenisKelamin = {
+            series: [70, 54],
+            chart: { type: "pie", height: 350, fontFamily: fontFamily },
+            labels: ["Laki-laki", "Perempuan"],
+            colors: [softBlue, softGreen], // Laki-laki (Biru), Perempuan (Hijau)
+            legend: { position: "bottom", fontSize: "14px", markers: { radius: 8 } },
+            responsive: [
+              {
+                breakpoint: 480,
+                options: {
+                  chart: {
+                    width: "100%",
+                  },
+                },
+              },
+            ],
+          };
+          var chartJenisKelamin = new ApexCharts(document.querySelector("#jenisKelaminChart"), optionsJenisKelamin);
+          chartJenisKelamin.render();
+
+          // 3. Omzet Tahunan (Grouped Bar)
+          var optionsOmzet = {
+            series: [
+              { name: "Tahun Sebelumnya (Total)", data: [8.5] },
+              { name: "Tahun Sekarang (Total)", data: [10.2] },
+            ],
+            chart: {
+              type: "bar",
+              height: 450,
+              toolbar: { show: false },
+              fontFamily: fontFamily,
+            },
+            plotOptions: {
+              bar: {
+                horizontal: false,
+                columnWidth: "60%",
+                borderRadius: 8,
+              },
+            },
+            colors: [softGray, softGreen],
+            dataLabels: {
+              enabled: true,
+              formatter: function (val) {
+                return "Rp " + val + " M";
+              },
+              style: {
+                fontSize: "13px",
+                fontWeight: 600,
+              },
+            },
+            grid: {
+              borderColor: softGridColor,
+              strokeDashArray: 4,
+            },
+            xaxis: {
+              categories: ["Total Omzet Agregat"],
+              labels: {
+                style: {
+                  colors: softGray,
+                  fontSize: "13px",
+                },
+              },
+            },
+            yaxis: {
+              title: { text: "Miliar Rupiah", style: { color: softGray, fontWeight: 500 } },
+              labels: {
+                style: {
+                  colors: softGray,
+                },
+              },
+            },
+            legend: { position: "bottom", fontSize: "14px", markers: { radius: 8 } },
+          };
+          var chartOmzet = new ApexCharts(document.querySelector("#omzetTahunanChart"), optionsOmzet);
+          chartOmzet.render();
+
+          // 4. Persentase Online (Gauge/Radial)
+          var optionsPersentaseOnline = {
+            series: [45], // Rata-rata 45%
+            chart: { type: "radialBar", height: 350, fontFamily: fontFamily },
+            plotOptions: {
+              radialBar: {
+                hollow: { size: "70%" },
+                track: {
+                  background: softGridColor, // Latar track soft
+                  strokeWidth: "97%",
+                  margin: 5,
+                },
+                dataLabels: {
+                  name: {
+                    show: true,
+                    offsetY: -10,
+                    fontSize: "1rem",
+                    color: softGray, // Warna label soft
+                    formatter: function (val) {
+                      return "Online";
+                    },
+                  },
+                  value: {
+                    offsetY: 10,
+                    fontSize: "2.5rem",
+                    fontWeight: 700,
+                    color: softGreen, // Warna nilai = warna bar
+                    formatter: function (val) {
+                      return val + "%";
+                    },
+                  },
+                },
+              },
+            },
+            labels: ["Rata-rata Penjualan Online"],
+            colors: [softGreen], // Warna bar
+          };
+          var chartPersentaseOnline = new ApexCharts(document.querySelector("#persentaseOnlineChart"), optionsPersentaseOnline);
+          chartPersentaseOnline.render();
+        } else {
+          console.error("ApexCharts library not loaded!");
+        }
+      });
+    </script>
+  </body>
+</html>

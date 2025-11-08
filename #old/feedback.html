@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <!-- Basic Page Info -->
+    <meta charset="utf-8" />
+    <title>Dashboard Admin - BAA LPKIA</title>
+    <meta name="csrf-token" content="token123456789" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/site/logo-favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- CSS -->
+    <link rel="stylesheet" href="/back/vendors/styles/core.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/icon-font.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.structure.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.theme.min.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/style.css" />
+    <link rel="stylesheet" href="/css/netus.css" />
+    <link rel="stylesheet" href="/css/netus_color.css" />
+    <link rel="stylesheet" href="/front/css/costume.css" />
+    <link rel="stylesheet" href="/css/netus_struktur.css" />
+    <link rel="stylesheet" href="/css/netus_spacing.css" />
+    <link rel="stylesheet" href="/css/netus_component.css" />
+    <link rel="stylesheet" href="/css/component/animasi.css" />
+    <link rel="stylesheet" href="/css/component/theme-toggle.css" />
+    <link rel="stylesheet" href="/css/component/mode-setting.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+      /* CSS tambahan untuk data contoh */
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #3498db;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+      }
+
+      .user-details {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .user-name {
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .user-role {
+        font-size: 12px;
+        color: #6c757d;
+      }
+
+      .content-placeholder {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 30px;
+        text-align: center;
+        margin: 20px 0;
+      }
+
+      .content-placeholder h2 {
+        color: #495057;
+        margin-bottom: 15px;
+      }
+
+      .content-placeholder p {
+        color: #6c757d;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+    </style>
+
+    <link rel="stylesheet" href="/css/page/dashboard.css" />
+  </head>
+
+  <body class="header-light sidebar-light">
+    <!-- Nontifikasi -->
+    <div class="modal fade" id="notificationModal" tabindex="-1" aria-labelledby="notificationModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="alert d-flex align-items-center mb-0" role="alert" id="alertMessage">
+          <span id="alertIcon" class="me-2"></span>
+          <div id="alertText"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header Navbar -->
+    <div class="header px-2" id="header">
+      <div class="header-left">
+        <div class="menu-icon bi bi-list"></div>
+      </div>
+      <div class="header-right">
+        <div class="dashboard-setting user-notification">
+          <div class="dropdown">
+            <a class="dropdown-toggle no-arrow" href="javascript:;" data-toggle="right-sidebar">
+              <i class="dw dw-settings2"></i>
+            </a>
+          </div>
+        </div>
+        <!-- User Info (data contoh) -->
+        <div class="user-info">
+          <div class="user-avatar">AS</div>
+          <div class="user-details">
+            <div class="user-name">Admin</div>
+            <div class="user-role">Superadmin</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modern Settings Panel -->
+    <div class="right-sidebar">
+      <div class="sidebar-title">
+        <h3 class="weight-600 font-16 text-blue">
+          <i class="dw dw-settings2 mr-2"></i> Pengaturan Tema
+          <span class="btn-block font-weight-400 font-12 text-light">Sesuaikan tampilan dashboard Anda</span>
+        </h3>
+        <div class="close-sidebar" data-toggle="right-sidebar-close">
+          <i class="icon-copy ion-close-round"></i>
+        </div>
+      </div>
+      <div class="right-sidebar-body customscroll">
+        <div class="right-sidebar-body-content">
+          <!-- Theme Mode Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-palette mr-2"></i>Tema Mode</h4>
+            <div class="theme-toggle-container">
+              <div class="theme-option-group">
+                <div class="theme-option" data-theme="system">
+                  <div class="theme-preview system">
+                    <div class="theme-icon">
+                      <i class="fas fa-desktop"></i>
+                    </div>
+                  </div>
+                  <span class="theme-label">System</span>
+                </div>
+                <div class="theme-option" data-theme="light">
+                  <div class="theme-preview light">
+                    <div class="theme-icon">
+                      <i class="fas fa-sun"></i>
+                    </div>
+                  </div>
+                  <span class="theme-label">Light</span>
+                </div>
+                <div class="theme-option" data-theme="dark">
+                  <div class="theme-preview dark">
+                    <div class="theme-icon">
+                      <i class="fas fa-moon"></i>
+                    </div>
+                  </div>
+                  <span class="theme-label">Dark</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Header Style Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-header mr-2"></i>Tampilan Header</h4>
+            <div class="style-option-group">
+              <div class="style-option" data-style="header-light">
+                <div class="style-preview header-light">
+                  <div class="preview-bar" style="background: #f4f6f8"></div>
+                </div>
+                <span class="style-label">Light</span>
+              </div>
+              <div class="style-option" data-style="header-dark">
+                <div class="style-preview header-dark">
+                  <div class="preview-bar" style="background: #24282c"></div>
+                </div>
+                <span class="style-label">Dark</span>
+              </div>
+              <div class="style-option" data-style="header-brand">
+                <div class="style-preview header-brand">
+                  <div class="preview-bar" style="background: var(--netus-primary)"></div>
+                </div>
+                <span class="style-label">Brand</span>
+              </div>
+              <div class="style-option" data-style="header-gradient">
+                <div class="style-preview header-gradient">
+                  <div class="preview-bar" style="background: linear-gradient(135deg, var(--netus-primary), var(--netus-info))"></div>
+                </div>
+                <span class="style-label">Gradient</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar Style Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-columns mr-2"></i>Tampilan Sidebar</h4>
+            <div class="style-option-group">
+              <div class="style-option" data-style="sidebar-light">
+                <div class="style-preview sidebar-light">
+                  <div class="preview-sidebar" style="background: #f4f6f8"></div>
+                </div>
+                <span class="style-label">Light</span>
+              </div>
+              <div class="style-option" data-style="sidebar-dark">
+                <div class="style-preview sidebar-dark">
+                  <div class="preview-sidebar" style="background: #24282c"></div>
+                </div>
+                <span class="style-label">Dark</span>
+              </div>
+              <div class="style-option" data-style="sidebar-brand">
+                <div class="style-preview sidebar-brand">
+                  <div class="preview-sidebar bg-netus-brand"></div>
+                </div>
+                <span class="style-label">Brand</span>
+              </div>
+              <div class="style-option" data-style="sidebar-glass">
+                <div class="style-preview sidebar-glass">
+                  <div class="preview-sidebar" style="background: rgba(var(--netus-primary-rgb), 0.8); backdrop-filter: blur(5px)"></div>
+                </div>
+                <span class="style-label">Glass</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Content Style Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-layer-group mr-2"></i>Tampilan Content</h4>
+            <div class="style-option-group">
+              <div class="style-option" data-style="content-light">
+                <div class="style-preview content-light">
+                  <div class="preview-content"></div>
+                </div>
+                <span class="style-label">Light</span>
+              </div>
+              <div class="style-option" data-style="content-dark">
+                <div class="style-preview content-dark">
+                  <div class="preview-content" style="background: #24282c"></div>
+                </div>
+                <span class="style-label">Dark</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reset Button -->
+          <div class="settings-actions">
+            <button class="btn btn-reset" id="reset-settings"><i class="fas fa-undo mr-2"></i>Reset ke Default</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="left-side-bar" id="sidebar">
+      <div class="brand-logo p-2 m-2 w-auto h-auto">
+        <a href="/" style="max-width: 100%; color: var(--netus-primary)"> Logo Sadulur </a>
+        <div class="close-sidebar" data-toggle="left-sidebar-close">
+          <i class="ion-close-round"></i>
+        </div>
+      </div>
+      <div class="menu-block customscroll">
+        <div class="sidebar-menu">
+          <ul id="accordion-menu">
+            <li>
+              <a href="dashboard.html" class="dropdown-toggle no-arrow">
+                <span class="micon bi bi-speedometer2"></span>
+                <span class="mtext">Dashboard</span>
+              </a>
+            </li>
+
+            <li>
+              <div class="dropdown-divider"></div>
+            </li>
+            <li>
+              <div class="sidebar-small-cap">Materi Pembelajaran</div>
+            </li>
+            <li>
+              <a href="materi.html" class="dropdown-toggle no-arrow">
+                <span class="micon fas fa-book-open"></span>
+                <span class="mtext">Kelola Materi</span>
+              </a>
+            </li>
+            <li>
+              <a href="tambah_materi.html" class="dropdown-toggle no-arrow">
+                <span class="micon fas fa-plus-circle"></span>
+                <span class="mtext">Tambah Materi Baru</span>
+              </a>
+            </li>
+            <li>
+              <a href="kategori.html" class="dropdown-toggle no-arrow">
+                <span class="micon fas fa-th-list"></span>
+                <span class="mtext">Kategori Kursus</span>
+              </a>
+            </li>
+
+            <li>
+              <div class="dropdown-divider mt-0"></div>
+            </li>
+            <li>
+              <div class="sidebar-small-cap">Manajemen</div>
+            </li>
+            <li>
+              <a href="users.html" class="dropdown-toggle no-arrow">
+                <span class="micon fas fa-user-friends"></span>
+                <span class="mtext">Manajemen Peserta</span>
+              </a>
+            </li>
+            <li>
+              <a href="feedback.html" class="dropdown-toggle no-arrow active">
+                <span class="micon fas fa-question-circle"></span>
+                <span class="mtext">Feedbak</span>
+              </a>
+            </li>
+
+            <li>
+              <div class="sidebar-small-cap">Keluar</div>
+            </li>
+            <li>
+              <a id="keluar" onclick="logout()" class="dropdown-toggle no-arrow" href="javascript:void(0);">
+                <span class="micon fas fa-sign-out-alt"></span>
+                <span class="mtext">Logout</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-menu-overlay"></div>
+
+    <div class="main-container">
+      <div id="main-dashboard-content">
+        <div class="dashboard-header">
+          <div class="row align-items-center">
+            <div class="col-md-8">
+              <h2 class="mb-2 text-netus-white">Feedback & Analisis SROI</h2>
+              <p class="mb-0 text-netus-white">Pantau feedback peserta dan analisis return on investment</p>
+            </div>
+            <div class="col-md-4 text-md-right my-2">
+              <button class="btn btn-primary" onclick="openAddFeedbackModal()"><i class="fas fa-plus-circle mr-2"></i>Tambah Feedback</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STATISTICS CARDS -->
+        <div class="row mt-4">
+          <div class="col-xl-3 col-lg-6 col-md-6 mb-4">
+            <div class="card card-box shadow-sm rounded">
+              <div class="card-body">
+                <div class="d-flex align-items-center">
+                  <div class="flex-grow-1">
+                    <h4 class="mb-1">4.3</h4>
+                    <p class="mb-0 text-muted">Rating Rata-rata</p>
+                  </div>
+                  <div class="flex-shrink-0">
+                    <div class="avatar-sm rounded-circle bg-netus-primary bg-opacity-10 text-center">
+                      <i class="fas fa-star text-netus-primary font-size-20"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-lg-6 col-md-6 mb-4">
+            <div class="card card-box shadow-sm rounded">
+              <div class="card-body">
+                <div class="d-flex align-items-center">
+                  <div class="flex-grow-1">
+                    <h4 class="mb-1">4</h4>
+                    <p class="mb-0 text-muted">Total Feedback</p>
+                  </div>
+                  <div class="flex-shrink-0">
+                    <div class="avatar-sm rounded-circle bg-netus-success bg-opacity-10 text-center">
+                      <i class="fas fa-comment-alt text-netus-success font-size-20"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-lg-6 col-md-6 mb-4">
+            <div class="card card-box shadow-sm rounded">
+              <div class="card-body">
+                <div class="d-flex align-items-center">
+                  <div class="flex-grow-1">
+                    <h4 class="mb-1">75%</h4>
+                    <p class="mb-0 text-muted">Kepuasan Tinggi</p>
+                  </div>
+                  <div class="flex-shrink-0">
+                    <div class="avatar-sm rounded-circle bg-netus-warning bg-opacity-10 text-center">
+                      <i class="fas fa-smile text-netus-warning font-size-20"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-lg-6 col-md-6 mb-4">
+            <div class="card card-box shadow-sm rounded">
+              <div class="card-body">
+                <div class="d-flex align-items-center">
+                  <div class="flex-grow-1">
+                    <h4 class="mb-1">85%</h4>
+                    <p class="mb-0 text-muted">SROI Score</p>
+                  </div>
+                  <div class="flex-shrink-0">
+                    <div class="avatar-sm rounded-circle bg-netus-info bg-opacity-10 text-center">
+                      <i class="fas fa-chart-line text-netus-info font-size-20"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TREN FEEDBACK DAN DISTRIBUSI RATING -->
+        <div class="row">
+          <div class="col-xl-8 mb-4">
+            <div class="chart-card card">
+              <div class="card-header">
+                <h5 class="mb-0">Tren Feedback 6 Bulan Terakhir</h5>
+              </div>
+              <div class="card-body">
+                <div id="feedbackTrendChart"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-4 mb-4">
+            <div class="chart-card card">
+              <div class="card-header">
+                <h5 class="mb-0">Distribusi Rating Pelatihan</h5>
+              </div>
+              <div class="card-body">
+                <div id="ratingDistributionChart"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KATEGORI PELATIHAN DAN FEEDBACK TERBARU -->
+        <div class="row">
+          <div class="col-xl-4 mb-4">
+            <div class="chart-card card">
+              <div class="card-header">
+                <h5 class="mb-0">Kategori Pelatihan Berdasarkan Rating</h5>
+              </div>
+              <div class="card-body">
+                <div id="categoryRatingChart"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-8 mb-4">
+            <div class="card">
+              <div class="card-header">
+                <h5 class="mb-0">Feedback Terbaru dari Peserta</h5>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>Nama Peserta</th>
+                        <th>Rating</th>
+                        <th>Komentar</th>
+                        <th>Tanggal</th>
+                        <th>Kategori</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Budi Santoso</td>
+                        <td>
+                          <span class="text-warning">★★★★</span>
+                        </td>
+                        <td>Pelatihan yang sangat bermanfaat, instruktur jelas dalam menjelaskan...</td>
+                        <td>15/3/2024</td>
+                        <td>Pemasaran</td>
+                      </tr>
+                      <tr>
+                        <td>Siti Rahma</td>
+                        <td>
+                          <span class="text-warning">★★★★★</span>
+                        </td>
+                        <td>Materi yang disampaikan sangat relevan dengan kebutuhan bisnis saya...</td>
+                        <td>12/3/2024</td>
+                        <td>Keuangan</td>
+                      </tr>
+                      <tr>
+                        <td>Ahmad Wijaya</td>
+                        <td>
+                          <span class="text-warning">★★</span>
+                        </td>
+                        <td>Materi terlalu cepat, sulit untuk dipahami. Perlu lebih banyak contoh...</td>
+                        <td>10/3/2024</td>
+                        <td>Operasional</td>
+                      </tr>
+                      <tr>
+                        <td>Dewi Lestari</td>
+                        <td>
+                          <span class="text-warning">★★★★★</span>
+                        </td>
+                        <td>Pelatihan yang luar biasa! Modul sangat terstruktur dan mudah dipahami...</td>
+                        <td>8/3/2024</td>
+                        <td>Penjualan</td>
+                      </tr>
+                      <tr>
+                        <td>Rina Melati</td>
+                        <td>
+                          <span class="text-warning">★★★★</span>
+                        </td>
+                        <td>Konten bagus tapi durasi terlalu singkat untuk materi yang kompleks...</td>
+                        <td>5/3/2024</td>
+                        <td>Legalitas</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL TAMBAH FEEDBACK -->
+    <div class="modal fade" id="addFeedbackModal" tabindex="-1" aria-labelledby="addFeedbackModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="addFeedbackModalLabel">Tambah Feedback Baru</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form id="addFeedbackForm">
+              <div class="form-group">
+                <label for="feedbackName">Nama Peserta *</label>
+                <input type="text" class="form-control" id="feedbackName" required placeholder="Masukkan nama peserta" />
+              </div>
+
+              <div class="form-group">
+                <label for="feedbackCategory">Kategori Pelatihan *</label>
+                <select class="form-control" id="feedbackCategory" required>
+                  <option value="">Pilih kategori</option>
+                  <option value="pemasaran">Pemasaran Digital</option>
+                  <option value="keuangan">Manajemen Keuangan</option>
+                  <option value="operasional">Operasional</option>
+                  <option value="penjualan">Penjualan</option>
+                  <option value="legalitas">Legalitas</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="feedbackRating">Rating *</label>
+                <div class="rating-input">
+                  <div class="star-rating">
+                    <input type="radio" id="star5" name="rating" value="5" />
+                    <label for="star5" title="5 stars">★</label>
+                    <input type="radio" id="star4" name="rating" value="4" />
+                    <label for="star4" title="4 stars">★</label>
+                    <input type="radio" id="star3" name="rating" value="3" />
+                    <label for="star3" title="3 stars">★</label>
+                    <input type="radio" id="star2" name="rating" value="2" />
+                    <label for="star2" title="2 stars">★</label>
+                    <input type="radio" id="star1" name="rating" value="1" />
+                    <label for="star1" title="1 star">★</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="feedbackComment">Komentar</label>
+                <textarea class="form-control" id="feedbackComment" rows="3" placeholder="Masukkan komentar peserta"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="feedbackDate">Tanggal Feedback</label>
+                <input type="date" class="form-control" id="feedbackDate" />
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-primary" onclick="saveFeedback()">Simpan Feedback</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      /* Custom Styles for Feedback Dashboard */
+      .avatar-sm {
+        width: 48px;
+        height: 48px;
+        line-height: 48px;
+      }
+
+      .chart-card .card-body {
+        padding: 1rem;
+      }
+
+      /* Star Rating Input */
+      .rating-input {
+        margin: 10px 0;
+      }
+
+      .star-rating {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+      }
+
+      .star-rating input {
+        display: none;
+      }
+
+      .star-rating label {
+        color: #ddd;
+        font-size: 24px;
+        padding: 0 2px;
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+
+      .star-rating input:checked ~ label,
+      .star-rating label:hover,
+      .star-rating label:hover ~ label {
+        color: #ffc107;
+      }
+
+      .star-rating input:checked + label {
+        color: #ffc107;
+      }
+
+      /* Table styles */
+      .table td {
+        vertical-align: middle;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        .chart-card .card-body {
+          padding: 0.5rem;
+        }
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    
+    <script>
+      // Data untuk dashboard Feedback
+      const colorsPalette = ["#3B82F6", "#10B981", "#F59E0B", "#EF4444", "#6366F1", "#8B5CF6"];
+
+      // Data feedback contoh
+      let feedbacks = [
+        {
+          id: 1,
+          name: "Budi Santoso",
+          rating: 4,
+          category: "pemasaran",
+          comment: "Pelatihan yang sangat bermanfaat, instruktur jelas dalam menjelaskan materi. Hanya saja waktu untuk praktik kurang cukup.",
+          date: "2024-03-15",
+        },
+        {
+          id: 2,
+          name: "Siti Rahma",
+          rating: 5,
+          category: "keuangan",
+          comment: "Materi yang disampaikan sangat relevan dengan kebutuhan bisnis saya. Sangat membantu dalam mengembangkan usaha.",
+          date: "2024-03-12",
+        },
+        {
+          id: 3,
+          name: "Ahmad Wijaya",
+          rating: 2,
+          category: "operasional",
+          comment: "Materi terlalu cepat, sulit untuk dipahami. Perlu lebih banyak contoh kasus.",
+          date: "2024-03-10",
+        },
+        {
+          id: 4,
+          name: "Dewi Lestari",
+          rating: 5,
+          category: "penjualan",
+          comment: "Pelatihan yang luar biasa! Modul sangat terstruktur dan mudah dipahami. Terima kasih atas bimbingannya.",
+          date: "2024-03-08",
+        },
+        {
+          id: 5,
+          name: "Rina Melati",
+          rating: 4,
+          category: "legalitas",
+          comment: "Konten bagus tapi durasi terlalu singkat untuk materi yang kompleks seperti ini.",
+          date: "2024-03-05",
+        },
+      ];
+
+      // Data tren feedback 6 bulan terakhir
+      const feedbackTrendData = {
+        series: [
+          {
+            name: "Feedback Positif (4-5 Bintang)",
+            data: [12, 15, 18, 14, 16, 20],
+          },
+          {
+            name: "Feedback Netral (3 Bintang)",
+            data: [5, 4, 6, 5, 7, 4],
+          },
+          {
+            name: "Feedback Negatif (1-2 Bintang)",
+            data: [2, 3, 1, 4, 2, 1],
+          },
+        ],
+        labels: ["Okt", "Nov", "Des", "Jan", "Feb", "Mar"],
+      };
+
+      // Data distribusi rating untuk polar area chart
+      const ratingDistributionData = [48, 25, 15, 8, 4];
+      const ratingDistributionLabels = ["5 Bintang", "4 Bintang", "3 Bintang", "2 Bintang", "1 Bintang"];
+
+      // Data rating per kategori
+      const categoryRatingData = {
+        series: [
+          {
+            name: "Rating Rata-rata",
+            data: [4.7, 4.5, 4.2, 4.6, 4.3],
+          },
+        ],
+        categories: ["Pemasaran", "Keuangan", "Operasional", "Penjualan", "Legalitas"],
+      };
+
+      // Chart Tren Feedback
+      function initFeedbackTrendChart() {
+        const options = {
+          series: feedbackTrendData.series,
+          chart: {
+            type: "line",
+            height: 300,
+            toolbar: { show: true },
+          },
+          colors: [colorsPalette[1], colorsPalette[2], colorsPalette[3]],
+          stroke: {
+            width: 3,
+            curve: "smooth",
+          },
+          markers: {
+            size: 5,
+          },
+          xaxis: {
+            categories: feedbackTrendData.labels,
+          },
+          yaxis: {
+            title: {
+              text: "Jumlah Feedback",
+            },
+          },
+          tooltip: {
+            y: {
+              formatter: function (val) {
+                return val + " feedback";
+              },
+            },
+          },
+          legend: {
+            position: "top",
+          },
+        };
+
+        const chart = new ApexCharts(document.querySelector("#feedbackTrendChart"), options);
+        chart.render();
+        return chart;
+      }
+
+      // Chart Distribusi Rating (Polar Area)
+      function initRatingDistributionChart() {
+        const options = {
+          series: ratingDistributionData,
+          chart: {
+            type: "polarArea",
+            height: 350,
+          },
+          labels: ratingDistributionLabels,
+          colors: ["rgba(16, 185, 129, 0.7)", "rgba(34, 197, 94, 0.7)", "rgba(245, 158, 11, 0.7)", "rgba(249, 115, 22, 0.7)", "rgba(239, 68, 68, 0.7)"],
+          stroke: {
+            colors: ["#fff"],
+          },
+          fill: {
+            opacity: 0.8,
+          },
+          legend: {
+            position: "bottom",
+          },
+          responsive: [
+            {
+              breakpoint: 480,
+              options: {
+                chart: {
+                  width: 200,
+                },
+                legend: {
+                  position: "bottom",
+                },
+              },
+            },
+          ],
+        };
+
+        const chart = new ApexCharts(document.querySelector("#ratingDistributionChart"), options);
+        chart.render();
+        return chart;
+      }
+
+      // Chart Rating per Kategori
+      function initCategoryRatingChart() {
+        const options = {
+          series: categoryRatingData.series,
+          chart: {
+            type: "bar",
+            height: 300,
+            toolbar: { show: false },
+          },
+          plotOptions: {
+            bar: {
+              borderRadius: 4,
+              horizontal: false,
+              columnWidth: "55%",
+            },
+          },
+          dataLabels: {
+            enabled: false,
+          },
+          stroke: {
+            show: true,
+            width: 2,
+            colors: ["transparent"],
+          },
+          xaxis: {
+            categories: categoryRatingData.categories,
+          },
+          yaxis: {
+            title: {
+              text: "Rating Rata-rata",
+            },
+            min: 0,
+            max: 5,
+          },
+          fill: {
+            opacity: 1,
+            colors: [colorsPalette[0]],
+          },
+          tooltip: {
+            y: {
+              formatter: function (val) {
+                return val + " / 5.0";
+              },
+            },
+          },
+        };
+
+        const chart = new ApexCharts(document.querySelector("#categoryRatingChart"), options);
+        chart.render();
+        return chart;
+      }
+
+      // Modal functions
+      function openAddFeedbackModal() {
+        document.getElementById("addFeedbackForm").reset();
+        // Set default date to today
+        document.getElementById("feedbackDate").valueAsDate = new Date();
+        $("#addFeedbackModal").modal("show");
+      }
+
+      function saveFeedback() {
+        const name = document.getElementById("feedbackName").value.trim();
+        const category = document.getElementById("feedbackCategory").value;
+        const rating = document.querySelector('input[name="rating"]:checked');
+        const comment = document.getElementById("feedbackComment").value.trim();
+        const date = document.getElementById("feedbackDate").value;
+
+        if (!name || !rating || !category) {
+          alert("Nama peserta, kategori, dan rating harus diisi");
+          return;
+        }
+
+        // Create new feedback
+        const newFeedback = {
+          id: Date.now(),
+          name,
+          category,
+          rating: parseInt(rating.value),
+          comment,
+          date: date || new Date().toISOString().split("T")[0],
+        };
+
+        feedbacks.unshift(newFeedback);
+
+        // Close modal and refresh display
+        $("#addFeedbackModal").modal("hide");
+        updateFeedbackDisplay();
+
+        // Show success message
+        showAlert("success", `Feedback dari "${name}" berhasil ditambahkan`);
+      }
+
+      function updateFeedbackDisplay() {
+        // Update statistics
+        updateStatistics();
+
+        // Update feedback table
+        updateFeedbackTable();
+      }
+
+      function updateStatistics() {
+        // Calculate average rating
+        const avgRating = feedbacks.reduce((sum, feedback) => sum + feedback.rating, 0) / feedbacks.length;
+        document.querySelector(".card:nth-child(1) h4").textContent = avgRating.toFixed(1);
+
+        // Update total feedback
+        document.querySelector(".card:nth-child(2) h4").textContent = feedbacks.length;
+
+        // Calculate satisfaction rate (percentage of 4-5 star ratings)
+        const highSatisfaction = feedbacks.filter((f) => f.rating >= 4).length;
+        const satisfactionRate = Math.round((highSatisfaction / feedbacks.length) * 100);
+        document.querySelector(".card:nth-child(3) h4").textContent = satisfactionRate + "%";
+
+        // Update SROI Score (placeholder calculation)
+        const sroiScore = Math.min(100, satisfactionRate + 10);
+        document.querySelector(".card:nth-child(4) h4").textContent = sroiScore + "%";
+      }
+
+      function updateFeedbackTable() {
+        const tableBody = document.querySelector(".table tbody");
+        let html = "";
+
+        feedbacks.slice(0, 5).forEach((feedback) => {
+          const stars = "★".repeat(feedback.rating) + "☆".repeat(5 - feedback.rating);
+          const date = new Date(feedback.date).toLocaleDateString("id-ID", {
+            day: "numeric",
+            month: "numeric",
+            year: "numeric",
+          });
+
+          // Shorten comment if too long
+          const shortComment = feedback.comment.length > 50 ? feedback.comment.substring(0, 50) + "..." : feedback.comment;
+
+          // Map category to display name
+          const categoryMap = {
+            pemasaran: "Pemasaran",
+            keuangan: "Keuangan",
+            operasional: "Operasional",
+            penjualan: "Penjualan",
+            legalitas: "Legalitas",
+          };
+
+          html += `
+      <tr>
+        <td>${feedback.name}</td>
+        <td>
+          <span class="text-warning">${stars}</span>
+        </td>
+        <td>${shortComment}</td>
+        <td>${date}</td>
+        <td>${categoryMap[feedback.category] || feedback.category}</td>
+      </tr>
+    `;
+        });
+
+        tableBody.innerHTML = html;
+      }
+
+      function showAlert(type, message) {
+        const alertClass = type === "success" ? "alert-success" : "alert-danger";
+        const alertHtml = `
+    <div class="alert ${alertClass} alert-dismissible fade show" role="alert" style="position: fixed; top: 20px; right: 20px; z-index: 9999; min-width: 300px;">
+      ${message}
+      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+  `;
+
+        // Remove existing alerts
+        document.querySelectorAll(".alert-dismissible").forEach((alert) => alert.remove());
+
+        // Add new alert
+        document.body.insertAdjacentHTML("beforeend", alertHtml);
+
+        // Auto remove after 3 seconds
+        setTimeout(() => {
+          const alert = document.querySelector(".alert-dismissible");
+          if (alert) alert.remove();
+        }, 3000);
+      }
+
+      // Inisialisasi semua chart
+      document.addEventListener("DOMContentLoaded", function () {
+        initFeedbackTrendChart();
+        initRatingDistributionChart();
+        initCategoryRatingChart();
+        updateFeedbackDisplay();
+      });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- js -->
+    <script src="/back/vendors/scripts/core.js"></script>
+    <script src="/back/vendors/scripts/script.min.js"></script>
+    <script src="/back/vendors/scripts/process.js"></script>
+    <script src="/back/vendors/scripts/layout-settings.js"></script>
+    <script src="/back/boostrap/js/bootstrap.min.js"></script>
+    <script src="/extra-assets/jquery-ui-1.14.1/jquery-ui.min.js"></script>
+
+    <script src="assets/js/auth.js"></script>
+  </body>
+</html>

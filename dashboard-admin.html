@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kelola Pengguna - SADULUR</title>
+    <meta name="csrf-token" content="token123456789" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/site/logo-favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/core.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/icon-font.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.structure.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.theme.min.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.11.3/css/dataTables.bootstrap4.min.css" />
+
+    <link rel="stylesheet" href="/css/netus.css" />
+    <link rel="stylesheet" href="/css/netus_color.css" />
+    <link rel="stylesheet" href="/front/css/costume.css" />
+    <link rel="stylesheet" href="/css/netus_struktur.css" />
+    <link rel="stylesheet" href="/css/netus_spacing.css" />
+    <link rel="stylesheet" href="/css/netus_component.css" />
+    <link rel="stylesheet" href="/css/component/animasi.css" />
+    <link rel="stylesheet" href="/css/component/theme-toggle.css" />
+    <link rel="stylesheet" href="/css/component/mode-setting.css" />
+    <link rel="stylesheet" href="/umkm.css" />
+    <link rel="stylesheet" href="/css/page/dashboard.css" />
+    <link rel="stylesheet" href="/index.css" />
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+    <style>
+      /* 1. Body Font & Latar Belakang */
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: var(--netus-gray-100);
+      }
+
+      /* ============================================== */
+      /* == CSS BARU UNTUK DASHBOARD ADMIN == */
+      /* ============================================== */
+
+      /* 1. Card Styling (Soft Shadow) - Konsisten dengan tema */
+      .card,
+      .card-box {
+        background: var(--card-color);
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(var(--netus-gray-900-rgb), 0.04) !important;
+        border: 1px solid var(--netus-gray-200) !important;
+      }
+      .card-body {
+        padding: 1.5rem;
+      }
+      .card-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--netus-gray-800);
+        margin-bottom: 1.5rem;
+      }
+
+      /* 2. Distribusi Pengguna (Kolom Kiri) */
+      .info-box-distribusi {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.25rem;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+      }
+      .info-box-distribusi:last-child {
+        margin-bottom: 0;
+      }
+      .info-box-title {
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: var(--netus-gray-900);
+        margin-bottom: 0;
+      }
+      .info-box-subtitle {
+        font-size: 0.8rem;
+        color: var(--netus-gray-600);
+        margin-bottom: 0;
+      }
+      .info-box-number {
+        font-size: 1.75rem;
+        font-weight: 700;
+      }
+
+      /* Warna-warna soft untuk Distribusi */
+      .bg-umkm {
+        background-color: rgba(var(--netus-success-rgb), 0.1);
+      }
+      .bg-umkm .info-box-number {
+        color: var(--netus-success);
+      }
+
+      .bg-universitas {
+        background-color: rgba(var(--netus-primary-rgb), 0.1);
+      }
+      .bg-universitas .info-box-number {
+        color: var(--netus-primary);
+      }
+
+      .bg-pemerintah {
+        background-color: rgba(var(--netus-warning-rgb), 0.1);
+      }
+      .bg-pemerintah .info-box-number {
+        color: var(--netus-warning);
+      }
+
+      .bg-admin {
+        background-color: rgba(var(--netus-danger-rgb), 0.1);
+      }
+      .bg-admin .info-box-number {
+        color: var(--netus-danger);
+      }
+
+      /* 3. Informasi Sistem (Kolom Kanan) */
+      .stat-box-inner {
+        padding: 1.5rem 1rem;
+        border-radius: 10px;
+        text-align: center;
+        height: 100%;
+      }
+      .stat-box-number {
+        font-size: 2.25rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+      }
+      .stat-box-label {
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin-bottom: 0;
+      }
+
+      /* Warna-warna gradien soft untuk Info Sistem */
+      .bg-soft-success {
+        background-image: linear-gradient(135deg, rgba(var(--netus-success-rgb), 0.05), rgba(var(--netus-success-rgb), 0.15));
+        color: var(--netus-success);
+      }
+      .bg-soft-primary {
+        background-image: linear-gradient(135deg, rgba(var(--netus-primary-rgb), 0.05), rgba(var(--netus-primary-rgb), 0.15));
+        color: var(--netus-primary);
+      }
+      .bg-soft-info {
+        background-image: linear-gradient(135deg, rgba(var(--netus-info-rgb), 0.05), rgba(var(--netus-info-rgb), 0.15));
+        color: var(--netus-info);
+      }
+
+      /* 4. Info Lanjutan Box (Kanan Bawah) */
+      .info-lanjutan {
+        background-color: var(--netus-gray-100);
+        padding: 1.25rem;
+        border-radius: 10px;
+      }
+      .info-lanjutan-title {
+        font-weight: 600;
+        color: var(--netus-gray-800);
+        margin-bottom: 1rem;
+        font-size: 1rem;
+      }
+      .info-lanjutan-key {
+        font-size: 0.9rem;
+        color: var(--netus-gray-600);
+      }
+      .info-lanjutan-value {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--netus-gray-900);
+      }
+
+      /* 2. Card Styling (Soft Shadow) */
+      .card,
+      .card-box {
+        background: var(--card-color);
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(var(--netus-gray-900-rgb), 0.04) !important;
+        border: 1px solid var(--netus-gray-200) !important;
+      }
+      .card-header {
+        background: transparent;
+        border-bottom: 1px solid var(--netus-gray-200);
+        padding: 1.25rem 1.5rem;
+      }
+      .card-header h5 {
+        font-weight: 600;
+        color: var(--netus-gray-800);
+        margin-bottom: 0;
+      }
+
+      /* 3. Style DataTables */
+      .dataTables_wrapper {
+        font-size: 0.9rem;
+      }
+      .dataTables_wrapper .dataTables_filter input {
+        border-radius: 8px;
+        padding: 6px 10px;
+        border: 1px solid var(--netus-gray-300);
+        background-color: var(--card-color);
+        margin-left: 5px;
+      }
+      .dataTables_wrapper .dataTables_length select {
+        border-radius: 8px;
+        padding: 6px 10px;
+        border: 1px solid var(--netus-gray-300);
+        background-color: var(--card-color);
+      }
+      .table.dataTable {
+        border-collapse: collapse !important;
+      }
+      .table.dataTable th,
+      .table.dataTable td {
+        vertical-align: middle;
+        padding: 12px 16px;
+      }
+      .table.dataTable thead th {
+        background-color: rgba(var(--netus-success-rgb), 0.05);
+        color: var(--netus-success);
+        font-weight: 600;
+        border-bottom: 2px solid rgba(var(--netus-success-rgb), 0.3);
+      }
+      .table.dataTable.table-hover tbody tr:hover {
+        background-color: rgba(var(--netus-success-rgb), 0.04);
+      }
+
+      /* 4. Style Badge Role & Status */
+      .badge-role,
+      .badge-status {
+        padding: 0.4em 0.7em;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.8rem;
+      }
+      .badge-admin {
+        color: var(--netus-danger);
+        background-color: rgba(var(--netus-danger-rgb), 0.1);
+      }
+      .badge-pendamping {
+        color: var(--netus-primary);
+        background-color: rgba(var(--netus-primary-rgb), 0.1);
+      }
+      .badge-peserta {
+        color: var(--netus-success);
+        background-color: rgba(var(--netus-success-rgb), 0.1);
+      }
+      .badge-aktif {
+        color: var(--netus-success);
+        background-color: rgba(var(--netus-success-rgb), 0.1);
+      }
+      .badge-nonaktif {
+        color: var(--netus-gray-600);
+        background-color: var(--netus-gray-200);
+      }
+
+      /* 5. Style Tombol Aksi */
+      .btn-rounded {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+      }
+      .btn-outline-primary.btn-rounded {
+        color: var(--netus-primary);
+        background-color: rgba(var(--netus-primary-rgb), 0.1);
+      }
+      .btn-outline-primary.btn-rounded:hover {
+        background-color: var(--netus-primary);
+        color: #fff;
+      }
+      .btn-outline-danger.btn-rounded {
+        color: var(--netus-danger);
+        background-color: rgba(var(--netus-danger-rgb), 0.1);
+      }
+      .btn-outline-danger.btn-rounded:hover {
+        background-color: var(--netus-danger);
+        color: #fff;
+      }
+
+      /* 6. Style User Info di Tabel */
+      .user-info-cell {
+        display: flex;
+        align-items: center;
+      }
+      .user-avatar-sm {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--netus-success);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-right: 12px;
+      }
+      .user-info-cell .user-name {
+        font-weight: 600;
+        color: var(--netus-gray-900);
+        margin-bottom: 0;
+      }
+      .user-info-cell .user-email {
+        font-size: 0.85rem;
+        color: var(--netus-gray-600);
+        margin-bottom: 0;
+      }
+    </style>
+  </head>
+
+  <body class="header-light sidebar-light">
+    <div class="modal fade" id="notificationModal" tabindex="-1" aria-labelledby="notificationModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="alert d-flex align-items-center mb-0" role="alert" id="alertMessage">
+          <span id="alertIcon" class="me-2"></span>
+          <div id="alertText"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header ps-2 pe-6 border-bottom" id="header" style="box-shadow: none">
+      <div class="header-left">
+        <div class="menu-icon">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="notification-icon">
+          <div class="dropdown">
+            <a class="dropdown-toggle no-arrow" href="javascript:;" data-toggle="dropdown">
+              <i class="fas fa-bell"></i>
+              <span class="notification-badge">3</span>
+            </a>
+          </div>
+        </div>
+        <div class="user-info dropdown">
+          <a class="d-flex align-items-center" href="javascript:;" data-toggle="dropdown">
+            <div class="user-details me-2">
+              <div class="user-name">Kinet</div>
+              <div class="user-role">Tim SBM ITB</div>
+            </div>
+            <div class="user-avatar">
+              <img src="https://ui-avatars.com/api/?name=Admin+Sadulur&background=4a6cf7&color=fff" alt="Admin" />
+            </div>
+          </a>
+          <div class="dropdown-menu dropdown-menu-right user-dropdown">
+            <a class="dropdown-item" href="javascript:;" data-toggle="right-sidebar"> <i class="fas fa-user me-2"></i>Pengaturan Tema</a>
+            
+            <div class="dropdown-divider m-0"></div>
+            <a class="dropdown-item text-danger" href="/"> <i class="fas fa-sign-out-alt me-2"></i>Keluar </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="left-side-bar border-right" id="sidebar">
+      <div class="brand-logo p-3 d-flex align-items-center justify-content-between">
+        <a href="/" class="text-decoration-none fw-bold" style="color: var(--netus-primary); font-size: 1.2rem"> <i class="fas fa-heart me-2"></i>Logo Sadulur </a>
+        <div class="close-sidebar" data-toggle="left-sidebar-close">
+          <i class="fas fa-times"></i>
+        </div>
+      </div>
+      <div class="menu-block customscroll">
+        <div class="sidebar-menu">
+          <ul id="accordion-menu">
+            <li>
+              <a href="dashboard-admin.html" class="dropdown-toggle no-arrow">
+                <span class="micon bi bi-grid-fill"></span>
+                <span class="mtext">Dashboard Admin</span>
+              </a>
+            </li>
+            <hr class="mt-2 mb-4" style="border-bottom: 1px solid var(--netus-gray-800)" />
+            <div class="sidebar-small-cap">PENGELOLAAN DATA</div>
+            <li>
+              <a href="kelola-pengguna.html" class="dropdown-toggle no-arrow"> <span class="micon bi bi-people-fill"></span> <span class="mtext">Kelola Pengguna</span> </a>
+            </li>
+            <hr class="my-1" style="border-bottom: 1px dashed var(--netus-gray-800)" />
+            <li>
+              <a href="kelola-feedback.html" class="dropdown-toggle no-arrow"> <span class="micon bi bi-star"></span> <span class="mtext">Kelola Feedback</span> </a>
+            </li>
+            <hr class="my-1" style="border-bottom: 1px dashed var(--netus-gray-800)" />
+            <li>
+              <a href="kelola-pendampingan.html" class="dropdown-toggle no-arrow"> <span class="micon bi bi-journal-check"></span> <span class="mtext">Kelola Pendampingan</span> </a>
+            </li>
+            <hr class="my-1 mb-3" style="border-bottom: 1px dashed var(--netus-gray-800)" />
+            <div class="sidebar-small-cap">SISTEM & PENGATURAN</div>
+            <li>
+              <a href="pengaturan-sistem.html" class="dropdown-toggle no-arrow"> <span class="micon bi bi-gear-fill"></span> <span class="mtext">Pengaturan Sistem</span> </a>
+            </li>
+            <hr class="my-2" style="border-bottom: 1px solid var(--netus-gray-800)" />
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-sidebar border-left" id="right-sidebar">
+      <div class="sidebar-title">
+        <h3 class="weight-600 font-16 text-blue">
+          <i class="dw dw-settings2 mr-2"></i> Pengaturan Tema
+          <span class="btn-block font-weight-400 font-12 text-light">Sesuaikan tampilan dashboard Anda</span>
+        </h3>
+        <div class="close-sidebar" data-toggle="right-sidebar-close">
+          <i class="icon-copy ion-close-round"></i>
+        </div>
+      </div>
+      <div class="right-sidebar-body customscroll">
+        <div class="right-sidebar-body-content"></div>
+      </div>
+    </div>
+
+    <div class="mobile-menu-overlay"></div>
+
+    <div class="main-container">
+      <div class="page-content-wrapper p-4">
+        <div>
+          <h3 class="text-3xl font-bold text-gray-900">Dashboard Admin</h3>
+          <p class="text-gray-600 mt-1">Selamat datang, Admin</p>
+        </div>
+
+        <!-- STAT CARDS ADMIN -->
+        <div class="row mt-4">
+          <div class="col-md-6 col-xl-3 mb-4">
+            <div class="stat-card card shadow-none">
+              <div class="card-body bg-netus-success-rgb-3">
+                <div class="icon-container bg-netus-success text-netus-gray-200">
+                  <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-content">
+                  <h3 class="stat-value">33</h3>
+                  <p>Total Pengguna</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-3 mb-4">
+            <div class="stat-card card shadow-none">
+              <div class="card-body">
+                <div class="icon-container bg-netus-success-rgb-2 text-netus-success-rgb-10">
+                  <i class="fas fa-store"></i>
+                </div>
+                <div class="stat-content">
+                  <h3 class="stat-value">3,800</h3>
+                  <p class="stat-label">Total UMKM</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-3 mb-4">
+            <div class="stat-card card">
+              <div class="card-body">
+                <div class="icon-container bg-netus-success-rgb-2 text-netus-success-rgb-10">
+                  <i class="fas fa-book"></i>
+                </div>
+                <div class="stat-content">
+                  <h3 class="stat-value">6</h3>
+                  <p class="stat-label">Total Kursus</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-3 mb-4">
+            <div class="stat-card card">
+              <div class="card-body">
+                <div class="icon-container bg-netus-success-rgb-2 text-netus-success-rgb-10">
+                  <i class="fas fa-user-check"></i>
+                </div>
+                <div class="stat-content">
+                  <h3 class="stat-value">5</h3>
+                  <p class="stat-label">Pengguna Aktif</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-4 mb-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h5 class="card-title">Distribusi Pengguna</h5>
+                <div class="row">
+                  <div class="col-lg-6 col-md-12 mb-3">
+                    <div class="info-box-distribusi bg-umkm">
+                      <div>
+                        <h6 class="info-box-title">UMKM</h6>
+                        <p class="info-box-subtitle">Peserta</p>
+                      </div>
+                      <span class="info-box-number">30</span>
+                    </div>
+                  </div>
+                  <div class="col-lg-6 col-md-12 mb-3">
+                    <div class="info-box-distribusi bg-universitas">
+                      <div>
+                        <h6 class="info-box-title">Universitas</h6>
+                        <p class="info-box-subtitle">Tim Peneliti</p>
+                      </div>
+                      <span class="info-box-number">1</span>
+                    </div>
+                  </div>
+                  <div class="col-lg-6 col-md-12 mb-3">
+                    <div class="info-box-distribusi bg-pemerintah">
+                      <div>
+                        <h6 class="info-box-title">Pemerintah</h6>
+                        <p class="info-box-subtitle">Dinas</p>
+                      </div>
+                      <span class="info-box-number">1</span>
+                    </div>
+                  </div>
+                  <div class="col-lg-6 col-md-12 mb-3">
+                    <div class="info-box-distribusi bg-admin">
+                      <div>
+                        <h6 class="info-box-title">Admin</h6>
+                        <p class="info-box-subtitle">Administrator</p>
+                      </div>
+                      <span class="info-box-number">1</span>
+                    </div>
+                  </div>
+                </div>
+                <hr class="mb-2" />
+                <h5 class="card-title">Informasi Sistem</h5>
+                <div class="row">
+                  <div class="col-lg-6 col-md-12 mb-3">
+                    <div class="info-box-distribusi bg-soft-success">
+                      <h3 class="stat-box-number">6</h3>
+                      <p class="stat-box-label">Kursus Aktif</p>
+                    </div>
+                  </div>
+                  <div class="col-lg-6 col-md-12 mb-3">
+                    <div class="info-box-distribusi bg-soft-primary">
+                      <h3 class="stat-box-number">3,800</h3>
+                      <p class="stat-box-label">Total UMKM</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-8 mb-4">
+            <div class="card h-100">
+              <div class="card-header">
+                <h5 class="mb-0">Aktivitas Pengguna (7 Hari Terakhir)</h5>
+              </div>
+              <div class="card-body">
+                <div id="chartAktivitasPengguna" style="min-height: 250px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="table-responsive">
+              <table id="tabelPengguna" class="table table-hover" style="width: 100%">
+                <thead>
+                  <tr>
+                    <th style="width: 5%">No.</th>
+                    <th style="width: 35%">Pengguna</th>
+                    <th style="width: 20%">Username</th>
+                    <th style="width: 15%">Role</th>
+                    <th style="width: 10%" class="text-center">Status</th>
+                    <th style="width: 15%" class="text-center">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="userTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="modalTambahPengguna" tabindex="-1" aria-labelledby="modalTambahPenggunaLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalTambahPenggunaLabel">Tambah Pengguna Baru</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form id="formTambahPengguna">
+              <div class="form-group">
+                <label for="addUsername">Username *</label>
+                <input type="text" class="form-control" id="addUsername" required placeholder="Masukkan username unik" />
+              </div>
+              <div class="form-group">
+                <label for="addEmail">Email *</label>
+                <input type="email" class="form-control" id="addEmail" required placeholder="Contoh: user@email.com" />
+              </div>
+              <div class="form-group">
+                <label for="addRole">Role *</label>
+                <select class="form-control" id="addRole" required>
+                  <option value="">Pilih Role</option>
+                  <option value="Admin">Admin</option>
+                  <option value="Pendamping">Pendamping</option>
+                  <option value="Peserta">Peserta</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="addPassword">Password *</label>
+                <input type="password" class="form-control" id="addPassword" required placeholder="Min. 8 karakter" />
+              </div>
+              <div class="form-group">
+                <label for="addConfirmPassword">Konfirmasi Password *</label>
+                <input type="password" class="form-control" id="addConfirmPassword" required placeholder="Ulangi password" />
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-primary" onclick="saveUser()">Simpan Pengguna</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modalEditPengguna" tabindex="-1" aria-labelledby="modalEditPenggunaLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalEditPenggunaLabel">Edit Pengguna</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form id="formEditPengguna">
+              <input type="hidden" id="editUserId" />
+              <div class="form-group">
+                <label for="editUsername">Username *</label>
+                <input type="text" class="form-control" id="editUsername" required />
+              </div>
+              <div class="form-group">
+                <label for="editEmail">Email *</label>
+                <input type="email" class="form-control" id="editEmail" required />
+              </div>
+              <div class="form-group">
+                <label for="editRole">Role *</label>
+                <select class="form-control" id="editRole" required>
+                  <option value="Admin">Admin</option>
+                  <option value="Pendamping">Pendamping</option>
+                  <option value="Peserta">Peserta</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="editStatus">Status *</label>
+                <select class="form-control" id="editStatus" required>
+                  <option value="Aktif">Aktif</option>
+                  <option value="Nonaktif">Nonaktif</option>
+                </select>
+              </div>
+              <hr />
+              <small class="text-muted">Kosongkan jika tidak ingin mengubah password.</small>
+              <div class="form-group mt-2">
+                <label for="editPassword">Password Baru</label>
+                <input type="password" class="form-control" id="editPassword" placeholder="Min. 8 karakter" />
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-primary" onclick="updateUser()">Simpan Perubahan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modalHapusPengguna" tabindex="-1" aria-labelledby="modalHapusPenggunaLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalHapusPenggunaLabel">Konfirmasi Hapus</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <p>Apakah Anda yakin ingin menghapus pengguna <strong id="deleteUserName"></strong>?</p>
+            <p class="text-danger small">Tindakan ini tidak dapat dibatalkan.</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-danger" onclick="confirmDelete()">Hapus</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/back/vendors/scripts/core.js"></script>
+    <script src="/back/vendors/scripts/script.min.js"></script>
+    <script src="/back/vendors/scripts/process.js"></script>
+    <script src="/back/vendors/scripts/layout-settings.js"></script>
+    <script src="/back/boostrap/js/bootstrap.min.js"></script>
+    <script src="/extra-assets/jquery-ui-1.14.1/jquery-ui.min.js"></script>
+    <script src="https://cdn.datatables.net/1.11.3/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.11.3/js/dataTables.bootstrap4.min.js"></script>
+
+    <script>
+      // Data dummy pengguna
+      let users = [
+        { id: 1, username: "admin_utama", email: "admin@sadulur.com", role: "Admin", status: "Aktif" },
+        { id: 2, username: "pendamping_jabar", email: "pendamping.jabar@sadulur.com", role: "Pendamping", status: "Aktif" },
+        { id: 3, username: "budi.santoso", email: "budi.santoso@umkm.com", role: "Peserta", status: "Aktif" },
+        { id: 4, username: "rina.melati", email: "rina.melati@umkm.com", role: "Peserta", status: "Nonaktif" },
+        { id: 5, username: "admin_konten", email: "konten@sadulur.com", role: "Admin", status: "Aktif" },
+      ];
+
+      let currentEditId = null;
+      let currentDeleteId = null;
+      let userTable = null; // Variabel untuk menyimpan instance DataTables
+
+      // Fungsi untuk me-render data ke tabel
+      function renderTable() {
+        const tableBody = document.getElementById("userTableBody");
+        tableBody.innerHTML = ""; // Kosongkan tabel
+
+        if (users.length === 0) {
+          tableBody.innerHTML = `<tr><td colspan="6" class="text-center p-4 text-muted">Belum ada data pengguna.</td></tr>`;
+          return;
+        }
+
+        users.forEach((user, index) => {
+          const roleBadge = getRoleBadge(user.role);
+          const statusBadge = getStatusBadge(user.status);
+          const userInitial = user.username.substring(0, 2).toUpperCase();
+
+          const row = `
+          <tr>
+            <td>${index + 1}</td>
+            <td>
+              <div class="user-info-cell">
+                <div class="user-avatar-sm">${userInitial}</div>
+                <div>
+                  <p class="user-name">${user.username}</p>
+                  <p class="user-email">${user.email}</p>
+                </div>
+              </div>
+            </td>
+            <td>${user.username}</td>
+            <td><span class="badge-role ${roleBadge}">${user.role}</span></td>
+            <td class="text-center"><span class="badge-status ${statusBadge}">${user.status}</span></td>
+            <td class="text-center">
+              <button class="btn btn-outline-primary btn-rounded me-1" title="Edit" onclick="openEditModal(${user.id})">
+                <i class="fas fa-pen" style="font-size: 0.8rem;"></i>
+              </button>
+              <button class="btn btn-outline-danger btn-rounded" title="Hapus" onclick="openDeleteModal(${user.id})">
+                <i class="fas fa-trash" style="font-size: 0.8rem;"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+          tableBody.innerHTML += row;
+        });
+      }
+
+      // Fungsi helper untuk badge
+      function getRoleBadge(role) {
+        if (role === "Admin") return "badge-admin";
+        if (role === "Pendamping") return "badge-pendamping";
+        return "badge-peserta";
+      }
+      function getStatusBadge(status) {
+        if (status === "Aktif") return "badge-aktif";
+        return "badge-nonaktif";
+      }
+
+      // --- Fungsi Modal ---
+
+      function openEditModal(id) {
+        const user = users.find((u) => u.id === id);
+        if (!user) return;
+
+        currentEditId = id;
+        $("#editUserId").val(user.id);
+        $("#editUsername").val(user.username);
+        $("#editEmail").val(user.email);
+        $("#editRole").val(user.role);
+        $("#editStatus").val(user.status);
+        $("#editPassword").val("");
+
+        $("#modalEditPengguna").modal("show");
+      }
+
+      function openDeleteModal(id) {
+        const user = users.find((u) => u.id === id);
+        if (!user) return;
+
+        currentDeleteId = id;
+        $("#deleteUserName").text(user.username);
+        $("#modalHapusPengguna").modal("show");
+      }
+
+      function saveUser() {
+        const username = $("#addUsername").val();
+        const email = $("#addEmail").val();
+        const role = $("#addRole").val();
+        const password = $("#addPassword").val();
+        const confirmPassword = $("#addConfirmPassword").val();
+
+        if (password !== confirmPassword) {
+          showAlert("error", "Password dan Konfirmasi Password tidak cocok!");
+          return;
+        }
+
+        const newUser = {
+          id: Date.now(),
+          username: username,
+          email: email,
+          role: role,
+          status: "Aktif", // Default status
+        };
+        users.push(newUser);
+
+        $("#modalTambahPengguna").modal("hide");
+        showAlert("success", `Pengguna "${username}" berhasil ditambahkan.`);
+
+        userTable.destroy();
+        renderTable();
+        userTable = $("#tabelPengguna").DataTable(dataTableLanguageOptions);
+      }
+
+      function updateUser() {
+        const id = currentEditId;
+        const username = $("#editUsername").val();
+
+        const userIndex = users.findIndex((u) => u.id === id);
+        if (userIndex !== -1) {
+          users[userIndex].username = username;
+          users[userIndex].email = $("#editEmail").val();
+          users[userIndex].role = $("#editRole").val();
+          users[userIndex].status = $("#editStatus").val();
+          // (Tambahkan logika update password di sini jika #editPassword diisi)
+        }
+
+        $("#modalEditPengguna").modal("hide");
+        showAlert("success", `Pengguna "${username}" berhasil diperbarui.`);
+
+        userTable.destroy();
+        renderTable();
+        userTable = $("#tabelPengguna").DataTable(dataTableLanguageOptions);
+      }
+
+      function confirmDelete() {
+        const id = currentDeleteId;
+        const user = users.find((u) => u.id === id);
+
+        users = users.filter((u) => u.id !== id);
+
+        $("#modalHapusPengguna").modal("hide");
+        showAlert("success", `Pengguna "${user.username}" berhasil dihapus.`);
+
+        userTable.destroy();
+        renderTable();
+        userTable = $("#tabelPengguna").DataTable(dataTableLanguageOptions);
+      }
+
+      // Fungsi notifikasi (dari file Anda)
+      function showAlert(type, message) {
+        const alertClass = type === "success" ? "alert-success" : "alert-danger";
+        $("#alertIcon").attr("class", type === "success" ? "fas fa-check-circle me-2" : "fas fa-exclamation-triangle me-2");
+        $("#alertMessage").attr("class", `alert ${alertClass} d-flex align-items-center mb-0`);
+        $("#alertText").text(message);
+
+        const notificationModal = new bootstrap.Modal(document.getElementById("notificationModal"));
+        notificationModal.show();
+
+        setTimeout(() => {
+          const modalInstance = bootstrap.Modal.getInstance(document.getElementById("notificationModal"));
+          if (modalInstance) {
+            modalInstance.hide();
+          }
+        }, 3000);
+      }
+
+      // --- Chart Functions ---
+      function initUserActivityChart() {
+        var options = {
+          series: [
+            {
+              name: "Pengguna Aktif",
+              data: [30, 40, 35, 50, 49, 60, 70],
+            },
+          ],
+          chart: {
+            type: "line",
+            height: 350,
+            toolbar: { show: false },
+            fontFamily: "Inter, sans-serif",
+          },
+          colors: ["var(--netus-success)"],
+          stroke: { curve: "smooth", width: 3 },
+          grid: { borderColor: "#f0f2f5", strokeDashArray: 4 },
+          xaxis: {
+            categories: ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"],
+          },
+        };
+        var chart = new ApexCharts(document.querySelector("#chartAktivitasPengguna"), options);
+        chart.render();
+      }
+
+      function initRoleDistributionChart() {
+        var options = {
+          series: [2, 1, 2], // 2 Admin, 1 Pendamping, 2 Peserta (dari data dummy)
+          chart: {
+            type: "donut",
+            height: 250,
+            fontFamily: "Inter, sans-serif",
+          },
+          labels: ["Admin", "Pendamping", "Peserta"],
+          colors: ["var(--netus-danger)", "var(--netus-primary)", "var(--netus-success)"],
+          legend: { position: "bottom" },
+          responsive: [
+            {
+              breakpoint: 480,
+              options: {
+                chart: { width: "100%" },
+                legend: { position: "bottom" },
+              },
+            },
+          ],
+        };
+        var chart = new ApexCharts(document.querySelector("#chartDistribusiRole"), options);
+        chart.render();
+      }
+
+      // --- Inisialisasi Utama ---
+      var dataTableLanguageOptions = {
+        language: {
+          lengthMenu: "Tampilkan _MENU_ entri",
+          zeroRecords: "Data tidak ditemukan",
+          info: "Menampilkan _START_ s/d _END_ dari _TOTAL_ entri",
+          infoEmpty: "Tidak ada data tersedia",
+          infoFiltered: "(difilter dari _MAX_ total entri)",
+          search: "Cari:",
+          paginate: {
+            first: "Pertama",
+            last: "Terakhir",
+            next: "Berikutnya",
+            previous: "Sebelumnya",
+          },
+        },
+        lengthChange: true,
+        searching: true,
+        pageLength: 10,
+        columnDefs: [
+          { orderable: false, targets: [0, 5] }, // Kolom No. dan Aksi
+        ],
+      };
+
+      document.addEventListener("DOMContentLoaded", function () {
+        // Setup sidebar menu
+        const menuButton = document.querySelector(".menu-icon");
+        const sidebar = document.querySelector(".left-side-bar");
+        const mobileOverlay = document.querySelector(".mobile-menu-overlay");
+
+        if (menuButton && sidebar && mobileOverlay) {
+          menuButton.addEventListener("click", function () {
+            document.body.classList.toggle("sidebar-open");
+          });
+          mobileOverlay.addEventListener("click", function () {
+            document.body.classList.remove("sidebar-open");
+          });
+        }
+
+        // Inisialisasi Charts
+        initUserActivityChart();
+        initRoleDistributionChart();
+
+        // Render data HTML dulu, BARU inisialisasi DataTables
+        renderTable();
+        userTable = $("#tabelPengguna").DataTable(dataTableLanguageOptions);
+      });
+    </script>
+  </body>
+</html>

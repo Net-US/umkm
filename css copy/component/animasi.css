@@ -1,0 +1,172 @@
+/* ===== NETUS ANIMATIONS ===== */
+/* Fade Animations */
+[data-aos="netus-fade-in"] {
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
+}
+[data-aos="netus-fade-in"].aos-animate {
+    opacity: 1;
+}
+
+[data-aos="netus-fade-out"] {
+    opacity: 1;
+    transition: opacity 0.6s ease-in-out;
+}
+[data-aos="netus-fade-out"].aos-animate {
+    opacity: 0;
+}
+
+[data-aos="netus-fade-up"] {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.6s, transform 0.6s ease;
+}
+[data-aos="netus-fade-up"].aos-animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+[data-aos="netus-fade-down"] {
+    opacity: 0;
+    transform: translateY(-50px);
+    transition: opacity 0.6s, transform 0.6s ease;
+}
+[data-aos="netus-fade-down"].aos-animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+[data-aos="netus-fade-left"] {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: opacity 0.6s, transform 0.6s ease;
+}
+[data-aos="netus-fade-left"].aos-animate {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+[data-aos="netus-fade-right"] {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: opacity 0.6s, transform 0.6s ease;
+}
+[data-aos="netus-fade-right"].aos-animate {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Zoom Animations */
+[data-aos="netus-zoom-in"] {
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 0.6s, transform 0.6s ease;
+}
+[data-aos="netus-zoom-in"].aos-animate {
+    opacity: 1;
+    transform: scale(1);
+}
+
+[data-aos="netus-zoom-out"] {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.6s, transform 0.6s ease;
+}
+[data-aos="netus-zoom-out"].aos-animate {
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+[data-aos="netus-zoom-in-up"] {
+    opacity: 0;
+    transform: scale(0.5) translateY(50px);
+    transition: opacity 0.6s, transform 0.6s ease;
+}
+[data-aos="netus-zoom-in-up"].aos-animate {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+[data-aos="netus-zoom-in-down"] {
+    opacity: 0;
+    transform: scale(0.5) translateY(-50px);
+    transition: opacity 0.6s, transform 0.6s ease;
+}
+[data-aos="netus-zoom-in-down"].aos-animate {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+/* Slide Animations */
+[data-aos="netus-slide-up"] {
+    transform: translateY(100px);
+    transition: transform 0.6s ease;
+}
+[data-aos="netus-slide-up"].aos-animate {
+    transform: translateY(0);
+}
+
+[data-aos="netus-slide-down"] {
+    transform: translateY(-100px);
+    transition: transform 0.6s ease;
+}
+[data-aos="netus-slide-down"].aos-animate {
+    transform: translateY(0);
+}
+
+[data-aos="netus-slide-left"] {
+    transform: translateX(100px);
+    transition: transform 0.6s ease;
+}
+[data-aos="netus-slide-left"].aos-animate {
+    transform: translateX(0);
+}
+
+[data-aos="netus-slide-right"] {
+    transform: translateX(-100px);
+    transition: transform 0.6s ease;
+}
+[data-aos="netus-slide-right"].aos-animate {
+    transform: translateX(0);
+}
+
+/* Flip Animations */
+[data-aos="netus-flip-up"] {
+    transform: perspective(1000px) rotateX(90deg);
+    opacity: 0;
+    transition: opacity 0.6s, transform 0.6s ease;
+}
+[data-aos="netus-flip-up"].aos-animate {
+    transform: perspective(1000px) rotateX(0);
+    opacity: 1;
+}
+
+[data-aos="netus-flip-down"] {
+    transform: perspective(1000px) rotateX(-90deg);
+    opacity: 0;
+    transition: opacity 0.6s, transform 0.6s ease;
+}
+[data-aos="netus-flip-down"].aos-animate {
+    transform: perspective(1000px) rotateX(0);
+    opacity: 1;
+}
+
+[data-aos="netus-flip-left"] {
+    transform: perspective(1000px) rotateY(90deg);
+    opacity: 0;
+    transition: opacity 0.6s, transform 0.6s ease;
+}
+[data-aos="netus-flip-left"].aos-animate {
+    transform: perspective(1000px) rotateY(0);
+    opacity: 1;
+}
+
+[data-aos="netus-flip-right"] {
+    transform: perspective(1000px) rotateY(-90deg);
+    opacity: 0;
+    transition: opacity 0.6s, transform 0.6s ease;
+}
+[data-aos="netus-flip-right"].aos-animate {
+    transform: perspective(1000px) rotateY(0);
+    opacity: 1;
+}

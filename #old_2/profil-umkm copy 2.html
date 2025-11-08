@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Dashboard Admin - BAA LPKIA</title>
+    <meta name="csrf-token" content="token123456789" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/site/logo-favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/core.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/icon-font.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.structure.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.theme.min.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/style.css" />
+
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.11.3/css/dataTables.bootstrap4.min.css" />
+    <link rel="stylesheet" href="/css/netus.css" />
+    <link rel="stylesheet" href="/css/netus_color.css" />
+    <link rel="stylesheet" href="/front/css/costume.css" />
+    <link rel="stylesheet" href="/css/netus_struktur.css" />
+    <link rel="stylesheet" href="/css/netus_spacing.css" />
+    <link rel="stylesheet" href="/css/netus_component.css" />
+    <link rel="stylesheet" href="/css/component/animasi.css" />
+    <link rel="stylesheet" href="/css/component/theme-toggle.css" />
+    <link rel="stylesheet" href="/css/component/mode-setting.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+      .card {
+        background: var(--card-color);
+        border-radius: 12px;
+        box-shadow: none !important;
+        border: 1px solid rgba(var(--netus-success-rgb), 0.5);
+      }
+
+      /* ============================================== */
+      /* == STYLING UNTUK TAB UMKM == */
+      /* ============================================== */
+
+      #umkmMainTabs .nav-link {
+        font-size: 1rem;
+
+        font-weight: 500;
+        color: var(--netus-gray-600);
+      }
+      #umkmMainTabs .nav-link.active {
+        font-weight: 600;
+        color: var(--netus-primary);
+        border-color: transparent transparent var(--netus-gray-300) transparent;
+        border-bottom: 2px solid var(--netus-primary);
+      }
+
+      .nav-pills .nav-link {
+        border-radius: 8px;
+        margin-bottom: 6px;
+        padding: 10px 15px;
+        color: var(--netus-gray-700);
+        font-weight: 500;
+        transition: all 0.2s ease-in-out;
+      }
+
+      .nav-pills .nav-link:hover {
+        background-color: rgba(var(--netus-success-rgb), 0.08);
+        color: var(--netus-success);
+        transform: translateX(3px);
+      }
+
+      .nav-pills .nav-link.active {
+        background-color: var(--netus-success);
+        color: #ffffff;
+        font-weight: 600;
+        box-shadow: 0 4px 12px -2px rgba(var(--netus-success-rgb), 0.4);
+      }
+
+      #v-pills-profilContent,
+      #v-pills-perfomanceContent {
+        padding-left: 24px;
+        border-left: 1px solid var(--netus-gray-200);
+      }
+
+      @media (max-width: 767.98px) {
+        #v-pills-profilContent,
+        #v-pills-perfomanceContent {
+          padding-left: 0;
+          border-left: none;
+          margin-top: 20px;
+        }
+      }
+
+      .tabel-netus {
+        border: none;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid rgba(var(--netus-success-rgb), 0.3);
+        box-shadow: 0 4px 12px rgba(var(--netus-gray-900-rgb), 0.02);
+      }
+
+      .tabel-netus th,
+      .tabel-netus td {
+        border-left: none;
+        border-right: none;
+        padding: 12px 16px;
+        vertical-align: middle;
+        color: var(--netus-gray-800);
+      }
+
+      .tabel-netus tr {
+        border-top: none;
+        border-bottom: 1px solid rgba(var(--netus-success-rgb), 0.15);
+        transition: background-color 0.2s ease-in-out;
+      }
+
+      .tabel-netus tbody tr:last-child {
+        border-bottom: none;
+      }
+
+      .tabel-netus tbody th {
+        background-color: rgba(var(--netus-success-rgb), 0.05);
+        font-weight: 600;
+        color: var(--netus-success);
+        min-width: 180px;
+      }
+
+      .tabel-netus tbody tr:hover {
+        background-color: rgba(var(--netus-success-rgb), 0.08);
+      }
+
+      #persebaranChartContainer,
+      #penjualanChartContainer {
+        min-height: 350px;
+        width: 100%;
+      }
+
+      #persebaranChartContainer {
+        min-height: 350px;
+        width: 100%;
+      }
+
+      .dataTables_wrapper {
+        font-size: 0.9rem;
+      }
+      .dataTables_wrapper .dataTables_filter input {
+        border-radius: 8px;
+        padding: 6px 10px;
+        border: 1px solid var(--netus-gray-300);
+        background-color: var(--card-color);
+        margin-left: 5px;
+      }
+      .dataTables_wrapper .dataTables_length select {
+        border-radius: 8px;
+        padding: 6px 10px;
+        border: 1px solid var(--netus-gray-300);
+        background-color: var(--card-color);
+      }
+      .table.dataTable {
+        border-collapse: collapse !important;
+      }
+      .table.dataTable th,
+      .table.dataTable td {
+        vertical-align: middle;
+      }
+      .table.dataTable thead th {
+        background-color: rgba(var(--netus-success-rgb), 0.05);
+        color: var(--netus-success);
+        font-weight: 600;
+        border-bottom: 2px solid rgba(var(--netus-success-rgb), 0.3);
+      }
+      .table.dataTable.table-striped tbody tr:nth-of-type(odd) {
+        background-color: rgba(var(--netus-success-rgb), 0.02);
+      }
+      .table.dataTable.table-hover tbody tr:hover {
+        background-color: rgba(var(--netus-success-rgb), 0.08);
+      }
+
+      /* ============================================== */
+      /* == GAYA BARU UNTUK FILTER & TABEL == */
+      /* ============================================== */
+      .filter-panel {
+        display: none; /* Sembunyi by default */
+        border-top: 1px solid var(--netus-gray-200);
+        margin-top: 1rem;
+        padding-top: 1rem;
+      }
+      .filter-group {
+        margin-bottom: 1rem;
+      }
+      .filter-group label {
+        font-weight: 600;
+        color: var(--netus-gray-700);
+        margin-bottom: 8px;
+        font-size: 0.85rem;
+      }
+      .form-control-sm,
+      .form-select-sm {
+        border-radius: 8px;
+        padding: 8px 12px;
+        border: 1px solid var(--netus-gray-300);
+        background-color: var(--card-color);
+        font-size: 0.9rem;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .form-control-sm:focus,
+      .form-select-sm:focus {
+        border-color: var(--netus-success);
+        box-shadow: 0 0 0 3px rgba(var(--netus-success-rgb), 0.15);
+        outline: none;
+      }
+      .badge-performa {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .badge-performa-good {
+        background-color: rgba(var(--netus-success-rgb), 0.1);
+        color: var(--netus-success);
+      }
+      .badge-performa-poor {
+        background-color: rgba(var(--netus-danger-rgb), 0.1);
+        color: var(--netus-danger);
+      }
+      .btn-rounded {
+        border-radius: 50%; /* Make it perfectly round */
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+      }
+      /* Sesuaikan gaya tabel utama agar sesuai tema */
+      .table-profiling {
+        border-collapse: collapse !important;
+      }
+      .table-profiling thead th {
+        background-color: rgba(var(--netus-success-rgb), 0.05);
+        color: var(--netus-success);
+        font-weight: 600;
+        border-bottom: 2px solid rgba(var(--netus-success-rgb), 0.3);
+        font-size: 0.9rem;
+        padding: 14px 16px;
+      }
+      .table-profiling tbody td {
+        padding: 12px 16px;
+        vertical-align: middle;
+        color: var(--netus-gray-800);
+        font-size: 0.9rem;
+        border-bottom: none;
+      }
+      .table-profiling tbody tr:nth-of-type(odd) {
+        background-color: rgba(var(--netus-success-rgb), 0.02);
+      }
+      .table-profiling tbody tr:hover {
+        background-color: rgba(var(--netus-success-rgb), 0.08);
+      }
+      .nama-usaha-profiling {
+        font-weight: 600;
+        color: var(--netus-gray-900);
+        margin-bottom: 2px;
+      }
+      .nama-pengusaha-profiling {
+        font-size: 0.85rem;
+        color: var(--netus-gray-600);
+      }
+    </style>
+    <link rel="stylesheet" href="/umkm.css" />
+    <link rel="stylesheet" href="/css/page/dashboard.css" />
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  </head>
+
+  <body class="header-light sidebar-light">
+    <div class="modal fade" id="notificationModal" tabindex="-1" aria-labelledby="notificationModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="alert d-flex align-items-center mb-0" role="alert" id="alertMessage">
+          <span id="alertIcon" class="me-2"></span>
+          <div id="alertText"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header ps-2 pe-6 border-bottom" id="header" style="box-shadow: none">
+      <div class="header-left">
+        <div class="menu-icon">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="notification-icon">
+          <div class="dropdown">
+            <a class="dropdown-toggle no-arrow" href="javascript:;" data-toggle="dropdown">
+              <i class="fas fa-bell"></i>
+              <span class="notification-badge">3</span>
+            </a>
+            <div class="dropdown-menu dropdown-menu-right notification-dropdown bg-netus-">
+              <div class="notification-header">
+                <h6>Notifikasi</h6>
+                <a href="#">Tandai sudah dibaca</a>
+              </div>
+              <div class="dropdown-divider m-0"></div>
+              <div class="notification-list">
+                <a href="#" class="notification-item">
+                  <div class="notification-icon">
+                    <i class="fas fa-info-circle text-primary"></i>
+                  </div>
+                  <div class="notification-content">
+                    <p>Pelatihan baru tersedia</p>
+                    <span>2 jam yang lalu</span>
+                  </div>
+                </a>
+                <div class="dropdown-divider m-0"></div>
+                <a href="#" class="notification-item">
+                  <div class="notification-icon">
+                    <i class="fas fa-check-circle text-success"></i>
+                  </div>
+                  <div class="notification-content">
+                    <p>Pembayaran berhasil</p>
+                    <span>1 hari yang lalu</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="user-info dropdown">
+          <a class="d-flex align-items-center" href="javascript:;" data-toggle="dropdown">
+            <div class="user-details me-2">
+              <div class="user-name">Kinet</div>
+              <div class="user-role">Tim SBM ITB</div>
+            </div>
+            <div class="user-avatar">
+              <img src="https://ui-avatars.com/api/?name=Admin+Sadulur&background=4a6cf7&color=fff" alt="Admin" />
+            </div>
+          </a>
+          <div class="dropdown-menu dropdown-menu-right user-dropdown">
+            <a class="dropdown-item" href="javascript:;" data-toggle="right-sidebar"> <i class="fas fa-user me-2"></i>Pengaturan Tema</a>
+            <a class="dropdown-item" href="pengaturan-profil.html"> <i class="fas fa-cog me-2"></i>Pengaturan</a>
+            <div class="dropdown-divider m-0"></div>
+            <a class="dropdown-item text-danger" href="/"> <i class="fas fa-sign-out-alt me-2"></i>Keluar </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="left-side-bar border-right" id="sidebar">
+      <div class="brand-logo p-3 d-flex align-items-center justify-content-between">
+        <a href="/" class="text-decoration-none fw-bold" style="color: var(--netus-primary); font-size: 1.2rem"> <i class="fas fa-heart me-2"></i>Logo Sadulur </a>
+        <div class="close-sidebar" data-toggle="left-sidebar-close">
+          <i class="fas fa-times"></i>
+        </div>
+      </div>
+      <div class="menu-block customscroll">
+        <div class="sidebar-menu">
+          <ul id="accordion-menu">
+            <li>
+              <a href="dashboard-peneliti.html" class="dropdown-toggle no-arrow">
+                <span class="micon bi bi-grid-fill"></span>
+                <span class="mtext">Dashboard</span>
+              </a>
+            </li>
+
+            <hr class="mt-2 mb-4" style="border-bottom: 1px solid var(--netus-gray-800)" />
+
+            <div class="sidebar-small-cap">DATA & ANALISIS</div>
+
+            <li>
+              <a href="profil-umkm.html" class="dropdown-toggle no-arrow">
+                <span class="micon bi bi-shop"></span>
+                <span class="mtext">Profil UMKM</span>
+              </a>
+            </li>
+
+            <hr class="my-0" style="border-bottom: 1px dashed var(--netus-gray-800)" />
+
+            <li>
+              <a href="persebaran-wilayah.html" class="dropdown-toggle no-arrow">
+                <span class="micon bi bi-geo-alt-fill"></span>
+                <span class="mtext">Persebaran Wilayah</span>
+              </a>
+            </li>
+
+            <hr class="my-0" style="border-bottom: 1px dashed var(--netus-gray-800)" />
+
+            <li>
+              <a href="analisis-besar-usaha.html" class="dropdown-toggle no-arrow">
+                <span class="micon bi bi-bar-chart"></span>
+                <span class="mtext">Analisis Besar Usaha</span>
+              </a>
+            </li>
+
+            <hr class="my-0" style="border-bottom: 1px dashed var(--netus-gray-800)" />
+
+            <li>
+              <a href="analisis-per-sektor.html" class="dropdown-toggle no-arrow">
+                <span class="micon bi bi-pie-chart"></span>
+                <span class="mtext">Analisis Persektor</span>
+              </a>
+            </li>
+
+            <hr class="m-0 mb-4" style="border-bottom: 1px solid var(--netus-gray-800)" />
+
+            <div class="sidebar-small-cap">OPERASIONAL</div>
+
+            <li>
+              <a href="pendampingan-pelatihan.html" class="dropdown-toggle no-arrow">
+                <span class="micon bi bi-chat-dots-fill"></span>
+                <span class="mtext">Pendampingan</span>
+              </a>
+            </li>
+
+            <hr class="my-2" style="border-bottom: 1px solid var(--netus-gray-800)" />
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-sidebar border-left" id="right-sidebar">
+      <div class="sidebar-title">
+        <h3 class="weight-600 font-16 text-blue">
+          <i class="dw dw-settings2 mr-2"></i> Pengaturan Tema
+          <span class="btn-block font-weight-400 font-12 text-light">Sesuaikan tampilan dashboard Anda</span>
+        </h3>
+        <div class="close-sidebar" data-toggle="right-sidebar-close">
+          <i class="icon-copy ion-close-round"></i>
+        </div>
+      </div>
+      <div class="right-sidebar-body customscroll">
+        <div class="right-sidebar-body-content"></div>
+      </div>
+    </div>
+
+    <div class="mobile-menu-overlay"></div>
+
+    <div class="main-container">
+      <div class="page-content-wrapper">
+        <div class="row">
+          <div class="col-md-6 col-xl-3 mb-4">
+            <div class="stat-card card shadow-none">
+              <div class="card-body">
+                <div class="icon-container bg-netus-success-rgb-2 text-netus-success-rgb-10">
+                  <i class="fas fa-store"></i>
+                </div>
+                <div class="stat-content">
+                  <h3 class="stat-value">124</h3>
+                  <p class="stat-label">Total UMKM Dampingan</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3 mb-4">
+            <div class="stat-card card shadow-none">
+              <div class="card-body shadow-none">
+                <div class="icon-container bg-netus-success-rgb-2 text-netus-success-rgb-10">
+                  <i class="fas fa-wallet"></i>
+                </div>
+                <div class="stat-content">
+                  <h3 class="stat-value">Rp 12 M</h3>
+                  <p class="stat-label">Total Omzet Tahunan</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3 mb-4">
+            <div class="stat-card card">
+              <div class="card-body">
+                <div class="icon-container bg-netus-success-rgb-2 text-netus-success-rgb-10">
+                  <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-content">
+                  <h3 class="stat-value">450</h3>
+                  <p class="stat-label">Total Karyawan</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3 mb-4">
+            <div class="stat-card card">
+              <div class="card-body">
+                <div class="icon-container bg-netus-success-rgb-2 text-netus-success-rgb-10">
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="stat-content">
+                  <h3 class="stat-value">6</h3>
+                  <p class="stat-label">Kecamatan Terjangkau</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card p-2 pt-4" style="margin-bottom: 20px">
+          <div class="card-body">
+            <div class="my-3">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="search-box flex-grow-1">
+                  <i class="fas fa-search search-icon"></i>
+                  <input type="text" id="filterSearch" placeholder="Cari Nama Usaha, Pengusaha..." />
+                </div>
+                <button class="btn btn-outline-success ms-2" id="toggleFilterButton"><i class="fas fa-filter"></i> Filter</button>
+                <button class="btn btn-outline-danger ms-2" id="clearFilterButton"><i class="fas fa-times"></i> Clear</button>
+              </div>
+
+              <div class="filter-panel" id="filterPanel">
+                <div class="row">
+                  <div class="col-md-3">
+                    <div class="filter-group">
+                      <label for="filterKategori">Kategori Usaha</label>
+                      <select id="filterKategori" class="form-select form-select-sm">
+                        <option value="">Semua Kategori</option>
+                        <option value="Makanan">Makanan</option>
+                        <option value="Minuman">Minuman</option>
+                        <option value="Fashion">Fashion</option>
+                        <option value="Craft">Craft</option>
+                        <option value="Jasa">Jasa</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="col-md-3">
+                    <div class="filter-group">
+                      <label for="filterPerforma">Performa</label>
+                      <select id="filterPerforma" class="form-select form-select-sm">
+                        <option value="">Semua Performa</option>
+                        <option value="Good">Good</option>
+                        <option value="Poor">Poor</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="filter-group">
+                      <label>Omzet /Tahun (Rp)</label>
+                      <div class="d-flex align-items-center">
+                        <input type="number" id="filterPendapatanMin" placeholder="Min" class="form-control form-control-sm me-2" />
+                        <span>-</span>
+                        <input type="number" id="filterPendapatanMax" placeholder="Max" class="form-control form-control-sm ms-2" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-12 text-end">
+                    <button class="btn btn-success" id="applyFilterButton"><i class="fas fa-check me-1"></i> Terapkan Filter</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-responsive border-0 rounded-2">
+              <table class="table table-profiling align-middle p-4 mb-0">
+                <thead class="border-bottom border-0">
+                  <tr class="border-bottom">
+                    <th scope="col" class="border-0" style="width: 3%">No.</th>
+                    <th scope="col" class="border-0" style="width: 25%">Usaha (Pengusaha)</th>
+                    <th scope="col" class="border-0" style="width: 15%">Kategori</th>
+                    <th scope="col" class="border-0" style="width: 20%">Omzet (Tahun Ini)</th>
+                    <th scope="col" class="border-0" style="width: 12%">Tenaga Kerja</th>
+                    <th scope="col" class="border-0 text-center" style="width: 15%">Performa</th>
+                    <th scope="col" class="border-0 text-center" style="width: 10%">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="umkmTableBody">
+                  <tr>
+                    <td colspan="7" class="text-center p-5"><i class="fas fa-spinner fa-spin me-2"></i> Memuat data...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="d-sm-flex justify-content-sm-between align-items-sm-center mt-3">
+              <div>
+                <p class="mb-0 text-center text-sm-start">Showing 1 to 5 of 33 entries</p>
+              </div>
+
+              <nav class="d-flex justify-content-center mb-0" aria-label="navigation">
+                <ul class="pagination pagination-sm pagination-primary-soft d-inline-block d-md-flex rounded mb-0">
+                  <li class="page-item mb-0 disabled">
+                    <a class="page-link" href="#" tabindex="-1">
+                      <i class="fa fa-angle-left"></i>
+                    </a>
+                  </li>
+
+                  <li class="page-item mb-0 active">
+                    <a class="page-link" href="#">1</a>
+                  </li>
+                  <li class="page-item mb-0">
+                    <a class="page-link" href="#">2</a>
+                  </li>
+                  <li class="page-item mb-0"><span class="page-link">...</span></li>
+                  <li class="page-item mb-0">
+                    <a class="page-link" href="#">7</a>
+                  </li>
+
+                  <li class="page-item mb-0">
+                    <a class="page-link" href="#">
+                      <i class="fa fa-angle-right"></i>
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 20px">
+          <div class="card-body">
+            <ul class="nav nav-tabs" id="umkmMainTabs" role="tablist">
+              <li class="nav-item">
+                <a class="nav-link active" id="profil-umkm-tab" data-toggle="tab" href="#profil-umkm-pane" role="tab" aria-controls="profil-umkm-pane" aria-selected="true"> <i class="fas fa-user-tie me-2"></i>Profil UMKM </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" id="perfomance-umkm-tab" data-toggle="tab" href="#perfomance-umkm-pane" role="tab" aria-controls="perfomance-umkm-pane" aria-selected="false"> <i class="fas fa-chart-line me-2"></i>Perfomance UMKM </a>
+              </li>
+            </ul>
+
+            <div class="tab-content pt-3" id="umkmMainTabsContent">
+              <div class="tab-pane fade show active" id="profil-umkm-pane" role="tabpanel" aria-labelledby="profil-umkm-tab">
+                <div class="row">
+                  <div class="col-md-3">
+                    <div class="nav flex-column nav-pills" id="v-pills-profil" role="tablist" aria-orientation="vertical">
+                      <a class="nav-link active" id="v-pills-profil-pemilik-tab" data-toggle="pill" href="#v-pills-profil-pemilik" role="tab" aria-controls="v-pills-profil-pemilik" aria-selected="true">Profil Pemilik</a>
+                      <a class="nav-link" id="v-pills-persebaran-tab" data-toggle="pill" href="#v-pills-persebaran" role="tab" aria-controls="v-pills-persebaran" aria-selected="false">Persebaran Wilayah</a>
+                      <a class="nav-link" id="v-pills-besar-usaha-tab" data-toggle="pill" href="#v-pills-besar-usaha" role="tab" aria-controls="v-pills-besar-usaha" aria-selected="false">Analisis Besar Usaha</a>
+                      <a class="nav-link" id="v-pills-sektor-tab" data-toggle="pill" href="#v-pills-sektor" role="tab" aria-controls="v-pills-sektor" aria-selected="false">Analisis Per Sektor</a>
+                    </div>
+                  </div>
+
+                  <div class="col-md-9">
+                    <div class="tab-content" id="v-pills-profilContent">
+                      <div class="tab-pane fade show active" id="v-pills-profil-pemilik" role="tabpanel" aria-labelledby="v-pills-profil-pemilik-tab">
+                        <h5>Data: Profil Pemilik</h5>
+                        <p>Data demografis semua pemilik usaha.</p>
+                        <hr style="border-bottom: 1px solid var(--netus-gray-800)" />
+                        <div class="table-responsive">
+                          <table id="tabelProfilPemilik" class="table table-hover table-striped" style="width: 100%">
+                            <thead>
+                              <tr>
+                                <th>Nama Usaha</th>
+                                <th>Nama Pengusaha</th>
+                                <th>Jenis Kelamin</th>
+                                <th>Umur</th>
+                                <th>Pendidikan</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>Kopi Aroma Bandung</td>
+                                <td>Budi Santoso</td>
+                                <td>Laki-laki</td>
+                                <td>34</td>
+                                <td>S1 - Manajemen</td>
+                              </tr>
+                              <tr>
+                                <td>Cireng Rina</td>
+                                <td>Rina Melati</td>
+                                <td>Perempuan</td>
+                                <td>42</td>
+                                <td>SMA</td>
+                              </tr>
+                              <tr>
+                                <td>Workshop Jaya</td>
+                                <td>Agus Setiawan</td>
+                                <td>Laki-laki</td>
+                                <td>29</td>
+                                <td>SMK - Mesin</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+
+                      <div class="tab-pane fade" id="v-pills-persebaran" role="tabpanel" aria-labelledby="v-pills-persebaran-tab">
+                        <h5>Data: Persebaran Wilayah</h5>
+                        <p>Alamat dan persebaran UMKM.</p>
+                        <hr style="border-bottom: 1px solid var(--netus-gray-800)" />
+                        <div class="mt-3 mb-4">
+                          <div id="persebaranChartContainer"></div>
+                        </div>
+                        <hr style="border-bottom: 1px solid var(--netus-gray-800)" />
+                        <div class="table-responsive">
+                          <table id="tabelPersebaran" class="table table-hover table-striped" style="width: 100%">
+                            <thead>
+                              <tr>
+                                <th>Nama Usaha</th>
+                                <th>Alamat</th>
+                                <th>Kelurahan</th>
+                                <th>Kecamatan</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>Kopi Aroma Bandung</td>
+                                <td>Jl. Cihampelas No. 123</td>
+                                <td>Cipaganti</td>
+                                <td>Coblong</td>
+                              </tr>
+                              <tr>
+                                <td>Cireng Rina</td>
+                                <td>Jl. Buah Batu No. 45</td>
+                                <td>Turangga</td>
+                                <td>Batununggal</td>
+                              </tr>
+                              <tr>
+                                <td>Workshop Jaya</td>
+                                <td>Jl. Soekarno Hatta No. 500</td>
+                                <td>Cijagra</td>
+                                <td>Regol</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+
+                      <div class="tab-pane fade" id="v-pills-besar-usaha" role="tabpanel" aria-labelledby="v-pills-besar-usaha-tab">
+                        <h5>Data: Analisis Besar Usaha</h5>
+                        <p>Data finansial dan ketenagakerjaan.</p>
+                        <h5 class="card-title fw-bold mb-4">Analisis Performa Berdasarkan Klasifikasi</h5>
+                        <div class="row">
+                          <!-- UMKM Mikro -->
+                          <div class="col-md-4 mb-4">
+                            <div class="performance-card card p-4 h-100">
+                              <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                  <h6 class="fw-bold mb-1">UMKM Mikro</h6>
+                                  <p class="text-sm text-secondary mb-0">&lt; Rp 300jt</p>
+                                </div>
+                                <span class="classification-badge classification-micro">Mikro</span>
+                              </div>
+                              <div class="mb-3">
+                                <h3 class="fw-bold text-primary" id="mikroCount">2,840</h3>
+                                <p class="text-sm text-secondary" id="mikroPercentage">74.7% dari total</p>
+                              </div>
+                              <div class="mb-3">
+                                <p class="text-sm fw-semibold mb-1">Rata-rata Omzet</p>
+                                <h5 class="fw-bold" id="mikroAvgOmzet">Rp 185jt</h5>
+                              </div>
+                              <div class="mb-3">
+                                <p class="text-sm fw-semibold mb-1">Tren Pertumbuhan</p>
+                                <div class="trend-indicator growth-positive">
+                                  <i class="fas fa-arrow-up"></i>
+                                  <span id="mikroGrowth">+5.2%</span>
+                                </div>
+                              </div>
+                              <div class="progress-bar-container mt-2" style="background-color: #e5e7eb">
+                                <div class="progress-bar" id="mikroProgress" style="width: 74.7%; background-color: #3b82f6"></div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- UMKM Kecil -->
+                          <div class="col-md-4 mb-4">
+                            <div class="performance-card card p-4 h-100">
+                              <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                  <h6 class="fw-bold mb-1">UMKM Kecil</h6>
+                                  <p class="text-sm text-secondary mb-0">Rp 300jt - Rp 2.5M</p>
+                                </div>
+                                <span class="classification-badge classification-kecil">Kecil</span>
+                              </div>
+                              <div class="mb-3">
+                                <h3 class="fw-bold text-warning" id="kecilCount">760</h3>
+                                <p class="text-sm text-secondary" id="kecilPercentage">20% dari total</p>
+                              </div>
+                              <div class="mb-3">
+                                <p class="text-sm fw-semibold mb-1">Rata-rata Omzet</p>
+                                <h5 class="fw-bold" id="kecilAvgOmzet">Rp 1.2M</h5>
+                              </div>
+                              <div class="mb-3">
+                                <p class="text-sm fw-semibold mb-1">Tren Pertumbuhan</p>
+                                <div class="trend-indicator growth-positive">
+                                  <i class="fas fa-arrow-up"></i>
+                                  <span id="kecilGrowth">+12.8%</span>
+                                </div>
+                              </div>
+                              <div class="progress-bar-container mt-2" style="background-color: #e5e7eb">
+                                <div class="progress-bar" id="kecilProgress" style="width: 20%; background-color: #f59e0b"></div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- UMKM Menengah -->
+                          <div class="col-md-4 mb-4">
+                            <div class="performance-card card p-4 h-100">
+                              <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                  <h6 class="fw-bold mb-1">UMKM Menengah</h6>
+                                  <p class="text-sm text-secondary mb-0">Rp 2.5M - Rp 50M</p>
+                                </div>
+                                <span class="classification-badge classification-menengah">Menengah</span>
+                              </div>
+                              <div class="mb-3">
+                                <h3 class="fw-bold text-success" id="menengahCount">200</h3>
+                                <p class="text-sm text-secondary" id="menengahPercentage">5.3% dari total</p>
+                              </div>
+                              <div class="mb-3">
+                                <p class="text-sm fw-semibold mb-1">Rata-rata Omzet</p>
+                                <h5 class="fw-bold" id="menengahAvgOmzet">Rp 8.5M</h5>
+                              </div>
+                              <div class="mb-3">
+                                <p class="text-sm fw-semibold mb-1">Tren Pertumbuhan</p>
+                                <div class="trend-indicator growth-positive">
+                                  <i class="fas fa-arrow-up"></i>
+                                  <span id="menengahGrowth">+15.4%</span>
+                                </div>
+                              </div>
+                              <div class="progress-bar-container mt-2" style="background-color: #e5e7eb">
+                                <div class="progress-bar" id="menengahProgress" style="width: 5.3%; background-color: #22c55e"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="table-responsive">
+                          <table id="tabelBesarUsaha" class="table table-hover table-striped" style="width: 100%">
+                            <thead>
+                              <tr>
+                                <th>Nama Usaha</th>
+                                <th>Omzet (Thn Ini)</th>
+                                <th>Asset (Thn Ini)</th>
+                                <th>Karyawan Tetap</th>
+                                <th>Karyawan Tdk Tetap</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>Kopi Aroma Bandung</td>
+                                <td>Rp 350.000.000</td>
+                                <td>Rp 150.000.000</td>
+                                <td>5</td>
+                                <td>1</td>
+                              </tr>
+                              <tr>
+                                <td>Cireng Rina</td>
+                                <td>Rp 120.000.000</td>
+                                <td>Rp 40.000.000</td>
+                                <td>2</td>
+                                <td>3</td>
+                              </tr>
+                              <tr>
+                                <td>Workshop Jaya</td>
+                                <td>Rp 800.000.000</td>
+                                <td>Rp 450.000.000</td>
+                                <td>8</td>
+                                <td>0</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+
+                      <div class="tab-pane fade" id="v-pills-sektor" role="tabpanel" aria-labelledby="v-pills-sektor-tab">
+                        <h5>Data: Analisis Per Sektor</h5>
+                        <p>Informasi mengenai sektor dan jenis usaha.</p>
+                        <div class="row">
+                          <!-- Sektor Kuliner -->
+                          <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="sector-card card p-4 h-100">
+                              <div class="sector-icon bg-warning text-white">
+                                <i class="fas fa-utensils"></i>
+                              </div>
+                              <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                  <h6 class="fw-bold mb-1">Kuliner</h6>
+                                  <p class="text-sm text-secondary mb-0">Makanan & Minuman</p>
+                                </div>
+                                <span class="sector-badge sector-kuliner">40%</span>
+                              </div>
+                              <div class="mb-3">
+                                <h3 class="fw-bold">1,520</h3>
+                                <p class="text-sm text-secondary">UMKM Terdaftar</p>
+                              </div>
+                              <div class="mb-3">
+                                <p class="text-sm fw-semibold mb-1">Rata-rata Omzet</p>
+                                <h5 class="fw-bold">Rp 8.5M</h5>
+                              </div>
+                              <div class="mb-3">
+                                <p class="text-sm fw-semibold mb-1">Tren Pertumbuhan</p>
+                                <div class="trend-indicator growth-positive">
+                                  <i class="fas fa-arrow-up"></i>
+                                  <span>+12.3%</span>
+                                </div>
+                              </div>
+                              <div class="progress-bar-container mt-2" style="background-color: #e5e7eb">
+                                <div class="progress-bar" style="width: 40%; background-color: #f59e0b"></div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- Sektor Fashion -->
+                          <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="sector-card card p-4 h-100">
+                              <div class="sector-icon bg-primary text-white">
+                                <i class="fas fa-tshirt"></i>
+                              </div>
+                              <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                  <h6 class="fw-bold mb-1">Fashion</h6>
+                                  <p class="text-sm text-secondary mb-0">Pakaian & Aksesoris</p>
+                                </div>
+                                <span class="sector-badge sector-fashion">24%</span>
+                              </div>
+                              <div class="mb-3">
+                                <h3 class="fw-bold">912</h3>
+                                <p class="text-sm text-secondary">UMKM Terdaftar</p>
+                              </div>
+                              <div class="mb-3">
+                                <p class="text-sm fw-semibold mb-1">Rata-rata Omzet</p>
+                                <h5 class="fw-bold">Rp 18.2M</h5>
+                              </div>
+                              <div class="mb-3">
+                                <p class="text-sm fw-semibold mb-1">Tren Pertumbuhan</p>
+                                <div class="trend-indicator growth-positive">
+                                  <i class="fas fa-arrow-up"></i>
+                                  <span>+15.8%</span>
+                                </div>
+                              </div>
+                              <div class="progress-bar-container mt-2" style="background-color: #e5e7eb">
+                                <div class="progress-bar" style="width: 24%; background-color: #3b82f6"></div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- Sektor Kerajinan -->
+                          <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="sector-card card p-4 h-100">
+                              <div class="sector-icon bg-success text-white">
+                                <i class="fas fa-hammer"></i>
+                              </div>
+                              <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                  <h6 class="fw-bold mb-1">Kerajinan</h6>
+                                  <p class="text-sm text-secondary mb-0">Handicraft & Seni</p>
+                                </div>
+                                <span class="sector-badge sector-kerajinan">16%</span>
+                              </div>
+                              <div class="mb-3">
+                                <h3 class="fw-bold">608</h3>
+                                <p class="text-sm text-secondary">UMKM Terdaftar</p>
+                              </div>
+                              <div class="mb-3">
+                                <p class="text-sm fw-semibold mb-1">Rata-rata Omzet</p>
+                                <h5 class="fw-bold">Rp 6.8M</h5>
+                              </div>
+                              <div class="mb-3">
+                                <p class="text-sm fw-semibold mb-1">Tren Pertumbuhan</p>
+                                <div class="trend-indicator growth-positive">
+                                  <i class="fas fa-arrow-up"></i>
+                                  <span>+18.5%</span>
+                                </div>
+                              </div>
+                              <div class="progress-bar-container mt-2" style="background-color: #e5e7eb">
+                                <div class="progress-bar" style="width: 16%; background-color: #22c55e"></div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- Sektor Furniture -->
+                          <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="sector-card card p-4 h-100">
+                              <div class="sector-icon bg-purple text-white">
+                                <i class="fas fa-couch"></i>
+                              </div>
+                              <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                  <h6 class="fw-bold mb-1">Furniture</h6>
+                                  <p class="text-sm text-secondary mb-0">Mebel & Dekorasi</p>
+                                </div>
+                                <span class="sector-badge sector-furniture">10%</span>
+                              </div>
+                              <div class="mb-3">
+                                <h3 class="fw-bold">380</h3>
+                                <p class="text-sm text-secondary">UMKM Terdaftar</p>
+                              </div>
+                              <div class="mb-3">
+                                <p class="text-sm fw-semibold mb-1">Rata-rata Omzet</p>
+                                <h5 class="fw-bold">Rp 12.5M</h5>
+                              </div>
+                              <div class="mb-3">
+                                <p class="text-sm fw-semibold mb-1">Tren Pertumbuhan</p>
+                                <div class="trend-indicator growth-positive">
+                                  <i class="fas fa-arrow-up"></i>
+                                  <span>+9.2%</span>
+                                </div>
+                              </div>
+                              <div class="progress-bar-container mt-2" style="background-color: #e5e7eb">
+                                <div class="progress-bar" style="width: 10%; background-color: #8b5cf6"></div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- Sektor Pertanian -->
+                          <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="sector-card card p-4 h-100">
+                              <div class="sector-icon bg-orange text-white">
+                                <i class="fas fa-seedling"></i>
+                              </div>
+                              <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                  <h6 class="fw-bold mb-1">Pertanian</h6>
+                                  <p class="text-sm text-secondary mb-0">Hasil Tani & Olahan</p>
+                                </div>
+                                <span class="sector-badge sector-pertanian">6%</span>
+                              </div>
+                              <div class="mb-3">
+                                <h3 class="fw-bold">228</h3>
+                                <p class="text-sm text-secondary">UMKM Terdaftar</p>
+                              </div>
+                              <div class="mb-3">
+                                <p class="text-sm fw-semibold mb-1">Rata-rata Omzet</p>
+                                <h5 class="fw-bold">Rp 4.2M</h5>
+                              </div>
+                              <div class="mb-3">
+                                <p class="text-sm fw-semibold mb-1">Tren Pertumbuhan</p>
+                                <div class="trend-indicator growth-positive">
+                                  <i class="fas fa-arrow-up"></i>
+                                  <span>+7.1%</span>
+                                </div>
+                              </div>
+                              <div class="progress-bar-container mt-2" style="background-color: #e5e7eb">
+                                <div class="progress-bar" style="width: 6%; background-color: #f97316"></div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- Sektor Kesehatan -->
+                          <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="sector-card card p-4 h-100">
+                              <div class="sector-icon bg-pink text-white">
+                                <i class="fas fa-heartbeat"></i>
+                              </div>
+                              <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                  <h6 class="fw-bold mb-1">Kesehatan</h6>
+                                  <p class="text-sm text-secondary mb-0">Produk & Layanan Kesehatan</p>
+                                </div>
+                                <span class="sector-badge sector-kesehatan">4%</span>
+                              </div>
+                              <div class="mb-3">
+                                <h3 class="fw-bold">152</h3>
+                                <p class="text-sm text-secondary">UMKM Terdaftar</p>
+                              </div>
+                              <div class="mb-3">
+                                <p class="text-sm fw-semibold mb-1">Rata-rata Omzet</p>
+                                <h5 class="fw-bold">Rp 9.8M</h5>
+                              </div>
+                              <div class="mb-3">
+                                <p class="text-sm fw-semibold mb-1">Tren Pertumbuhan</p>
+                                <div class="trend-indicator growth-positive">
+                                  <i class="fas fa-arrow-up"></i>
+                                  <span>+14.6%</span>
+                                </div>
+                              </div>
+                              <div class="progress-bar-container mt-2" style="background-color: #e5e7eb">
+                                <div class="progress-bar" style="width: 4%; background-color: #ec4899"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="table-responsive">
+                          <table id="tabelSektor" class="table table-hover table-striped" style="width: 100%">
+                            <thead>
+                              <tr>
+                                <th>Nama Usaha</th>
+                                <th>Kategori Usaha</th>
+                                <th>Jenis Usaha</th>
+                                <th>Bentuk Usaha</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>Kopi Aroma Bandung</td>
+                                <td>Minuman</td>
+                                <td>Produksi</td>
+                                <td>Perseorangan</td>
+                              </tr>
+                              <tr>
+                                <td>Cireng Rina</td>
+                                <td>Makanan</td>
+                                <td>Produksi</td>
+                                <td>Perseorangan</td>
+                              </tr>
+                              <tr>
+                                <td>Workshop Jaya</td>
+                                <td>Jasa</td>
+                                <td>Jasa</td>
+                                <td>CV</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="perfomance-umkm-pane" role="tabpanel" aria-labelledby="perfomance-umkm-tab">
+                <div class="row">
+                  <div class="col-md-3">
+                    <div class="nav flex-column nav-pills" id="v-pills-perfomance" role="tablist" aria-orientation="vertical">
+                      <a class="nav-link active" id="v-pills-marketing-tab" data-toggle="pill" href="#v-pills-marketing" role="tab" aria-controls="v-pills-marketing" aria-selected="true">Marketing</a>
+                      <a class="nav-link" id="v-pills-finance-tab" data-toggle="pill" href="#v-pills-finance" role="tab" aria-controls="v-pills-finance" aria-selected="false">Finance</a>
+                      <a class="nav-link" id="v-pills-operational-tab" data-toggle="pill" href="#v-pills-operational" role="tab" aria-controls="v-pills-operational" aria-selected="false">Operational</a>
+                    </div>
+                  </div>
+
+                  <div class="col-md-9">
+                    <div class="tab-content" id="v-pills-perfomanceContent">
+                      <div class="tab-pane fade show active" id="v-pills-marketing" role="tabpanel" aria-labelledby="v-pills-marketing-tab">
+                        <h5>Data: Perfoma Marketing</h5>
+                        <p>Metode dan jangkauan pemasaran UMKM.</p>
+                        <div class="table-responsive">
+                          <table id="tabelMarketing" class="table table-hover table-striped" style="width: 100%">
+                            <thead>
+                              <tr>
+                                <th>Nama Usaha</th>
+                                <th>Metode Online</th>
+                                <th>% Penjualan</th>
+                                <th>Wilayah</th>
+                                <th>Kesiapan Ekspor</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>Kopi Aroma Bandung</td>
+                                <td>IG, Shopee, Tokopedia</td>
+                                <td>Online (70%)</td>
+                                <td>Dalam Negeri</td>
+                                <td>Belum Siap</td>
+                              </tr>
+                              <tr>
+                                <td>Cireng Rina</td>
+                                <td>Facebook, WA</td>
+                                <td>Offline (90%)</td>
+                                <td>Dalam Negeri</td>
+                                T
+                                <td>Belum Siap</td>
+                              </tr>
+                              <tr>
+                                <td>Workshop Jaya</td>
+                                <td>Website</td>
+                                <td>Offline (100%)</td>
+                                <td>Dalam Negeri</td>
+                                <td>Belum Siap</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+
+                      <div class="tab-pane fade" id="v-pills-finance" role="tabpanel" aria-labelledby="v-pills-finance-tab">
+                        <h5>Data: Perfoma Finance</h5>
+                        <p>Permodalan dan akses pembiayaan UMKM.</p>
+                        <div class="table-responsive">
+                          <table id="tabelFinance" class="table table-hover table-striped" style="width: 100%">
+                            <thead>
+                              <tr>
+                                <th>Nama Usaha</th>
+                                <th>Modal Sendiri</th>
+                                <th>Modal Luar</th>
+                                <th>Akses Pembiayaan</th>
+                                <th>Nasabah Bank</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>Kopi Aroma Bandung</td>
+                                <td>Rp 50.000.000</td>
+                                <td>Rp 25.000.000</td>
+                                <td>Bank</td>
+                                <td>Mandiri</td>
+                              </tr>
+                              <tr>
+                                <td>Cireng Rina</td>
+                                <td>Rp 10.000.000</td>
+                                <td>Rp 0</td>
+                                <td>-</td>
+                                <td>-</td>
+                              </tr>
+                              <tr>
+                                <td>Workshop Jaya</td>
+                                <td>Rp 200.000.000</td>
+                                <td>Rp 50.000.000</td>
+                                <td>Bank</td>
+                                <td>BCA</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+
+                      <div class="tab-pane fade" id="v-pills-operational" role="tabpanel" aria-labelledby="v-pills-operational-tab">
+                        <h5>Data: Perfoma Operational</h5>
+                        <p>Kapasitas produksi dan legalitas.</p>
+                        <div class="table-responsive">
+                          <table id="tabelOperational" class="table table-hover table-striped" style="width: 100%">
+                            <thead>
+                              <tr>
+                                <th>Nama Usaha</th>
+                                <th>NIB</th>
+                                <th>Kapasitas Prod.</th>
+                                <th>BPJS</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>Kopi Aroma Bandung</td>
+                                <td>123456789</td>
+                                <td>500 Pack / Bulan</td>
+                                <td>Ada</td>
+                              </tr>
+                              <tr>
+                                <td>Cireng Rina</td>
+                                <td>987654321</td>
+                                <td>1000 Pcs / Hari</td>
+                                <td>Tidak Ada</td>
+                              </tr>
+                              <tr>
+                                G
+                                <td>Workshop Jaya</td>
+                                <td>456789123</td>
+                                <td>-</td>
+                                <td>Ada</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Data contoh baru yang sesuai dengan tabel profiling
+      const umkmData = [
+        {
+          id: 1,
+          namaPengusaha: "Ahmad Santoso",
+          namaUsaha: "Toko Roti Sari Rasa",
+          kategoriUsaha: "Makanan",
+          omzetTahunIni: 250000000,
+          tenagaKerja: 5,
+          performa: "Good",
+          jenisUsaha: "Produksi",
+          wilayahPemasaran: "Lokal",
+        },
+        {
+          id: 2,
+          namaPengusaha: "Maria Sari",
+          namaUsaha: "Butik Fashion Cantik",
+          kategoriUsaha: "Fashion",
+          omzetTahunIni: 780000000,
+          tenagaKerja: 12,
+          performa: "Good",
+          jenisUsaha: "Reseller",
+          wilayahPemasaran: "Nasional",
+        },
+        {
+          id: 3,
+          namaPengusaha: "Budi Pratama",
+          namaUsaha: "Bengkel Motor Sejahtera",
+          kategoriUsaha: "Jasa",
+          omzetTahunIni: 150000000,
+          tenagaKerja: 3,
+          performa: "Poor",
+          jenisUsaha: "Jasa",
+          wilayahPemasaran: "Lokal",
+        },
+        {
+          id: 4,
+          namaPengusaha: "Siti Rahma",
+          namaUsaha: "Kafe Nusantara",
+          kategoriUsaha: "Minuman",
+          omzetTahunIni: 400000000,
+          tenagaKerja: 8,
+          performa: "Good",
+          jenisUsaha: "Produksi",
+          wilayahPemasaran: "Lokal",
+        },
+        {
+          id: 5,
+          namaPengusaha: "Rina Wijaya",
+          namaUsaha: "Toko Kerajinan Handmade",
+          kategoriUsaha: "Craft",
+          omzetTahunIni: 85000000,
+          tenagaKerja: 2,
+          performa: "Poor",
+          jenisUsaha: "Produksi",
+          wilayahPemasaran: "Nasional",
+        },
+        {
+          id: 6,
+          namaPengusaha: "Agus Setiawan",
+          namaUsaha: "Jasa Logistik Express",
+          kategoriUsaha: "Jasa",
+          omzetTahunIni: 1200000000,
+          tenagaKerja: 20,
+          performa: "Good",
+          jenisUsaha: "Jasa",
+          wilayahPemasaran: "Nasional",
+        },
+      ];
+
+      // Fungsi untuk format Angka ke Rupiah
+      function formatRupiah(angka) {
+        return new Intl.NumberFormat("id-ID", {
+          style: "currency",
+          currency: "IDR",
+          minimumFractionDigits: 0,
+        }).format(angka);
+      }
+
+      // Fungsi untuk Render Tabel
+      function renderTable(data) {
+        const tableBody = document.getElementById("umkmTableBody");
+        if (!tableBody) return;
+
+        if (data.length === 0) {
+          tableBody.innerHTML = `
+            <tr>
+              <td colspan="7" class="text-center p-5">
+                <i class="fas fa-search me-2"></i>
+                Data tidak ditemukan. Coba ubah filter Anda.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        let html = "";
+        data.forEach((item, index) => {
+          const performaBadge = item.performa === "Good" ? `<span class="badge-performa badge-performa-good">Good</span>` : `<span class="badge-performa badge-performa-poor">Poor</span>`;
+
+          html += `
+            <tr>
+              <td>${index + 1}</td>
+              <td>
+                <div class="nama-usaha-profiling">${item.namaUsaha}</div>
+                <div class="nama-pengusaha-profiling">${item.namaPengusaha}</div>
+              </td>
+              <td>${item.kategoriUsaha}</td>
+              <td>${formatRupiah(item.omzetTahunIni)}</td>
+              <td>${item.tenagaKerja} Orang</td>
+              <td class="text-center">${performaBadge}</td>
+            <td class="d-flex justify-content-center">
+    <a href="detail-umkm.html?id=${item.id}" class="btn btn-sm btn-outline-success btn-rounded" title="Lihat Detail">
+        <i class="fas fa-eye"></i>
+    </a>
+    
+    <a href="pendampingan-pelatihan.html?id=${item.id}" class="btn btn-sm btn-outline-info btn-rounded ml-1" title="Pendampingan">
+        <i class="fas fa-hands-helping"></i> </a>
+</td>
+            </tr>
+          `;
+        });
+        tableBody.innerHTML = html;
+      }
+
+      // Fungsi untuk Terapkan Filter (Sudah Diperbarui)
+      function applyFilters() {
+        const search = document.getElementById("filterSearch").value.toLowerCase();
+        const kategori = document.getElementById("filterKategori").value;
+        // DIUBAH: Mengambil nilai dari filterPerforma
+        const performa = document.getElementById("filterPerforma").value;
+        const wilayah = document.getElementById("filterWilayah").value;
+        const minPendapatan = parseFloat(document.getElementById("filterPendapatanMin").value) || 0;
+        const maxPendapatan = parseFloat(document.getElementById("filterPendapatanMax").value) || Infinity;
+
+        const filteredData = umkmData.filter((item) => {
+          const matchesSearch = item.namaUsaha.toLowerCase().includes(search) || item.namaPengusaha.toLowerCase().includes(search);
+          const matchesKategori = !kategori || item.kategoriUsaha === kategori;
+          // DIUBAH: Mencocokkan dengan data 'performa'
+          const matchesPerforma = !performa || item.performa === performa;
+          const matchesWilayah = !wilayah || item.wilayahPemasaran === wilayah;
+          const matchesPendapatan = item.omzetTahunIni >= minPendapatan && item.omzetTahunIni <= maxPendapatan;
+
+          return (
+            matchesSearch &&
+            matchesKategori &&
+            matchesPerforma && // DIUBAH
+            matchesWilayah &&
+            matchesPendapatan
+          );
+        });
+
+        renderTable(filteredData);
+      }
+
+      // Fungsi untuk Clear Filter (Sudah Diperbarui)
+      function clearFilters() {
+        document.getElementById("filterSearch").value = "";
+        document.getElementById("filterKategori").value = "";
+        // DIUBAH: Membersihkan filterPerforma
+        document.getElementById("filterPerforma").value = "";
+        document.getElementById("filterWilayah").value = "";
+        document.getElementById("filterPendapatanMin").value = "";
+        document.getElementById("filterPendapatanMax").value = "";
+        renderTable(umkmData); // Tampilkan semua data lagi
+      }
+      // Event Listeners
+      document.addEventListener("DOMContentLoaded", function () {
+        // Tampilkan filter
+        document.getElementById("toggleFilterButton").addEventListener("click", function () {
+          const filterPanel = document.getElementById("filterPanel");
+          if (filterPanel.style.display === "block") {
+            filterPanel.style.display = "none";
+            this.classList.remove("active");
+          } else {
+            filterPanel.style.display = "block";
+            this.classList.add("active");
+          }
+        });
+
+        // Tombol Terapkan Filter
+        document.getElementById("applyFilterButton").addEventListener("click", applyFilters);
+
+        // Tombol Clear Filter
+        document.getElementById("clearFilterButton").addEventListener("click", clearFilters);
+
+        // Filter saat mengetik di search bar
+        document.getElementById("filterSearch").addEventListener("keyup", applyFilters);
+
+        // Render tabel saat awal load
+        renderTable(umkmData);
+      });
+    </script>
+
+    <script src="/back/vendors/scripts/core.js"></script>
+    <script src="/back/vendors/scripts/script.min.js"></script>
+    <script src="/back/vendors/scripts/process.js"></script>
+    <script src="/back/vendors/scripts/layout-settings.js"></script>
+    <script src="/back/boostrap/js/bootstrap.min.js"></script>
+    <script src="/extra-assets/jquery-ui-1.14.1/jquery-ui.min.js"></script>
+
+    <script src="https://cdn.datatables.net/1.11.3/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.11.3/js/dataTables.bootstrap4.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // (Skrip event listener untuk menu, dll. tidak berubah)
+        const menuButton = document.querySelector(".menu-icon");
+        const sidebar = document.querySelector(".left-side-bar");
+        const mobileOverlay = document.querySelector(".mobile-menu-overlay");
+
+        if (menuButton && sidebar && mobileOverlay) {
+          menuButton.addEventListener("click", function () {
+            document.body.classList.toggle("sidebar-open");
+          });
+
+          mobileOverlay.addEventListener("click", function () {
+            document.body.classList.remove("sidebar-open");
+          });
+        }
+
+        // (Skrip ApexCharts Persebaran tidak berubah)
+        if (typeof ApexCharts !== "undefined") {
+          var optionsPersebaran = {
+            series: [
+              {
+                name: "Jumlah UMKM",
+                data: [15, 8, 12, 5, 9, 7], // Data contoh
+              },
+            ],
+            chart: { type: "bar", height: 350, toolbar: { show: false } },
+            plotOptions: { bar: { horizontal: false, columnWidth: "55%", distributed: true } },
+            dataLabels: { enabled: true },
+            colors: ["#28a745", "#20c997", "#17a2b8", "#fd7e14", "#ffc107", "#6c757d"],
+            xaxis: {
+              categories: ["Coblong", "Sukasari", "Andir", "Regol", "Kiaracondong", "Batununggal"],
+            },
+            yaxis: { title: { text: "Jumlah UMKM" } },
+            legend: { show: false },
+            title: { text: "Distribusi UMKM per Kecamatan", align: "left" },
+          };
+
+          var chartPersebaran = new ApexCharts(document.querySelector("#persebaranChartContainer"), optionsPersebaran);
+          chartPersebaran.render();
+        } else {
+          console.error("ApexCharts library is not loaded!");
+        }
+
+        // ========================================================
+        // INISIALISASI DATATABLES UNTUK TAB BAWAH (Tidak Diubah)
+        // ========================================================
+        try {
+          var dataTableLanguageOptions = {
+            language: {
+              lengthMenu: "_MENU_",
+              zeroRecords: "Data tidak ditemukan",
+              info: "Menampilkan halaman _PAGE_ dari _PAGES_ (Total _TOTAL_ entri)",
+              infoEmpty: "Tidak ada data tersedia",
+              infoFiltered: "(difilter dari _MAX_ total entri)",
+              search: "Cari:",
+              paginate: {
+                first: "Pertama",
+                last: "Terakhir",
+                next: "Berikutnya",
+                previous: "Sebelumnya",
+              },
+            },
+          };
+
+          $("#tabelProfilPemilik").DataTable(dataTableLanguageOptions);
+          $("#tabelPersebaran").DataTable(dataTableLanguageOptions);
+          $("#tabelBesarUsaha").DataTable(dataTableLanguageOptions);
+          $("#tabelSektor").DataTable(dataTableLanguageOptions);
+          $("#tabelMarketing").DataTable(dataTableLanguageOptions);
+          $("#tabelFinance").DataTable(dataTableLanguageOptions);
+          $("#tabelOperational").DataTable(dataTableLanguageOptions);
+        } catch (e) {
+          console.error("Gagal inisialisasi DataTables: ", e);
+          console.log("Pastikan jQuery sudah dimuat sebelum skrip DataTables.");
+        }
+
+        // Fix untuk DataTables agar rapi saat ganti tab (Tidak Diubah)
+        $('a[data-toggle="tab"]').on("shown.bs.tab", function (e) {
+          $($.fn.dataTable.tables(true)).DataTable().columns.adjust();
+        });
+      });
+    </script>
+  </body>
+</html>

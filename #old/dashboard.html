@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <!-- Basic Page Info -->
+    <meta charset="utf-8" />
+    <title>Dashboard Admin - BAA LPKIA</title>
+    <meta name="csrf-token" content="token123456789" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/site/logo-favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/core.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/icon-font.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.structure.min.css" />
+    <link rel="stylesheet" href="/extra-assets/jquery-ui-1.14.1/jquery-ui.theme.min.css" />
+    <link rel="stylesheet" href="/back/vendors/styles/style.css" />
+    <link rel="stylesheet" href="/css/netus.css" />
+    <link rel="stylesheet" href="/css/netus_color.css" />
+    <link rel="stylesheet" href="/front/css/costume.css" />
+    <link rel="stylesheet" href="/css/netus_struktur.css" />
+    <link rel="stylesheet" href="/css/netus_spacing.css" />
+    <link rel="stylesheet" href="/css/netus_component.css" />
+    <link rel="stylesheet" href="/css/component/animasi.css" />
+    <link rel="stylesheet" href="/css/component/theme-toggle.css" />
+    <link rel="stylesheet" href="/css/component/mode-setting.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+      /* CSS tambahan untuk data contoh */
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #3498db;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+      }
+
+      .user-details {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .user-name {
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .user-role {
+        font-size: 12px;
+        color: #6c757d;
+      }
+
+      .content-placeholder {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 30px;
+        text-align: center;
+        margin: 20px 0;
+      }
+
+      .content-placeholder h2 {
+        color: #495057;
+        margin-bottom: 15px;
+      }
+
+      .content-placeholder p {
+        color: #6c757d;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+    </style>
+
+    <link rel="stylesheet" href="/css/page/dashboard.css" />
+  </head>
+
+  <body class="header-light sidebar-light">
+    <!-- Nontifikasi -->
+    <div class="modal fade" id="notificationModal" tabindex="-1" aria-labelledby="notificationModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="alert d-flex align-items-center mb-0" role="alert" id="alertMessage">
+          <span id="alertIcon" class="me-2"></span>
+          <div id="alertText"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header Navbar -->
+    <div class="header px-2" id="header" style="box-shadow: none;">
+      <div class="header-left">
+        <div class="menu-icon bi bi-list"></div>
+      </div>
+      <div class="header-right">
+        <div class="dashboard-setting user-notification">
+          <div class="dropdown">
+            <a class="dropdown-toggle no-arrow" href="javascript:;" data-toggle="right-sidebar">
+              <i class="dw dw-settings2"></i>
+            </a>
+          </div>
+        </div>
+        <!-- User Info (data contoh) -->
+        <div class="user-info">
+          <div class="user-avatar">AS</div>
+          <div class="user-details">
+            <div class="user-name">Admin</div>
+            <div class="user-role">Superadmin</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modern Settings Panel -->
+    <div class="right-sidebar">
+      <div class="sidebar-title">
+        <h3 class="weight-600 font-16 text-blue">
+          <i class="dw dw-settings2 mr-2"></i> Pengaturan Tema
+          <span class="btn-block font-weight-400 font-12 text-light">Sesuaikan tampilan dashboard Anda</span>
+        </h3>
+        <div class="close-sidebar" data-toggle="right-sidebar-close">
+          <i class="icon-copy ion-close-round"></i>
+        </div>
+      </div>
+      <div class="right-sidebar-body customscroll">
+        <div class="right-sidebar-body-content">
+          <!-- Theme Mode Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-palette mr-2"></i>Tema Mode</h4>
+            <div class="theme-toggle-container">
+              <div class="theme-option-group">
+                <div class="theme-option" data-theme="system">
+                  <div class="theme-preview system">
+                    <div class="theme-icon">
+                      <i class="fas fa-desktop"></i>
+                    </div>
+                  </div>
+                  <span class="theme-label">System</span>
+                </div>
+                <div class="theme-option" data-theme="light">
+                  <div class="theme-preview light">
+                    <div class="theme-icon">
+                      <i class="fas fa-sun"></i>
+                    </div>
+                  </div>
+                  <span class="theme-label">Light</span>
+                </div>
+                <div class="theme-option" data-theme="dark">
+                  <div class="theme-preview dark">
+                    <div class="theme-icon">
+                      <i class="fas fa-moon"></i>
+                    </div>
+                  </div>
+                  <span class="theme-label">Dark</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Header Style Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-header mr-2"></i>Tampilan Header</h4>
+            <div class="style-option-group">
+              <div class="style-option" data-style="header-light">
+                <div class="style-preview header-light">
+                  <div class="preview-bar" style="background: #f4f6f8"></div>
+                </div>
+                <span class="style-label">Light</span>
+              </div>
+              <div class="style-option" data-style="header-dark">
+                <div class="style-preview header-dark">
+                  <div class="preview-bar" style="background: #24282c"></div>
+                </div>
+                <span class="style-label">Dark</span>
+              </div>
+              <div class="style-option" data-style="header-brand">
+                <div class="style-preview header-brand">
+                  <div class="preview-bar" style="background: var(--netus-primary)"></div>
+                </div>
+                <span class="style-label">Brand</span>
+              </div>
+              <div class="style-option" data-style="header-gradient">
+                <div class="style-preview header-gradient">
+                  <div class="preview-bar" style="background: linear-gradient(135deg, var(--netus-primary), var(--netus-info))"></div>
+                </div>
+                <span class="style-label">Gradient</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar Style Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-columns mr-2"></i>Tampilan Sidebar</h4>
+            <div class="style-option-group">
+              <div class="style-option" data-style="sidebar-light">
+                <div class="style-preview sidebar-light">
+                  <div class="preview-sidebar" style="background: #f4f6f8"></div>
+                </div>
+                <span class="style-label">Light</span>
+              </div>
+              <div class="style-option" data-style="sidebar-dark">
+                <div class="style-preview sidebar-dark">
+                  <div class="preview-sidebar" style="background: #24282c"></div>
+                </div>
+                <span class="style-label">Dark</span>
+              </div>
+              <div class="style-option" data-style="sidebar-brand">
+                <div class="style-preview sidebar-brand">
+                  <div class="preview-sidebar bg-netus-brand"></div>
+                </div>
+                <span class="style-label">Brand</span>
+              </div>
+              <div class="style-option" data-style="sidebar-glass">
+                <div class="style-preview sidebar-glass">
+                  <div class="preview-sidebar" style="background: rgba(var(--netus-primary-rgb), 0.8); backdrop-filter: blur(5px)"></div>
+                </div>
+                <span class="style-label">Glass</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Content Style Section -->
+          <div class="settings-section">
+            <h4 class="settings-section-title"><i class="fas fa-layer-group mr-2"></i>Tampilan Content</h4>
+            <div class="style-option-group">
+              <div class="style-option" data-style="content-light">
+                <div class="style-preview content-light">
+                  <div class="preview-content"></div>
+                </div>
+                <span class="style-label">Light</span>
+              </div>
+              <div class="style-option" data-style="content-dark">
+                <div class="style-preview content-dark">
+                  <div class="preview-content" style="background: #24282c"></div>
+                </div>
+                <span class="style-label">Dark</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reset Button -->
+          <div class="settings-actions">
+            <button class="btn btn-reset" id="reset-settings"><i class="fas fa-undo mr-2"></i>Reset ke Default</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="left-side-bar" id="sidebar">
+      <div class="brand-logo p-2 m-2 w-auto h-auto">
+        <a href="/" style="max-width: 100%; color: var(--netus-primary)"> Logo Sadulur </a>
+        <div class="close-sidebar" data-toggle="left-sidebar-close">
+          <i class="ion-close-round"></i>
+        </div>
+      </div>
+      <div class="menu-block customscroll">
+        <div class="sidebar-menu">
+          <ul id="accordion-menu">
+            <li>
+              <a href="dashboard.html" class="dropdown-toggle no-arrow active">
+                <span class="micon bi bi-speedometer2"></span>
+                <span class="mtext">Dashboard</span>
+              </a>
+            </li>
+
+            <li>
+              <div class="dropdown-divider"></div>
+            </li>
+            <li>
+              <div class="sidebar-small-cap">Materi Pembelajaran</div>
+            </li>
+            <li>
+              <a href="materi.html" class="dropdown-toggle no-arrow">
+                <span class="micon fas fa-book-open"></span>
+                <span class="mtext">Kelola Materi</span>
+              </a>
+            </li>
+            <li>
+              <a href="tambah_materi.html" class="dropdown-toggle no-arrow">
+                <span class="micon fas fa-plus-circle"></span>
+                <span class="mtext">Tambah Materi Baru</span>
+              </a>
+            </li>
+            <li>
+              <a href="kategori.html" class="dropdown-toggle no-arrow">
+                <span class="micon fas fa-th-list"></span>
+                <span class="mtext">Kategori Kursus</span>
+              </a>
+            </li>
+
+            <li>
+              <div class="dropdown-divider mt-0"></div>
+            </li>
+            <li>
+              <div class="sidebar-small-cap">Manajemen</div>
+            </li>
+            <li>
+              <a href="users.html" class="dropdown-toggle no-arrow">
+                <span class="micon fas fa-user-friends"></span>
+                <span class="mtext">Manajemen Peserta</span>
+              </a>
+            </li>
+            <li>
+              <a href="feedback.html" class="dropdown-toggle no-arrow">
+                <span class="micon fas fa-question-circle"></span>
+                <span class="mtext">Feedback</span>
+              </a>
+            </li>
+            <li>
+              <div class="dropdown-divider mt-0"></div>
+            </li>
+            <li>
+              <div class="sidebar-small-cap">Keluar</div>
+            </li>
+            <li>
+              <a id="keluar" onclick="logout()" class="dropdown-toggle no-arrow" href="javascript:void(0);">
+                <span class="micon fas fa-sign-out-alt"></span>
+                <span class="mtext">Logout</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-menu-overlay"></div>
+
+    <div class="main-container">
+      <div id="main-dashboard-content">
+        <div class="dashboard-header">
+          <div class="row align-items-center">
+            <div class="col-md-8">
+              <h2 class="mb-2 text-netus-white">Dashboard Pelatihan UMKM</h2>
+              <p class="mb-0 text-netus-white">Monitor perkembangan program pelatihan untuk UMKM</p>
+            </div>
+            <div class="col-md-4 text-md-right my-2">
+              <button class="btn btn-dark bg-netus-dark-rgb-3 text-white"><i class="fas fa-sync-alt mr-2"></i>Refresh Data</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STAT CARDS UMKM -->
+        <div class="row">
+          <div class="col-xl-3 col-lg-6 mb-4">
+            <div class="stat-card card">
+              <div class="card-body">
+                <div class="icon-container bg-netus-primary-rgb-2 text-netus-primary-rgb-10">
+                  <i class="fas fa-store"></i>
+                </div>
+                <div class="stat-content">
+                  <h3 class="stat-value">89</h3>
+                  <p class="stat-label">UMKM Terdaftar</p>
+                  <small class="text-success">
+                    <i class="fas fa-arrow-up"></i>
+                    15 baru bulan ini
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-lg-6 mb-4">
+            <div class="stat-card card">
+              <div class="card-body">
+                <div class="icon-container bg-netus-success-rgb-2 text-netus-success-rgb-10">
+                  <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="stat-content">
+                  <h3 class="stat-value">642</h3>
+                  <p class="stat-label">Sesi Diselesaikan</p>
+                  <small class="text-success">
+                    <i class="fas fa-arrow-up"></i>
+                    22% dari bulan lalu
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-lg-6 mb-4">
+            <div class="stat-card card">
+              <div class="card-body">
+                <div class="icon-container bg-netus-warning-rgb-2 text-netus-warning-rgb-10">
+                  <i class="fas fa-star"></i>
+                </div>
+                <div class="stat-content">
+                  <h3 class="stat-value">4.7</h3>
+                  <p class="stat-label">Rating Rata-rata</p>
+                  <small class="text-success">
+                    <i class="fas fa-arrow-up"></i>
+                    dari 67 rating
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-lg-6 mb-4">
+            <div class="stat-card card">
+              <div class="card-body">
+                <div class="icon-container bg-netus-info-rgb-2 text-netus-info-rgb-10">
+                  <i class="fas fa-play-circle"></i>
+                </div>
+                <div class="stat-content">
+                  <h3 class="stat-value">18</h3>
+                  <p class="stat-label">Materi Pelatihan</p>
+                  <small class="text-success">
+                    <i class="fas fa-arrow-up"></i>
+                    6 kategori
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PERTUMBUHAN UMKM DAN DISTRIBUSI RATING -->
+        <div class="row">
+          <div class="col-xl-8 mb-4">
+            <div class="chart-card card">
+              <div class="card-header">
+                <h5 class="mb-0">Pertumbuhan UMKM Terdaftar (6 Bulan)</h5>
+              </div>
+              <div class="card-body">
+                <div id="growthChart"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-4 mb-4">
+            <div class="chart-card card">
+              <div class="card-header">
+                <h5 class="mb-0">Distribusi Rating Pelatihan</h5>
+              </div>
+              <div class="card-body">
+                <div id="ratingDistributionChart"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KATEGORI PELATIHAN DAN MATERI POPULER -->
+        <div class="row">
+          <div class="col-xl-4 mb-4">
+            <div class="chart-card card">
+              <div class="card-header">
+                <h5 class="mb-0">Kategori Pelatihan Populer</h5>
+              </div>
+              <div class="card-body">
+                <div id="categoryChart"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-8 mb-4">
+            <div class="card">
+              <div class="card-header">
+                <h5 class="mb-0">Materi Pelatihan Paling Diminati</h5>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>Judul Materi</th>
+                        <th>Kategori</th>
+                        <th>UMKM Mengikuti</th>
+                        <th>Rating</th>
+                        <th>Durasi</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Strategi Pemasaran Digital untuk UMKM</td>
+                        <td>Pemasaran</td>
+                        <td>67</td>
+                        <td>
+                          <span class="text-warning"> <i class="fas fa-star"></i> 4.8 </span>
+                        </td>
+                        <td>45m</td>
+                      </tr>
+                      <tr>
+                        <td>Manajemen Keuangan Sederhana</td>
+                        <td>Keuangan</td>
+                        <td>54</td>
+                        <td>
+                          <span class="text-warning"> <i class="fas fa-star"></i> 4.6 </span>
+                        </td>
+                        <td>38m</td>
+                      </tr>
+                      <tr>
+                        <td>Digital Branding & Social Media</td>
+                        <td>Pemasaran</td>
+                        <td>48</td>
+                        <td>
+                          <span class="text-warning"> <i class="fas fa-star"></i> 4.7 </span>
+                        </td>
+                        <td>52m</td>
+                      </tr>
+                      <tr>
+                        <td>Pengelolaan Inventori & Stok</td>
+                        <td>Operasional</td>
+                        <td>42</td>
+                        <td>
+                          <span class="text-warning"> <i class="fas fa-star"></i> 4.5 </span>
+                        </td>
+                        <td>35m</td>
+                      </tr>
+                      <tr>
+                        <td>Teknik Penjualan Online</td>
+                        <td>Penjualan</td>
+                        <td>39</td>
+                        <td>
+                          <span class="text-warning"> <i class="fas fa-star"></i> 4.4 </span>
+                        </td>
+                        <td>40m</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .stat-card .stat-value {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+      }
+
+      .stat-card .stat-label {
+        font-size: 0.9rem;
+        color: var(--netus-gray-600);
+        margin-bottom: 0.25rem;
+      }
+
+      .stat-card small {
+        font-size: 0.75rem;
+      }
+
+      .icon-container {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+      }
+
+      .icon-container i {
+        font-size: 1.25rem;
+      }
+
+      .chart-card .card-body {
+        padding: 1rem;
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script>
+      // Data untuk dashboard UMKM
+      const colorsPalette = ["#3B82F6", "#10B981", "#F59E0B", "#EF4444", "#6366F1", "#8B5CF6"];
+
+      // Data pertumbuhan UMKM 6 bulan
+      const growthData = {
+        series: [
+          {
+            name: "UMKM Baru",
+            data: [8, 12, 10, 15, 18, 15],
+          },
+        ],
+        labels: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun"],
+      };
+
+      // Data kategori pelatihan UMKM
+      const categoryData = {
+        series: [32, 28, 18, 12, 6, 4],
+        labels: ["Pemasaran Digital", "Manajemen Keuangan", "Operasional", "Penjualan", "Legalitas", "Lainnya"],
+      };
+
+      // Data distribusi rating untuk polar area chart
+      const ratingDistributionData = [48, 25, 15, 8, 4];
+      const ratingDistributionLabels = ["5 Bintang", "4 Bintang", "3 Bintang", "2 Bintang", "1 Bintang"];
+
+      // Data jenis UMKM
+      const businessTypeData = {
+        series: [35, 25, 20, 12, 8],
+        labels: ["Makanan & Minuman", "Fashion", "Kerajinan", "Jasa", "Lainnya"],
+      };
+
+      // Data tingkat penyelesaian
+      const completionData = {
+        series: [65, 35],
+        labels: ["Menyelesaikan", "Belum Selesai"],
+      };
+
+      // Chart Pertumbuhan UMKM
+      function initGrowthChart() {
+        const options = {
+          series: growthData.series,
+          chart: {
+            type: "line",
+            height: 300,
+            toolbar: { show: true },
+          },
+          colors: [colorsPalette[0]],
+          stroke: {
+            width: 3,
+            curve: "smooth",
+          },
+          markers: {
+            size: 5,
+          },
+          xaxis: {
+            categories: growthData.labels,
+          },
+          yaxis: {
+            title: {
+              text: "Jumlah UMKM Baru",
+            },
+          },
+          tooltip: {
+            y: {
+              formatter: function (val) {
+                return val + " UMKM";
+              },
+            },
+          },
+        };
+
+        const chart = new ApexCharts(document.querySelector("#growthChart"), options);
+        chart.render();
+        return chart;
+      }
+
+      // Chart Kategori Pelatihan
+      function initCategoryChart() {
+        const options = {
+          series: categoryData.series,
+          chart: {
+            type: "donut",
+            height: 300,
+          },
+          labels: categoryData.labels,
+          colors: colorsPalette,
+          legend: {
+            position: "bottom",
+          },
+          plotOptions: {
+            pie: {
+              donut: {
+                size: "50%",
+              },
+            },
+          },
+        };
+
+        const chart = new ApexCharts(document.querySelector("#categoryChart"), options);
+        chart.render();
+        return chart;
+      }
+
+      // Chart Jenis UMKM
+      function initBusinessTypeChart() {
+        const options = {
+          series: businessTypeData.series,
+          chart: {
+            type: "pie",
+            height: 300,
+          },
+          labels: businessTypeData.labels,
+          colors: ["#3B82F6", "#10B981", "#F59E0B", "#6366F1", "#8B5CF6"],
+          legend: {
+            position: "bottom",
+          },
+        };
+
+        const chart = new ApexCharts(document.querySelector("#businessTypeChart"), options);
+        chart.render();
+        return chart;
+      }
+
+      // =========================================================================
+      // --- DISTRIBUSI RATING (Polar Area Chart) ---
+      // =========================================================================
+      function initRatingDistributionChart(data, labels) {
+        const options = {
+          series: data,
+          chart: {
+            type: "polarArea",
+            height: "350px",
+          },
+          labels: labels,
+          colors: ["rgba(16, 185, 129, 0.7)", "rgba(34, 197, 94, 0.7)", "rgba(245, 158, 11, 0.7)", "rgba(249, 115, 22, 0.7)", "rgba(239, 68, 68, 0.7)"],
+          stroke: {
+            colors: ["#fff"],
+          },
+          fill: {
+            opacity: 0.8,
+          },
+          legend: {
+            position: "bottom",
+          },
+          responsive: [
+            {
+              breakpoint: 480,
+              options: {
+                chart: {
+                  width: 200,
+                },
+                legend: {
+                  position: "bottom",
+                },
+              },
+            },
+          ],
+        };
+
+        const chart = new ApexCharts(document.querySelector("#ratingDistributionChart"), options);
+        chart.render();
+        return chart;
+      }
+
+      // Inisialisasi semua chart
+      document.addEventListener("DOMContentLoaded", function () {
+        initGrowthChart();
+        initCategoryChart();
+        initRatingDistributionChart(ratingDistributionData, ratingDistributionLabels);
+      });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- js -->
+    <script src="/back/vendors/scripts/core.js"></script>
+    <script src="/back/vendors/scripts/script.min.js"></script>
+    <script src="/back/vendors/scripts/process.js"></script>
+    <script src="/back/vendors/scripts/layout-settings.js"></script>
+    <script src="/back/boostrap/js/bootstrap.min.js"></script>
+    <script src="/extra-assets/jquery-ui-1.14.1/jquery-ui.min.js"></script>
+
+    <script src="assets/js/auth.js"></script>
+  </body>
+</html>

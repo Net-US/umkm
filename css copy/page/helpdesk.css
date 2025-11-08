@@ -1,0 +1,75 @@
+/* Helpdesk Section Styling */
+.help-categories {
+    position: relative;
+    overflow: hidden;
+}
+
+.category-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(var(--brand-color-rgb), 0.1);
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(var(--brand-color-rgb), 0.1) !important;
+}
+
+.category-card ul li a:hover {
+    background-color: rgba(var(--brand-color-rgb), 0.1) !important;
+    border-left-color: var(--brand-color) !important;
+    transform: translateX(5px);
+}
+
+.search-form .form-control:focus {
+    box-shadow: 0 0 0 3px rgba(var(--brand-color-rgb), 0.1);
+    border-color: var(--brand-color);
+}
+
+/* Animation for cards */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.category-card {
+    animation: fadeInUp 0.5s ease forwards;
+    opacity: 0;
+}
+
+.category-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.category-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.category-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.category-card:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.category-card:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+/* Responsive adjustments */
+@media (max-width: 767.98px) {
+    .help-categories {
+        padding: 2rem 0;
+    }
+
+    .category-card {
+        margin-bottom: 1.5rem;
+    }
+}

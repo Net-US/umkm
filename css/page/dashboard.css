@@ -1,0 +1,273 @@
+/* ... (Semua CSS Anda di sini, termasuk: .recent-table thead th, .stat-card, .chart-card dll.) ... */
+:root {
+  --card-radius: 0.5rem;
+  --card-padding: 1.5rem;
+  --icon-size: 48px;
+  --transition-speed: 0.3s;
+  --dashboard-bg: #f3f4f6;
+}
+
+.is_dark {
+  --dashboard-bg: #24282c;
+}
+
+body {
+  background: var(--dashboard-bg);
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background: transparent;
+}
+
+/* Tambahkan CSS untuk penanganan Print/PDF yang bersih */
+.avoid-break {
+  /* Membantu Dompdf/Browser Print menghindari pemisahan card di tengah halaman */
+  page-break-inside: avoid !important;
+}
+
+/* Modern Dashboard Styles */
+.dashboard-header {
+  background: rgba(var(--netus-brand-rgb), 0.8);
+  color: var(--netus-gray-200);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Stat Cards - Icon Left, Content Right */
+.stat-card {
+  border-radius: var(--card-radius);
+  border: 1.5px solid rgba(var(--netus-success-rgb), 0.5);
+  box-shadow: none !important;
+  transition: all var(--transition-speed) ease;
+  height: 100%;
+  overflow: hidden;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card .card-body {
+  padding: var(--card-padding);
+  display: flex;
+  align-items: center;
+}
+
+.stat-card .icon-container {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-right: 1.25rem;
+  flex-shrink: 0;
+}
+
+.stat-card .stat-content {
+  flex: 1;
+  text-align: right;
+}
+
+.stat-card .stat-value {
+  /* Ukuran default untuk layar besar (mengurangi sedikit dari 1.75rem) */
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  line-height: 1;
+}
+
+/* Media Query untuk membuat responsif */
+/* Di layar yang sangat kecil (misalnya, ponsel di bawah 576px), kurangi ukurannya */
+@media (max-width: 576px) {
+  .stat-card .stat-value {
+    font-size: 1.25rem; /* Ukuran lebih kecil untuk HP */
+  }
+}
+
+.stat-card .stat-label {
+  color: var(--netus-gray-600);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Chart Cards */
+.chart-card,
+.popular-posts-card,
+.recent-card {
+  border-radius: var(--card-radius);
+  border: none;
+  height: 100%;
+  background: var(--netus-gray-200);
+}
+
+.chart-card .card-header,
+.popular-posts-card .card-header,
+.recent-card .card-header {
+  background: transparent;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 1.25rem var(--card-padding);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chart-card .card-body {
+  padding: var(--card-padding);
+}
+
+/* Time Filter Tabs - for both chart-tabs and posts-tabs */
+.chart-tabs,
+.posts-tabs {
+  display: flex;
+  border-radius: 8px;
+  background: var(--netus-gray-300);
+  padding: 4px;
+  margin-bottom: 1rem;
+}
+
+.chart-tabs .tab-item,
+.posts-tabs .tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--netus-gray-600);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 6px;
+}
+
+.chart-tabs .tab-item.active,
+.posts-tabs .tab-item.active {
+  background: var(--netus-gray-200);
+  color: var(--netus-primary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Popular Posts List */
+.post-item {
+  display: flex;
+  align-items: center;
+  padding: 1rem var(--card-padding);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+}
+
+.post-item:last-child {
+  border-bottom: none;
+}
+
+.post-item:hover {
+  background-color: rgba(106, 17, 203, 0.03);
+}
+
+.post-item .post-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background-color: rgba(106, 17, 203, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 1rem;
+  color: var(--brand-color);
+  flex-shrink: 0;
+}
+
+.post-item .post-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.post-item .post-title {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: var(--netus-gray-700);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.post-item .post-meta {
+  font-size: 0.75rem;
+  color: var(--netus-gray-600);
+}
+
+.post-item .post-views {
+  font-weight: 600;
+  color: var(--brand-color);
+  margin-left: 1rem;
+  white-space: nowrap;
+}
+
+/* Recent Schedules Table */
+.recent-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.recent-table thead th {
+  background-color: rgba(var(--netus-brand-rgb), 0.3);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  color: var(--netus-gray-700);
+  text-align: left;
+}
+
+.recent-table tbody tr {
+  transition: all 0.2s ease;
+  background-color: var(--netus-gray-200);
+}
+
+.recent-table tbody tr:hover {
+  background-color: rgba(106, 17, 203, 0.03);
+}
+
+.recent-table tbody td {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  vertical-align: middle;
+}
+
+.badge-custom {
+  padding: 0.35em 0.65em;
+  font-size: 0.75em;
+  font-weight: 600;
+  border-radius: 8px;
+  display: inline-block;
+  color: var(--netus-gray-00);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .stat-card .icon-container {
+    margin-right: 0;
+    margin-bottom: 1rem;
+  }
+}
+
+.apexcharts-tooltip {
+  background: rgba(var(--netus-brand-rgb), 0.5) !important;
+  color: white !important;
+  border: 1px solid rgba(var(--netus-brand-rgb), 1) !important;
+}
+
+.apexcharts-tooltip-title {
+  background: rgba(var(--netus-brand-rgb), 0.5) !important;
+  color: white !important;
+  border: 1px solid rgba(var(--netus-brand-rgb), 1) !important;
+}
+
+.apexcharts-legend-text {
+  font-size: 12px !important;
+  color: var(--netus-gray-600) !important;
+  padding-left: 17px !important;
+}
